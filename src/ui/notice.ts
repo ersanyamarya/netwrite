@@ -20,7 +20,7 @@ export const showNotice = (title: string, message: string): void => {
 	const dismiss = el("button", { type: "button", className: "nw-notice__dismiss", innerHTML: UI.SVG.CLOSE });
 	dismiss.setAttribute("aria-label", "Dismiss");
 
-	const notice = el("div", { className: "nw-notice", role: "alert" }, [
+	const notice = el("div", { className: `nw-notice ${UI.CLASSES.ROOT}`, role: "alert" }, [
 		icon,
 		el("div", { className: "nw-notice__text" }, [
 			el("div", { className: "nw-notice__title" }, [title]),

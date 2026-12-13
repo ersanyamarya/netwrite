@@ -1,4 +1,5 @@
 import { DOM, normalizeWhitespace } from "../lib";
+import { startHostTheme } from "../lib/host-theme";
 import { createIdeaButton, createTextModal } from "../ui";
 
 // Tries each selector in order; returns the first element found.
@@ -14,6 +15,8 @@ const findSaveButtons = (): Element[] =>
 	DOM.SELECTORS.JOB_SAVE_BUTTON_FALLBACKS.flatMap((selector) =>
 		Array.from(document.querySelectorAll(selector)).filter((el) => !el.hasAttribute(DOM.ATTR.DATA_JOB_IDEA))
 	).filter((el, i, arr) => arr.indexOf(el) === i); // deduplicate
+
+startHostTheme();
 
 const observer = new MutationObserver(() => {
 	for (const saveButton of findSaveButtons()) {

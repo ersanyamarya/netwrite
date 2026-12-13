@@ -1,4 +1,5 @@
 import { DOM, loadVoiceSamples, normalizeWhitespace, type Profile, ProfileSchema, UI } from "../lib";
+import { startHostTheme } from "../lib/host-theme";
 import { buildConnectionNotePrompt, buildProfileSummaryPrompt } from "../prompt";
 import { createConnectionNoteModal, createIdeaButton, createTextModal, showNotice } from "../ui";
 
@@ -249,6 +250,8 @@ const attachIdeaButtons = () => {
 
 // LinkedIn is a single-page app, so this script runs on every page and checks the path on each
 // DOM change; the button appears whenever the user navigates to a profile.
+startHostTheme();
+
 const observer = new MutationObserver(() => {
 	if (isProfilePage()) attachIdeaButtons();
 });

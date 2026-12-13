@@ -12,7 +12,7 @@ const generateFormId = (): string => `${PREFIX}-form-${++formIdCounter}`;
 
 /** Modal backdrop (click outside to close) */
 const modalBackdrop = (onClose: () => void): HTMLDivElement => {
-	const backdrop = el("div", { className: PREFIX });
+	const backdrop = el("div", { className: `${PREFIX} ${UI.CLASSES.ROOT}` });
 	backdrop.addEventListener("click", (e) => e.target === backdrop && onClose());
 	return backdrop;
 };

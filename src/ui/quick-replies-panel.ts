@@ -6,6 +6,7 @@
  * overflowing children; it is sized to the composer it belongs to and flips below the button
  * when there is no room above.
  */
+import { UI } from "../lib/constants";
 import { normalizeWhitespace } from "../lib/text";
 import { el } from "./components";
 import { applyMessageTemplate, MESSAGE_REPLY_PRESETS, type MessageReplyPreset } from "./message-reply-modal";
@@ -63,7 +64,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 		onMoreOptions();
 	});
 
-	const panel = el("div", { className: PREFIX, role: "dialog" }, [
+	const panel = el("div", { className: `${PREFIX} ${UI.CLASSES.ROOT}`, role: "dialog" }, [
 		el("div", { className: `${PREFIX}__header` }, [el("span", { className: `${PREFIX}__title` }, ["Quick replies"]), recipientLabel]),
 		el(
 			"div",

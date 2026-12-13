@@ -5,8 +5,8 @@
 	.nw-modal__box {
 		width: 94vw;
 		max-height: 85vh;
-		padding: 18px;
-		border-radius: 10px;
+		padding: var(--nw-space-5);
+		border-radius: var(--nw-radius-md);
 	}
 
 	.nw-list {
@@ -27,7 +27,7 @@
 	display: inline-block;
 	width: auto;
 	max-width: 100%;
-	padding: 3px 8px;
-	font-size: 12px;
+	padding: 3px var(--nw-space-2);
+	font-size: var(--nw-font-xs);
 	vertical-align: baseline;
 }

@@ -11,6 +11,7 @@ import {
 	setEditableText,
 	UI,
 } from "../lib";
+import { startHostTheme } from "../lib/host-theme";
 import { buildLinkedInCommentPrompt, buildLinkedInRepostPrompt, buildMessagesPrompt } from "../prompt";
 import {
 	createIdeaButton,
@@ -28,11 +29,12 @@ import {
 	extractPostDetails,
 	extractReplyTarget,
 	extractSenderName,
-	findCommentaryTextElement,
 	findReactionsCountAnchors,
 	isMessagingThread,
 	readSignedInName,
 } from "./extract";
+
+startHostTheme();
 
 // LinkedIn rejects comments longer than this.
 const COMMENT_MAX_CHARS = 1250;
@@ -78,18 +80,6 @@ const attachButtonToCommentRow = (editableTextArea: Element, button: HTMLButtonE
 
 	parent.classList.add(UI.CLASSES.COMMENT_ROW);
 	(editableTextArea as HTMLElement).classList.add(UI.CLASSES.COMMENT_EDITOR);
-};
-
-/**
- * Tags the feed commentary text element for styling.
- */
-const markCommentaryText = (editableTextArea: Element) => {
-	const commentaryTextElement = findCommentaryTextElement(editableTextArea);
-	if (!commentaryTextElement) {
-		return;
-	}
-
-	commentaryTextElement.classList.add(UI.CLASSES.COMMENTARY_TEXT);
 };
 
 /**
@@ -260,7 +250,4 @@ const addIdeaButton = (editableTextArea: Element) => {
 	}
 
 	attachButtonToCommentRow(editableTextArea, button);
-	if (!isMessaging) {
-		markCommentaryText(editableTextArea);
-	}
 };

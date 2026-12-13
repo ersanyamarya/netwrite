@@ -1,26 +1,80 @@
 /* ==========================================================================
-   Netwrite — Component Styles
-   Prefix: nw- (Netwrite)
+   Netwrite — Design Tokens
+   Prefix: nw-. Mirrors src/ui-kit/tokens.ts (tests/ui-kit/tokens.test.ts checks it).
+   Custom properties live on .nw-root, never on :root, so nothing leaks into LinkedIn.
+   Every injected top-level element carries the nw-root class.
+   Dark theme: the inside of the envelope. data-nw-theme="dark" is set on <html> by
+   src/lib/host-theme.ts (LinkedIn pages) and by the options page.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Core Variables
-   -------------------------------------------------------------------------- */
-:root {
-	--nw-primary: #4338ca;
-	--nw-primary-hover: #3730a3;
-	--nw-primary-tint: rgba(67, 56, 202, 0.12);
-	--nw-primary-contrast: #fff;
-	--nw-text: #111;
-	--nw-text-muted: #666;
-	--nw-icon: #56687a;
-	--nw-bg: #fff;
-	--nw-bg-muted: #fafafa;
-	--nw-bg-hover: #f0f0f0;
-	--nw-border: #d0d0d0;
-	--nw-border-light: #e2e2e2;
-	--nw-radius: 6px;
-	--nw-radius-lg: 8px;
-	--nw-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-	color-scheme: light;
+.nw-root {
+	--nw-text: #16233f;
+	--nw-text-muted: #4b5876;
+	--nw-icon: #4b5876;
+	--nw-bg: #ffffff;
+	--nw-bg-muted: #f5f7fb;
+	--nw-bg-hover: #e9eef6;
+	--nw-border: #77839f;
+	--nw-border-light: #d6dce8;
+	--nw-primary: #16233f;
+	--nw-primary-hover: #2f4a7d;
+	--nw-primary-contrast: #ffffff;
+	--nw-primary-tint: rgba(47, 74, 125, 0.1);
+	--nw-link: #2f4a7d;
+	--nw-focus: #2f4a7d;
+	--nw-danger: #b54a2e;
+	--nw-danger-tint: rgba(181, 74, 46, 0.1);
+	--nw-success: #1f6b45;
+	--nw-scrim: rgba(22, 35, 63, 0.5);
+	--nw-shadow: 0 4px 16px rgba(22, 35, 63, 0.2);
+	--nw-liner-line: #c9d3e6;
+	--nw-font-xs: 12px;
+	--nw-font-sm: 13px;
+	--nw-font-md: 14px;
+	--nw-font-draft: 15px;
+	--nw-font-lg: 18px;
+	--nw-space-1: 4px;
+	--nw-space-2: 8px;
+	--nw-space-3: 12px;
+	--nw-space-4: 16px;
+	--nw-space-5: 20px;
+	--nw-space-6: 24px;
+	--nw-radius-sm: 4px;
+	--nw-radius-md: 8px;
+	--nw-radius-lg: 12px;
+	--nw-radius-full: 999px;
+	--nw-z-popover: 10000;
+	--nw-z-modal: 10010;
+	--nw-z-notice: 10020;
+	--nw-focus-width: 2px;
+	--nw-focus-offset: 2px;
+	--nw-motion-fast: 140ms;
+	--nw-motion-base: 180ms;
+	--nw-line-height: 1.45;
+	--nw-line-height-tight: 1.25;
+	--nw-font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-nw-theme="dark"] .nw-root {
+	--nw-text: #eaf0fa;
+	--nw-text-muted: #a9b7d3;
+	--nw-icon: #a9b7d3;
+	--nw-bg: #1a2745;
+	--nw-bg-muted: #15203b;
+	--nw-bg-hover: #243459;
+	--nw-border: #7d8baa;
+	--nw-border-light: #2e3d63;
+	--nw-primary: #e9eef6;
+	--nw-primary-hover: #ffffff;
+	--nw-primary-contrast: #16233f;
+	--nw-primary-tint: rgba(157, 184, 240, 0.16);
+	--nw-link: #9db8f0;
+	--nw-focus: #9db8f0;
+	--nw-danger: #f0a08a;
+	--nw-danger-tint: rgba(240, 160, 138, 0.14);
+	--nw-success: #7fd1a3;
+	--nw-scrim: rgba(5, 10, 22, 0.7);
+	--nw-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+	--nw-liner-line: #2a3a62;
+	color-scheme: dark;
 }

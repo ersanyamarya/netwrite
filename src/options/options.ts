@@ -15,10 +15,13 @@ import {
 	originPattern,
 	saveProviders,
 } from "../lib/ai-settings";
+import { startPreferredTheme } from "../lib/host-theme";
 import { cleanSignerName } from "../lib/signature";
 import { loadSignerName, saveSignerName } from "../lib/signer-settings";
 import { formatVoiceSamples, loadVoiceSamples, MAX_VOICE_SAMPLE_LENGTH, MAX_VOICE_SAMPLES, parseVoiceSamples, saveVoiceSamples } from "../lib/voice-settings";
 import { el } from "../ui/components/dom";
+
+startPreferredTheme();
 
 const CUSTOM_MODEL = "__custom__";
 

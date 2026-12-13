@@ -98,12 +98,13 @@ export const DOM = {
 
 export const UI = {
 	CLASSES: {
+		// Carried by every top-level element Netwrite injects: scopes the design tokens and the reset.
+		ROOT: "nw-root",
 		BUTTON_DEFAULTS: ["artdeco-button", "artdeco-button--muted", "artdeco-button--tertiary", "artdeco-button--circle"],
 		IDEA_BUTTON: "nw-idea-button",
 		QUICK_ACTIONS: "nw-quick-actions",
 		COMMENT_ROW: "nw-comment-row",
 		COMMENT_EDITOR: "nw-comment-editor",
-		COMMENTARY_TEXT: "nw-commentary-text",
 	},
 
 	SVG: {
