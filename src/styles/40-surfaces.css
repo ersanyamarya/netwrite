@@ -183,7 +183,7 @@ textarea.nw-prompt-panel:not([readonly]):focus {
 
 .nw-prompt-panel--output {
 	font-family: inherit;
-	font-size: var(--nw-font-md);
+	font-size: var(--nw-font-draft);
 	line-height: var(--nw-line-height);
 	background: var(--nw-bg);
 }

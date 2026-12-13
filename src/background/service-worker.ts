@@ -5,7 +5,7 @@
 import type { AiRuntimeMessage, AiStatus, GenerateEvent, GenerateRequest } from "../lib/ai-bridge";
 import { AI_GENERATE_PORT } from "../lib/ai-bridge";
 import { describeAiError, streamChat } from "../lib/ai-client";
-import { activeProvider, isAiConfigured, loadAiSettings, loadProviders, originPattern, saveProviders } from "../lib/ai-settings";
+import { activeProvider, hostOf, isAiConfigured, loadAiSettings, loadProviders, originPattern, saveProviders } from "../lib/ai-settings";
 import type { SignerRuntimeMessage } from "../lib/signer-settings";
 import type { VoiceRuntimeMessage } from "../lib/voice-settings";
 import { readSignerName, writeSignerName } from "./signer-store";
@@ -22,7 +22,7 @@ const getStatus = async (): Promise<AiStatus> => {
 		activeId: active.id,
 		providerName: active.name,
 		model: active.model,
-		host: new URL(active.baseUrl).host,
+		host: hostOf(active.baseUrl),
 		providers: state.providers.filter((p) => isAiConfigured(p)).map(({ id, name, model }) => ({ id, name, model })),
 	};
 };

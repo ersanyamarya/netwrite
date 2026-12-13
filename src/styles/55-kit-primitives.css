@@ -165,3 +165,8 @@
 	outline: var(--nw-focus-width) solid var(--nw-focus);
 	outline-offset: var(--nw-focus-offset);
 }
+
+.nw-btn--secondary.nw-btn--success {
+	color: var(--nw-success);
+	border-color: var(--nw-success);
+}

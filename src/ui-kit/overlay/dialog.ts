@@ -26,6 +26,11 @@ export type DialogHandle = {
 	box: HTMLDivElement;
 	/** Closes after asking about unsaved changes (when `isDirty` says so). */
 	requestClose: () => void;
+	/**
+	 * Runs `action` (for example "go back a step") after the same unsaved-changes question: at once when nothing is
+	 * unsaved, otherwise only if the user picks Discard in the dialog's bar.
+	 */
+	confirmThen: (action: () => void) => void;
 	/** Closes now, whatever the state. */
 	close: () => void;
 	/** Takes the dialog off the page but keeps its elements and what the user typed. */
@@ -84,6 +89,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		el: backdrop,
 		box,
 		requestClose: () => requestClose(),
+		confirmThen: (action) => confirmThen(action),
 		close: () => finish(),
 		hide: () => {
 			if (document.activeElement instanceof HTMLElement && backdrop.contains(document.activeElement)) lastFocused = document.activeElement;
@@ -124,10 +130,18 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		restoreFocus(opener);
 	};
 
-	const showConfirm = () => {
+	const showConfirm = (onDiscard: () => void) => {
 		if (confirmBar) return;
 		const keep = button({ text: "Keep editing", variant: "secondary", size: "sm", onClick: dismissConfirmAndFocus });
-		const discard = button({ text: "Discard", variant: "danger", size: "sm", onClick: finish });
+		const discard = button({
+			text: "Discard",
+			variant: "danger",
+			size: "sm",
+			onClick: () => {
+				dismissConfirm();
+				onDiscard();
+			},
+		});
 		confirmBar = el("div", { className: "nw-modal__confirm", role: "group" }, [
 			el("span", { className: "nw-modal__confirm-text" }, ["Discard your changes?"]),
 			el("div", { className: "nw-modal__confirm-actions" }, [keep, discard]),
@@ -142,13 +156,17 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		focusInside();
 	}
 
-	function requestClose() {
+	function confirmThen(action: () => void) {
 		if (confirmBar) {
 			dismissConfirmAndFocus();
 			return;
 		}
-		if (isDirty?.()) showConfirm();
-		else finish();
+		if (isDirty?.()) showConfirm(action);
+		else action();
+	}
+
+	function requestClose() {
+		confirmThen(finish);
 	}
 
 	closeButton.addEventListener("click", requestClose);

@@ -256,3 +256,30 @@ describe("dialogForm and dialogFooter", () => {
 		expect(footer.el.querySelectorAll("button")).toHaveLength(1);
 	});
 });
+
+describe("confirmThen", () => {
+	test("runs the action at once when nothing is unsaved", () => {
+		const dialog = open({ isDirty: () => false });
+		let ran = 0;
+		dialog.confirmThen(() => ran++);
+		expect(ran).toBe(1);
+		expect(dialog.el.isConnected).toBe(true);
+	});
+
+	test("with unsaved changes it asks first, and only Discard runs the action", () => {
+		const dialog = open({ isDirty: () => true });
+		const buttons = () => [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-modal__confirm button")];
+		let ran = 0;
+
+		dialog.confirmThen(() => ran++);
+		expect(ran).toBe(0);
+		(buttons()[0] as HTMLButtonElement).click();
+		expect(ran).toBe(0);
+		expect(buttons()).toHaveLength(0);
+
+		dialog.confirmThen(() => ran++);
+		(buttons()[1] as HTMLButtonElement).click();
+		expect(ran).toBe(1);
+		expect(dialog.el.isConnected).toBe(true);
+	});
+});
