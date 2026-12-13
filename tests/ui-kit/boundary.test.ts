@@ -1,0 +1,55 @@
+import { describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+
+const KIT = resolve(import.meta.dir, "../../src/ui-kit");
+const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
+const LINE_COMMENT = /\/\/.*$/gm;
+const CHROME_API = /\bchrome\./;
+const TS_EXTENSION = /\.ts$/;
+const IMPORT = /(?:import|export)\s[^"']*?from\s+["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
+
+const walk = (dir: string): string[] =>
+	readdirSync(dir).flatMap((entry) => {
+		const full = join(dir, entry);
+		return statSync(full).isDirectory() ? walk(full) : [full];
+	});
+
+const kitFiles = walk(KIT).filter((file) => file.endsWith(".ts"));
+
+/** Specifiers imported by a file, with block comments removed first. */
+const importsOf = (source: string): string[] => [...source.replace(BLOCK_COMMENT, "").matchAll(IMPORT)].map((m) => m[1] ?? m[2] ?? "");
+
+describe("src/ui-kit boundary", () => {
+	test("there are kit files to check", () => {
+		expect(kitFiles.length).toBeGreaterThan(5);
+	});
+
+	test("every import stays inside src/ui-kit", () => {
+		const outside: string[] = [];
+		for (const file of kitFiles) {
+			for (const specifier of importsOf(readFileSync(file, "utf8"))) {
+				const inside = specifier.startsWith(".") && resolve(file, "..", specifier).startsWith(KIT);
+				if (!inside) outside.push(`${relative(KIT, file)} imports "${specifier}"`);
+			}
+		}
+		expect(outside).toEqual([]);
+	});
+
+	test("no chrome.* and no innerHTML", () => {
+		const offenders: string[] = [];
+		for (const file of kitFiles) {
+			const code = readFileSync(file, "utf8").replace(BLOCK_COMMENT, "").replace(LINE_COMMENT, "");
+			if (CHROME_API.test(code)) offenders.push(`${relative(KIT, file)} uses chrome.*`);
+			if (code.includes("innerHTML")) offenders.push(`${relative(KIT, file)} uses innerHTML`);
+		}
+		expect(offenders).toEqual([]);
+	});
+
+	test("the index exports every primitive", () => {
+		const index = readFileSync(join(KIT, "index.ts"), "utf8");
+		for (const file of walk(join(KIT, "primitives"))) {
+			expect(index).toContain(`./primitives/${relative(join(KIT, "primitives"), file).replace(TS_EXTENSION, "")}`);
+		}
+	});
+});

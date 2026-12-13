@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Netwrite — UI kit primitives (src/ui-kit/primitives)
+   Rules only the kit's components use. Sits after the older component rules so
+   variants win by source order; the older rules are deleted as surfaces migrate.
+   ========================================================================== */
+
+/* Buttons ------------------------------------------------------------------ */
+.nw-btn--with-icon {
+	display: inline-flex;
+	gap: var(--nw-space-2);
+	align-items: center;
+}
+
+.nw-btn--sm {
+	padding: var(--nw-space-1) var(--nw-space-3);
+	font-size: var(--nw-font-sm);
+}
+
+.nw-btn--quiet {
+	color: var(--nw-link);
+	background: transparent;
+	border: 1px solid transparent;
+}
+
+.nw-btn--quiet:hover:not(:disabled) {
+	background: var(--nw-primary-tint);
+}
+
+.nw-btn--danger {
+	color: var(--nw-bg);
+	background: var(--nw-danger);
+}
+
+.nw-btn--danger:hover:not(:disabled) {
+	filter: brightness(0.92);
+}
+
+.nw-btn[aria-busy="true"] {
+	cursor: progress;
+}
+
+/* Icon buttons: a quiet circle by default, the shape LinkedIn's own toolbar buttons use. */
+.nw-icon-btn {
+	display: inline-flex;
+	flex-shrink: 0;
+	gap: var(--nw-space-2);
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: var(--nw-icon);
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-radius: var(--nw-radius-full);
+	transition:
+		background-color var(--nw-motion-fast) ease,
+		color var(--nw-motion-fast) ease;
+}
+
+.nw-icon-btn:hover:not(:disabled) {
+	color: var(--nw-link);
+	background: var(--nw-primary-tint);
+}
+
+.nw-icon-btn:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
+}
+
+.nw-icon-btn:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+.nw-icon-btn svg {
+	pointer-events: none;
+}
+
+.nw-icon-btn--secondary {
+	background: var(--nw-bg-muted);
+	border: 1px solid var(--nw-border-light);
+}
+
+.nw-icon-btn--primary {
+	color: var(--nw-primary-contrast);
+	background: var(--nw-primary);
+}
+
+.nw-icon-btn--primary:hover:not(:disabled) {
+	color: var(--nw-primary-contrast);
+	background: var(--nw-primary-hover);
+}
+
+.nw-icon-btn--labeled {
+	width: auto;
+	padding: 0 var(--nw-space-3) 0 var(--nw-space-2);
+	font-size: var(--nw-font-sm);
+	font-weight: 500;
+	color: var(--nw-link);
+}
+
+/* Chips, pills, badges ----------------------------------------------------- */
+.nw-chip[aria-pressed="true"] {
+	color: var(--nw-link);
+	background: var(--nw-primary-tint);
+	border-color: var(--nw-link);
+}
+
+.nw-chip:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
+}
+
+.nw-pill--static {
+	cursor: default;
+}
+
+.nw-pill--static:hover {
+	background: var(--nw-bg);
+}
+
+.nw-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px var(--nw-space-2);
+	font-size: var(--nw-font-xs);
+	font-weight: 600;
+	color: var(--nw-text);
+	background: var(--nw-bg-hover);
+	border-radius: var(--nw-radius-full);
+}
+
+.nw-badge--info {
+	color: var(--nw-link);
+	background: var(--nw-primary-tint);
+}
+
+.nw-badge--success {
+	color: var(--nw-success);
+}
+
+.nw-badge--danger {
+	color: var(--nw-danger);
+	background: var(--nw-danger-tint);
+}
+
+/* Step bar ------------------------------------------------------------------ */
+.nw-steps__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--nw-space-2);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nw-steps__step[aria-disabled="true"] {
+	color: var(--nw-text-muted);
+	cursor: default;
+}
+
+.nw-steps__step:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
+}
