@@ -1,5 +1,5 @@
 import type { CommentPromptOptions, RepostPromptOptions } from "../lib";
-import { DOM, ensureEnterToSend, loadVoiceSamples, MessagesSchema, PostCommentsSchema, RepostSchema, setEditableText, UI } from "../lib";
+import { countWords, DOM, ensureEnterToSend, loadVoiceSamples, MessagesSchema, PostCommentsSchema, RepostSchema, setEditableText, UI } from "../lib";
 import { buildLinkedInCommentPrompt, buildLinkedInRepostPrompt, buildMessagesPrompt } from "../prompt";
 import {
 	createIdeaButton,
@@ -24,9 +24,6 @@ import {
 
 // LinkedIn rejects comments longer than this.
 const COMMENT_MAX_CHARS = 1250;
-
-const WHITESPACE = /\s+/;
-const countWords = (text: string): number => text.split(WHITESPACE).filter(Boolean).length;
 
 /** Median length in words of the visible comments, or undefined when there are too few to compare against. */
 const typicalWordCount = (comments: readonly string[]): number | undefined => {

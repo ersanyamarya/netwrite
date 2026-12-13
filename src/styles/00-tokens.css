@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Netwrite — Component Styles
+   Prefix: la- (the internal class prefix; kept from the old name)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Core Variables
+   -------------------------------------------------------------------------- */
+:root {
+	--la-primary: #4338ca;
+	--la-primary-hover: #3730a3;
+	--la-primary-tint: rgba(67, 56, 202, 0.12);
+	--la-primary-contrast: #fff;
+	--la-text: #111;
+	--la-text-muted: #666;
+	--la-icon: #56687a;
+	--la-bg: #fff;
+	--la-bg-muted: #fafafa;
+	--la-bg-hover: #f0f0f0;
+	--la-border: #d0d0d0;
+	--la-border-light: #e2e2e2;
+	--la-radius: 6px;
+	--la-radius-lg: 8px;
+	--la-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+	color-scheme: light;
+}

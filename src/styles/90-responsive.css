@@ -1,0 +1,33 @@
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+	.la-modal__box {
+		width: 94vw;
+		max-height: 85vh;
+		padding: 18px;
+		border-radius: 10px;
+	}
+
+	.la-list {
+		max-height: 140px;
+	}
+
+	.la-modal__actions {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+
+	.la-row {
+		flex-direction: column;
+	}
+}
+
+.la-select--inline {
+	display: inline-block;
+	width: auto;
+	max-width: 100%;
+	padding: 3px 8px;
+	font-size: 12px;
+	vertical-align: baseline;
+}

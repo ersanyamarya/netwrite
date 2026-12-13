@@ -7,14 +7,13 @@
  * Under an answer, one-click rewrites (shorter, more casual...) and a local check for AI tells
  * and length problems help polish it before it's inserted.
  */
-import { findSlop, fixPunctuation, type SlopIssue } from "../lib";
+import { countWords, findSlop, fixPunctuation, type SlopIssue } from "../lib";
 import { type AiStatus, generateReply, getAiStatus, openAiSettings, setActiveProvider } from "../lib/ai-bridge";
 import { buildRefinePrompt, REFINEMENTS } from "../prompt";
 import { btn, el, modalFooter, showModal } from "./components";
 import { showNotice } from "./notice";
 
 const COPIED_RESET_MS = 1500;
-const WHITESPACE = /\s+/;
 const EXTRA_BLANK_LINES = /\n{3,}/g;
 const OUTPUT_CLASS = "la-prompt-panel--output";
 
@@ -33,7 +32,6 @@ const MIN_WORDS_TO_WARN = 40;
 // Streaming keeps the answer scrolled to the end unless the reader has scrolled up by more than this.
 const SCROLL_FOLLOW_PX = 24;
 
-const countWords = (text: string): number => text.split(WHITESPACE).filter(Boolean).length;
 const describeLength = (text: string): string => `${countWords(text)} words · ${text.length} characters`;
 
 /** Length problems with `text`, as `SlopIssue`-shaped entries so they list alongside the AI-tell checks. */

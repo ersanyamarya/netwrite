@@ -9,8 +9,7 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "outDir": "dist",
-    "rootDir": "src",
-    "types": ["chrome-types"],
+    "types": ["chrome-types", "bun"],
     "skipLibCheck": true,
 
     // Environment setup & latest features
@@ -36,6 +35,6 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
   "exclude": ["dist", "node_modules"]
 }

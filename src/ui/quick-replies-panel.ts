@@ -6,6 +6,7 @@
  * overflowing children; it is sized to the composer it belongs to and flips below the button
  * when there is no room above.
  */
+import { normalizeWhitespace } from "../lib/text";
 import { el } from "./components";
 import { applyMessageTemplate, MESSAGE_REPLY_PRESETS, type MessageReplyPreset } from "./message-reply-modal";
 
@@ -15,7 +16,6 @@ const MIN_WIDTH = 260;
 // Below this width the preview is dropped so the panel stays short inside chat pop-ups.
 const COMPACT_WIDTH = 360;
 const GAP = 8;
-const WHITESPACE = /\s+/g;
 
 type QuickRepliesPanelArgs = {
 	readonly button: HTMLButtonElement;
@@ -75,7 +75,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 
 	function peek(preset: MessageReplyPreset) {
 		// One flowing line: the template's blank lines would waste the clamped preview's space.
-		previewText.textContent = applyMessageTemplate(preset.template, recipientName).replace(WHITESPACE, " ");
+		previewText.textContent = normalizeWhitespace(applyMessageTemplate(preset.template, recipientName));
 		for (const p of pills) p.pill.classList.toggle("is-active", p.preset.id === preset.id);
 	}
 

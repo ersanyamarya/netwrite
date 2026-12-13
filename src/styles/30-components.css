@@ -1,0 +1,479 @@
+/* --------------------------------------------------------------------------
+   Modal — Backdrop & Container
+   -------------------------------------------------------------------------- */
+.la-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.5);
+	animation: la-fade-in 0.14s ease-out;
+}
+
+.la-modal__box {
+	display: flex;
+	flex-direction: column;
+	width: min(92vw, 680px);
+	max-height: 80vh;
+	overflow: hidden;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+		sans-serif;
+	color: var(--la-text);
+	background: var(--la-bg);
+	border-radius: var(--la-radius-lg);
+	box-shadow: var(--la-shadow);
+	animation: la-modal-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes la-fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes la-modal-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96) translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.la-modal,
+	.la-modal__box {
+		animation: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Modal — Header (static)
+   -------------------------------------------------------------------------- */
+.la-modal__header {
+	display: flex;
+	flex-shrink: 0;
+	gap: 12px;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 20px 24px 16px;
+	border-bottom: 1px solid var(--la-border-light);
+}
+
+.la-modal__title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--la-text);
+}
+
+.la-modal__close {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	color: var(--la-text-muted);
+	cursor: pointer;
+	background: transparent;
+	border: none;
+	border-radius: 50%;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.la-modal__close:hover {
+	color: var(--la-text);
+	background: var(--la-bg-muted);
+}
+
+.la-modal__close:focus-visible {
+	outline: 2px solid var(--la-primary);
+	outline-offset: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Modal — Body (scrollable)
+   -------------------------------------------------------------------------- */
+.la-modal__body {
+	flex: 1 1 auto;
+	padding: 20px 24px;
+	overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Modal — Footer (static)
+   -------------------------------------------------------------------------- */
+.la-modal__footer {
+	flex-shrink: 0;
+	padding: 16px 24px 20px;
+	border-top: 1px solid var(--la-border-light);
+}
+
+.la-modal__form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.la-modal__actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Form Fields — Generic
+   -------------------------------------------------------------------------- */
+.la-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.la-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--la-text);
+}
+
+.la-hint {
+	font-size: 12px;
+	color: var(--la-text-muted);
+}
+
+.la-input,
+.la-textarea,
+.la-select {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 8px 10px;
+	font-size: 13px;
+	color: var(--la-text);
+	background: var(--la-bg);
+	border: 1px solid var(--la-border);
+	border-radius: var(--la-radius);
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.la-input:focus,
+.la-textarea:focus,
+.la-select:focus {
+	outline: none;
+	border-color: var(--la-primary);
+	box-shadow: 0 0 0 3px var(--la-primary-tint);
+}
+
+.la-textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+.la-textarea[readonly] {
+	background: var(--la-bg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Fieldset & Legend (Checkbox/Radio Lists)
+   -------------------------------------------------------------------------- */
+.la-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+
+.la-list__header {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 2px;
+}
+
+.la-list__actions {
+	display: flex;
+	flex-shrink: 0;
+	gap: 4px;
+}
+
+.la-list__action {
+	min-height: 32px;
+	padding: 0 8px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--la-primary);
+	cursor: pointer;
+	background: none;
+	border: none;
+	border-radius: var(--la-radius);
+}
+
+.la-list__action:hover {
+	background: var(--la-primary-tint);
+}
+
+.la-list__action:focus-visible {
+	outline: 2px solid var(--la-primary);
+	outline-offset: 1px;
+}
+
+.la-list__item {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 12px;
+	cursor: pointer;
+	background: var(--la-bg);
+	border: 1px solid var(--la-border-light);
+	border-radius: var(--la-radius-lg);
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.la-list__item:has(.la-checkbox:checked) {
+	background: #f3f8fd;
+	border-color: #b8d3ee;
+}
+
+.la-list__item .la-checkbox {
+	width: 18px !important;
+	height: 18px !important;
+	margin-top: 1px !important;
+}
+
+.la-list__text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--la-text);
+}
+
+/* --------------------------------------------------------------------------
+   Segmented control (pill toggle) — for a small set of mutually exclusive options
+   -------------------------------------------------------------------------- */
+.la-segmented {
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+
+.la-segmented > legend {
+	padding: 0;
+	margin-bottom: 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.la-segmented__track {
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	background: var(--la-bg-muted);
+	border: 1px solid var(--la-border-light);
+	border-radius: 999px;
+}
+
+.la-segmented__option {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	padding: 6px 12px;
+	font-size: 13px;
+	color: var(--la-text-muted);
+	text-align: center;
+	cursor: pointer;
+	border-radius: 999px;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.la-segmented__input {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.la-segmented__option:has(.la-segmented__input:checked) {
+	font-weight: 600;
+	color: var(--la-primary);
+	background: var(--la-bg);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.la-segmented__option:has(.la-segmented__input:focus-visible) {
+	outline: 2px solid var(--la-primary);
+	outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Pill group — wrapping single-choice buttons (presets, tone, length, …)
+   -------------------------------------------------------------------------- */
+.la-pills {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+
+.la-pills__header,
+.la-field__header {
+	display: flex;
+	gap: 12px;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.la-pills__header {
+	width: 100%;
+	padding: 0;
+}
+
+.la-pills__track {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.la-pill {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 14px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--la-text);
+	cursor: pointer;
+	background: var(--la-bg);
+	border: 1px solid var(--la-border);
+	border-radius: 999px;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.la-pill:hover {
+	background: var(--la-bg-hover);
+}
+
+.la-pill__input {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.la-pill:has(.la-pill__input:checked) {
+	font-weight: 600;
+	color: var(--la-primary);
+	background: var(--la-primary-tint);
+	border-color: var(--la-primary);
+	box-shadow: inset 0 0 0 0.5px var(--la-primary);
+}
+
+.la-pill:has(.la-pill__input:focus-visible) {
+	outline: 2px solid var(--la-primary);
+	outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Switch — single on/off setting
+   -------------------------------------------------------------------------- */
+.la-switch-row {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	border: 1px solid var(--la-border-light);
+	border-radius: var(--la-radius-lg);
+}
+
+.la-switch-row__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.la-switch-row__title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--la-text);
+}
+
+.la-switch {
+	position: relative;
+	flex-shrink: 0;
+	width: 44px;
+	height: 26px;
+	padding: 0;
+	cursor: pointer;
+	background: #b9b6b0;
+	border: none;
+	border-radius: 13px;
+	transition: background-color 0.15s ease;
+}
+
+.la-switch[aria-checked="true"] {
+	background: var(--la-primary);
+}
+
+.la-switch__knob {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	transition: left 0.15s ease;
+}
+
+.la-switch[aria-checked="true"] .la-switch__knob {
+	left: 21px;
+}
+
+.la-switch:focus-visible {
+	outline: 2px solid var(--la-primary);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.la-switch,
+	.la-switch__knob {
+		transition: none;
+	}
+}

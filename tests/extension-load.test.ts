@@ -70,6 +70,20 @@ describe("dist/manifest.json", () => {
 });
 
 describe("dist/ layout", () => {
+	test("bundles only the five real entry points", () => {
+		const scripts = walk(DIST)
+			.filter((path) => path.endsWith(".js"))
+			.map((path) => path.slice(DIST.length + 1))
+			.sort();
+		expect(scripts).toEqual([
+			"src/background/service-worker.js",
+			"src/content-scripts/editable-text-area.js",
+			"src/content-scripts/job-description.js",
+			"src/content-scripts/profile.js",
+			"src/options/options.js",
+		]);
+	});
+
 	test("has no underscore directories like _.._", () => {
 		const bad = walk(DIST)
 			.filter((path) => statSync(path).isDirectory())

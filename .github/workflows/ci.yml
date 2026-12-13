@@ -22,6 +22,8 @@ jobs:
 
       - run: bun test
 
+      - run: bun run typecheck
+
       - run: bunx biome check .
 
       - run: bun run security
