@@ -42,6 +42,12 @@ describe("createIdeaButton", () => {
 		expect(received).toBe(button);
 	});
 
+	test("the first-use word can match a different label, so the visible text is part of the name", () => {
+		const button = createIdeaButton(() => undefined, "Quick replies", "idea", "Quick replies");
+		expect(button.textContent).toBe("Quick replies");
+		expect(button.getAttribute("aria-label")).toBe("Quick replies");
+	});
+
 	test("takes a different icon", () => {
 		const button = createIdeaButton(() => undefined, "Draft a connection note", "connect");
 		expect(button.querySelectorAll("path").length).toBe(4);

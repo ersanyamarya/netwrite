@@ -21,8 +21,8 @@ import {
 	createRepostPromptModal,
 	createTextModal,
 	type QuickRepliesPanel,
-	showNotice,
 } from "../ui";
+import { showNotice } from "../ui-kit";
 import {
 	extractMessagingThreadDetails,
 	extractPostContent,
@@ -89,7 +89,7 @@ const attachButtonToCommentRow = (editableTextArea: Element, button: HTMLButtonE
 const openMessagingPromptModal = async (editableTextArea: Element) => {
 	const { senderName, messages } = extractMessagingThreadDetails();
 	if (!senderName && messages.length === 0) {
-		showNotice("Couldn't read this conversation", "Wait for the messages to finish loading, then click the bulb again.");
+		showNotice({ title: "Couldn't read this conversation", message: "Wait for the messages to finish loading, then click the bulb again.", tone: "error" });
 		return;
 	}
 
@@ -100,7 +100,11 @@ const openMessagingPromptModal = async (editableTextArea: Element) => {
 			senderName,
 			messages,
 		});
-		showNotice("Couldn't use this conversation's messages", "Something in them didn't look right. Reload the page and try again.");
+		showNotice({
+			title: "Couldn't use this conversation's messages",
+			message: "Something in them didn't look right. Reload the page and try again.",
+			tone: "error",
+		});
 		return;
 	}
 
@@ -127,7 +131,11 @@ const openMessagingPromptModal = async (editableTextArea: Element) => {
 const openPostPromptModal = async (editableTextArea: Element) => {
 	const { postText, comments } = extractPostDetails(editableTextArea);
 	if (!postText) {
-		showNotice("Couldn't read this post", "LinkedIn may still be loading it. Scroll the post fully into view, then click the bulb again.");
+		showNotice({
+			title: "Couldn't read this post",
+			message: "LinkedIn may still be loading it. Scroll the post fully into view, then click the bulb again.",
+			tone: "error",
+		});
 		return;
 	}
 
@@ -138,7 +146,7 @@ const openPostPromptModal = async (editableTextArea: Element) => {
 			postText,
 			comments,
 		});
-		showNotice("Couldn't use this post's text", "Something in it didn't look right. Reload the page and try again.");
+		showNotice({ title: "Couldn't use this post's text", message: "Something in it didn't look right. Reload the page and try again.", tone: "error" });
 		return;
 	}
 
@@ -178,7 +186,11 @@ const handleIdeaClick = (editableTextArea: Element) => {
 const openRepostPromptModal = async (repostButton: Element) => {
 	const postText = extractPostContent(repostButton);
 	if (!postText) {
-		showNotice("Couldn't read this post", "LinkedIn may still be loading it. Scroll the post fully into view, then click the bulb again.");
+		showNotice({
+			title: "Couldn't read this post",
+			message: "LinkedIn may still be loading it. Scroll the post fully into view, then click the bulb again.",
+			tone: "error",
+		});
 		return;
 	}
 
@@ -188,7 +200,7 @@ const openRepostPromptModal = async (repostButton: Element) => {
 			issues: parsed.error.issues,
 			postText,
 		});
-		showNotice("Couldn't use this post's text", "Something in it didn't look right. Reload the page and try again.");
+		showNotice({ title: "Couldn't use this post's text", message: "Something in it didn't look right. Reload the page and try again.", tone: "error" });
 		return;
 	}
 
@@ -234,6 +246,8 @@ const addIdeaButton = (editableTextArea: Element) => {
 			}
 			handleIdeaClick(editableTextArea);
 		},
+		isMessaging ? UI.TEXT.QUICK_REPLIES_BUTTON : undefined,
+		"idea",
 		isMessaging ? UI.TEXT.QUICK_REPLIES_BUTTON : undefined
 	);
 

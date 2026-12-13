@@ -5,8 +5,7 @@
 import type { z } from "zod";
 import type { Emotion } from "../lib";
 import { ALLOWED_EMOTIONS } from "../lib";
-import { button, dialogFooter, field, pillGroup, segmented, textArea, toggleSwitch } from "../ui-kit";
-import { showNotice } from "./notice";
+import { button, dialogFooter, field, pillGroup, segmented, showNotice, textArea, toggleSwitch } from "../ui-kit";
 
 const DEFAULT_EMOTION: Emotion = "thoughtful";
 
@@ -88,7 +87,12 @@ export const submitIfValid = <T>(schema: z.ZodType<T>, options: T, onValid: (dat
 	const parsed = schema.safeParse(options);
 	if (!parsed.success) {
 		console.warn("Netwrite prompt input validation failed:", parsed.error.issues);
-		showNotice("Some inputs need a look", "Check your take and the options, then generate the prompt again.");
+		showNotice({
+			title: "Some inputs need a look",
+			message: "Check your take and the options, then generate the prompt again.",
+			tone: "error",
+			persistent: false,
+		});
 		return false;
 	}
 	onValid(parsed.data);

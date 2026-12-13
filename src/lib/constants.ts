@@ -125,7 +125,7 @@ export const UI = {
 		GENERATE_BUTTON: "Generate prompt",
 		CANCEL_BUTTON: "Cancel",
 		REPOST_IDEA_BUTTON: "Draft a repost with your thoughts",
-		PROFILE_IDEA_BUTTON: "Generate a brief profile of this person",
+		PROFILE_IDEA_BUTTON: "Draft a summary of this profile",
 		CONNECTION_NOTE_BUTTON: "Draft a connection note for this person",
 		QUICK_REPLIES_BUTTON: "Quick replies",
 	},

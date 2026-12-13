@@ -1,7 +1,8 @@
 import { DOM, loadVoiceSamples, normalizeWhitespace, type Profile, ProfileSchema, UI } from "../lib";
 import { startHostTheme } from "../lib/host-theme";
 import { buildConnectionNotePrompt, buildProfileSummaryPrompt } from "../prompt";
-import { createConnectionNoteModal, createIdeaButton, createTextModal, showNotice } from "../ui";
+import { createConnectionNoteModal, createIdeaButton, createTextModal } from "../ui";
+import { showNotice } from "../ui-kit";
 
 // Main profile page only (e.g. /in/jane-doe/), not sub-pages like /in/jane-doe/details/experience/.
 const PROFILE_PATH_PATTERN = /^\/in\/[^/]+\/?$/;
@@ -144,14 +145,14 @@ const readProfile = async (button: HTMLButtonElement): Promise<Profile | undefin
 
 	const snapshot = buildProfileSnapshot();
 	if (!(snapshot.name || snapshot.headline)) {
-		showNotice("Couldn't read this profile", "Wait for the profile to finish loading, then click the bulb again.");
+		showNotice({ title: "Couldn't read this profile", message: "Wait for the profile to finish loading, then click the bulb again.", tone: "error" });
 		return;
 	}
 
 	const parsed = ProfileSchema.safeParse(snapshot);
 	if (!parsed.success) {
 		console.warn("Netwrite profile schema validation failed:", { issues: parsed.error.issues, snapshot });
-		showNotice("Couldn't use this profile's details", "Something in them didn't look right. Reload the page and try again.");
+		showNotice({ title: "Couldn't use this profile's details", message: "Something in them didn't look right. Reload the page and try again.", tone: "error" });
 		return;
 	}
 

@@ -104,6 +104,6 @@ const attachIdeaButton = (saveButton: Element) => {
 	if (saveButton.hasAttribute(DOM.ATTR.DATA_JOB_IDEA)) return;
 
 	saveButton.setAttribute(DOM.ATTR.DATA_JOB_IDEA, "true");
-	const ideaButton = createIdeaButton(showJobModal, "Generate an idea for this job");
+	const ideaButton = createIdeaButton(showJobModal, "Details of this job", "idea", "Details");
 	findInsertionAnchor(saveButton).insertAdjacentElement("afterend", ideaButton);
 };

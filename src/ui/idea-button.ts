@@ -29,8 +29,14 @@ export const dismissIntroLabel = (doc: Document = document): void => {
  * The button injected next to LinkedIn editors, posts and profiles: a quiet 32px circle. The first one on a page
  * also shows the word "Draft" beside the icon until any of them is used, so the entry point explains itself.
  */
-export const createIdeaButton = (onClick: (button: HTMLButtonElement) => void, label = "Draft a comment", icon: IconName = "idea"): HTMLButtonElement => {
-	const button = iconButton({ icon, label, text: INTRO_TEXT, showLabel: claimIntroLabel() });
+export const createIdeaButton = (
+	onClick: (button: HTMLButtonElement) => void,
+	label = "Draft a comment",
+	icon: IconName = "idea",
+	/** The word shown beside the icon the first time; the label should start with it. */
+	introText = INTRO_TEXT
+): HTMLButtonElement => {
+	const button = iconButton({ icon, label, text: introText, showLabel: claimIntroLabel() });
 	button.classList.add(UI.CLASSES.ROOT, UI.CLASSES.IDEA_BUTTON);
 	button.addEventListener("click", () => {
 		dismissIntroLabel();
