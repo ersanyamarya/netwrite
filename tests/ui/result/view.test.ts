@@ -250,7 +250,7 @@ describe("going back", () => {
 		text.dispatchEvent(new Event("input", { bubbles: true }));
 		find("Back")?.click();
 		expect(reopened).toBe(0);
-		const bar = dialog().querySelector(".nw-modal__confirm") as HTMLElement;
+		const bar = dialog().querySelector(".nw-confirm") as HTMLElement;
 		expect(bar).not.toBeNull();
 		const discard = [...bar.querySelectorAll("button")].find((b) => b.textContent === "Discard") as HTMLButtonElement;
 		discard.click();

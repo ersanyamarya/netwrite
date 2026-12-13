@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { checksList, linerEmptyState, linerStrip, linerText, showNotice, spinner, statusText } from "../../src/ui-kit";
+import { checksList, confirmBar, linerEmptyState, linerStrip, linerText, showNotice, spinner, statusText } from "../../src/ui-kit";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -139,5 +139,40 @@ describe("linerStrip", () => {
 		const empty = linerEmptyState("No comments to reference");
 		expect(empty.querySelector(".nw-liner__edge")?.textContent).toBe("");
 		expect(empty.textContent).toBe("No comments to reference");
+	});
+});
+
+describe("confirmBar", () => {
+	test("puts the safe choice first in focus, and each button reports its answer", () => {
+		const answers: string[] = [];
+		const bar = confirmBar({
+			message: "Remove OpenAI?",
+			confirmLabel: "Remove",
+			cancelLabel: "Keep",
+			onConfirm: () => answers.push("confirm"),
+			onCancel: () => answers.push("cancel"),
+		});
+		document.body.append(bar.el);
+		bar.focusCancel();
+		expect(document.activeElement?.textContent).toBe("Keep");
+		expect(bar.el.getAttribute("aria-label")).toBe("Remove OpenAI?");
+		const [keep, remove] = [...bar.el.querySelectorAll("button")] as [HTMLButtonElement, HTMLButtonElement];
+		keep.click();
+		remove.click();
+		expect(answers).toEqual(["cancel", "confirm"]);
+		expect(remove.classList.contains("nw-btn--danger")).toBe(true);
+	});
+
+	test("Escape cancels without reaching anything underneath", () => {
+		let cancelled = 0;
+		const bar = confirmBar({ message: "Sure?", onConfirm: () => undefined, onCancel: () => cancelled++ });
+		document.body.append(bar.el);
+		let reached = false;
+		document.body.addEventListener("keydown", () => {
+			reached = true;
+		});
+		bar.el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+		expect(cancelled).toBe(1);
+		expect(reached).toBe(false);
 	});
 });

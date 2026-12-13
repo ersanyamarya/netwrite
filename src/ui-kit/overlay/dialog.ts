@@ -1,6 +1,6 @@
 import { cx, el, uid } from "../dom";
+import { confirmBar } from "../feedback/confirm-bar";
 import { icon } from "../icons";
-import { button } from "../primitives/button";
 import { firstFieldIn, focusableIn, restoreFocus, trapTab } from "./focus";
 
 type DialogOptions = {
@@ -81,7 +81,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 
 	const opener: Element | null = options.opener ?? document.activeElement;
 	let lastFocused: HTMLElement | undefined;
-	let confirmBar: HTMLElement | undefined;
+	let confirmBarEl: HTMLElement | undefined;
 	let closed = false;
 	let pressStartedOnBackdrop = false;
 
@@ -117,8 +117,8 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	};
 
 	const dismissConfirm = () => {
-		confirmBar?.remove();
-		confirmBar = undefined;
+		confirmBarEl?.remove();
+		confirmBarEl = undefined;
 	};
 
 	const finish = () => {
@@ -131,24 +131,18 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	};
 
 	const showConfirm = (onDiscard: () => void) => {
-		if (confirmBar) return;
-		const keep = button({ text: "Keep editing", variant: "secondary", size: "sm", onClick: dismissConfirmAndFocus });
-		const discard = button({
-			text: "Discard",
-			variant: "danger",
-			size: "sm",
-			onClick: () => {
+		if (confirmBarEl) return;
+		const bar = confirmBar({
+			message: "Discard your changes?",
+			onCancel: dismissConfirmAndFocus,
+			onConfirm: () => {
 				dismissConfirm();
 				onDiscard();
 			},
 		});
-		confirmBar = el("div", { className: "nw-modal__confirm", role: "group" }, [
-			el("span", { className: "nw-modal__confirm-text" }, ["Discard your changes?"]),
-			el("div", { className: "nw-modal__confirm-actions" }, [keep, discard]),
-		]);
-		confirmBar.setAttribute("aria-label", "Discard your changes?");
-		box.insertBefore(confirmBar, footer ?? null);
-		keep.focus();
+		confirmBarEl = bar.el;
+		box.insertBefore(bar.el, footer ?? null);
+		bar.focusCancel();
 	};
 
 	function dismissConfirmAndFocus() {
@@ -157,7 +151,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	}
 
 	function confirmThen(action: () => void) {
-		if (confirmBar) {
+		if (confirmBarEl) {
 			dismissConfirmAndFocus();
 			return;
 		}

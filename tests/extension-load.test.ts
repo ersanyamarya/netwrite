@@ -69,6 +69,26 @@ describe("dist/manifest.json", () => {
 	});
 });
 
+describe("options page", () => {
+	test("is only a shell that loads its own stylesheet, not the content-script one", () => {
+		const html = readFileSync(join(DIST, "options.html"), "utf8");
+		expect(html).toContain('id="app"');
+		expect(html).toContain('href="options.css"');
+		expect(html).not.toContain("styles.css");
+		const stylesheets = [...html.matchAll(/<link[^>]*\shref="([^"]+)"/g)].map((match) => match[1] as string);
+		expect(stylesheets.filter((href) => !existsSync(join(DIST, href)))).toEqual([]);
+	});
+
+	test("its stylesheet carries the tokens, the reset and the page layout, but no host-page injection", () => {
+		const css = readFileSync(join(DIST, "options.css"), "utf8");
+		expect(css).toContain("--nw-text:");
+		expect(css).toContain('[data-nw-theme="dark"] .nw-root');
+		expect(css).toContain(".nw-options");
+		expect(css).not.toContain(".nw-idea-button");
+		expect(css).not.toContain(".nw-quick-replies");
+	});
+});
+
 describe("dist/ layout", () => {
 	test("bundles only the five real entry points", () => {
 		const scripts = walk(DIST)

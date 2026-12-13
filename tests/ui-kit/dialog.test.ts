@@ -164,7 +164,7 @@ describe("unsaved changes", () => {
 		const dialog = open({ isDirty: () => true });
 		press(document.activeElement as Element, "Escape");
 		expect(dialog.el.isConnected).toBe(true);
-		const bar = dialog.box.querySelector(".nw-modal__confirm");
+		const bar = dialog.box.querySelector(".nw-confirm");
 		expect(bar).not.toBeNull();
 		expect(document.activeElement?.textContent).toBe("Keep editing");
 		expect(confirmSpy).not.toHaveBeenCalled();
@@ -174,21 +174,19 @@ describe("unsaved changes", () => {
 	test("Keep editing dismisses the bar and returns to the form; a second Escape does the same", () => {
 		const dialog = open({ isDirty: () => true });
 		press(document.activeElement as Element, "Escape");
-		(dialog.box.querySelector(".nw-modal__confirm button") as HTMLButtonElement).click();
-		expect(dialog.box.querySelector(".nw-modal__confirm")).toBeNull();
+		(dialog.box.querySelector(".nw-confirm button") as HTMLButtonElement).click();
+		expect(dialog.box.querySelector(".nw-confirm")).toBeNull();
 		expect(dialog.el.isConnected).toBe(true);
 		press(document.activeElement as Element, "Escape");
 		press(document.activeElement as Element, "Escape");
-		expect(dialog.box.querySelector(".nw-modal__confirm")).toBeNull();
+		expect(dialog.box.querySelector(".nw-confirm")).toBeNull();
 		expect(dialog.el.isConnected).toBe(true);
 	});
 
 	test("Discard closes", () => {
 		const dialog = open({ isDirty: () => true });
 		dialog.requestClose();
-		const discard = [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-modal__confirm button")].find(
-			(b) => b.textContent === "Discard"
-		) as HTMLButtonElement;
+		const discard = [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-confirm button")].find((b) => b.textContent === "Discard") as HTMLButtonElement;
 		discard.click();
 		expect(dialog.el.isConnected).toBe(false);
 	});
@@ -268,7 +266,7 @@ describe("confirmThen", () => {
 
 	test("with unsaved changes it asks first, and only Discard runs the action", () => {
 		const dialog = open({ isDirty: () => true });
-		const buttons = () => [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-modal__confirm button")];
+		const buttons = () => [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-confirm button")];
 		let ran = 0;
 
 		dialog.confirmThen(() => ran++);

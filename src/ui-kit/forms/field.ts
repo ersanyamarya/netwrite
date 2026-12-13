@@ -12,6 +12,8 @@ type FieldOptions = {
 export type Field = {
 	el: HTMLDivElement;
 	label: HTMLLabelElement;
+	/** Replaces the hint text under the control (for a live count or a changing explanation). */
+	setHint: (text: string) => void;
 	/** Shows an error under the control (`aria-invalid`, announced politely), or clears it with no message. */
 	setError: (message?: string) => void;
 };
@@ -36,6 +38,9 @@ export const field = ({ label, control, hint, meta }: FieldOptions): Field => {
 	return {
 		el: root,
 		label: labelEl,
+		setHint: (text) => {
+			if (hintEl) hintEl.textContent = text;
+		},
 		setError: (message) => {
 			errorEl.textContent = message ?? "";
 			errorEl.hidden = !message;
@@ -48,3 +53,31 @@ export const field = ({ label, control, hint, meta }: FieldOptions): Field => {
 
 /** Fields side by side. */
 export const fieldRow = (...fields: HTMLElement[]): HTMLDivElement => el("div", { className: "nw-row" }, fields);
+
+type InlineFieldOptions = {
+	label: string;
+	/** The control the label points at. Gets an id when it has none. */
+	labelFor: HTMLElement;
+	/** The controls shown side by side (an input and its Show button, a select and Load models). */
+	controls: readonly HTMLElement[];
+	hint?: string;
+};
+
+/** A labelled row of several controls. The label points at `labelFor`; the hint describes every input in the row. */
+export const inlineField = ({ label, labelFor, controls, hint }: InlineFieldOptions): Pick<Field, "el" | "label" | "setHint"> => {
+	if (!labelFor.id) labelFor.id = uid("nw-control");
+	const labelEl = el("label", { className: "nw-label", htmlFor: labelFor.id }, [label]);
+	const hintEl = hint === undefined ? undefined : el("small", { className: "nw-hint", id: uid("nw-hint") }, [hint]);
+	if (hintEl) {
+		for (const control of controls)
+			if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)
+				control.setAttribute("aria-describedby", hintEl.id);
+	}
+	return {
+		el: el("div", { className: "nw-field" }, [labelEl, el("div", { className: "nw-field__row" }, [...controls]), ...(hintEl ? [hintEl] : [])]),
+		label: labelEl,
+		setHint: (text) => {
+			if (hintEl) hintEl.textContent = text;
+		},
+	};
+};

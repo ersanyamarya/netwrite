@@ -104,7 +104,7 @@ describe("comment dialog", () => {
 		take().value = "half a thought";
 		press(take(), "Escape");
 		expect(dialog()).not.toBeNull();
-		expect(dialog()?.querySelector(".nw-modal__confirm")).not.toBeNull();
+		expect(dialog()?.querySelector(".nw-confirm")).not.toBeNull();
 		expect(document.activeElement?.textContent).toBe("Keep editing");
 	});
 });

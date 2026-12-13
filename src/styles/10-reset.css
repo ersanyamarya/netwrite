@@ -93,7 +93,7 @@
 			.nw-segmented__option,
 			.nw-steps__step,
 			.nw-switch,
-			.nw-quick-replies__pill
+			.nw-icon-btn--secondary
 		) {
 		border: 1px solid ButtonText;
 	}

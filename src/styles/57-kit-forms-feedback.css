@@ -38,6 +38,28 @@
 	outline-offset: var(--nw-focus-offset);
 }
 
+/* A labelled row of controls: an input with its Show button, a select with Load models. */
+.nw-field__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--nw-space-2);
+}
+
+.nw-field__row > .nw-input,
+.nw-field__row > .nw-select {
+	flex: 1 1 160px;
+	width: auto;
+	min-width: 0;
+}
+
+.nw-field__row > .nw-btn {
+	flex-shrink: 0;
+}
+
+.nw-field__row [hidden] {
+	display: none;
+}
+
 /* Feedback ----------------------------------------------------------------- */
 .nw-visually-hidden {
 	position: absolute;
@@ -188,4 +210,35 @@
 
 .nw-disclosure[open] > .nw-disclosure__summary {
 	margin-bottom: var(--nw-space-1);
+}
+
+/* Inline confirmation ("Discard your changes?", "Remove this provider?"): used in dialogs and on the options page. */
+.nw-confirm {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--nw-space-3);
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--nw-space-3) var(--nw-space-4);
+	background: var(--nw-danger-tint);
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-md);
+}
+
+.nw-modal > .nw-modal__box > .nw-confirm {
+	padding-right: var(--nw-space-6);
+	padding-left: var(--nw-space-6);
+	border-width: 1px 0 0;
+	border-radius: 0;
+}
+
+.nw-confirm__text {
+	font-size: var(--nw-font-sm);
+	font-weight: 600;
+	color: var(--nw-text);
+}
+
+.nw-confirm__actions {
+	display: flex;
+	gap: var(--nw-space-2);
 }

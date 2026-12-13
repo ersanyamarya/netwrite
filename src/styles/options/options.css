@@ -1,13 +1,15 @@
-/* Options page layout. Shared tokens and field/button styles come from styles.css. */
+/* ==========================================================================
+   Netwrite — Options page layout
+   Tokens, the reset, and the field, button, badge and notice styles come from the shared partials
+   (see scripts/build-css.cjs); this file is only the page's own layout.
+   ========================================================================== */
 body {
 	margin: 0;
-	font-family: var(--nw-font-family);
 	color: var(--nw-text);
 	background: var(--nw-bg-muted);
 }
 
 .nw-options {
-	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	gap: var(--nw-space-5);
@@ -26,62 +28,41 @@ body {
 	font-size: var(--nw-font-draft);
 }
 
-.nw-options__card {
+.nw-options__subheading {
+	margin: 0;
+	font-size: var(--nw-font-md);
+}
+
+.nw-options__card,
+.nw-options__form {
 	display: flex;
 	flex-direction: column;
 	gap: var(--nw-space-5);
+}
+
+.nw-options__card {
 	padding: var(--nw-space-6);
 	background: var(--nw-bg);
 	border: 1px solid var(--nw-border-light);
 	border-radius: var(--nw-radius-md);
 }
 
-.nw-options .nw-input {
-	padding: var(--nw-space-2) var(--nw-space-3);
-	background: var(--nw-bg);
-	border: 1px solid var(--nw-border);
-	border-radius: var(--nw-radius-md);
-}
-
-.nw-options__inline {
-	display: flex;
-	gap: var(--nw-space-2);
-}
-
-.nw-options__inline .nw-btn {
-	flex-shrink: 0;
-}
-
-.nw-options__status {
-	min-height: 18px;
-	margin: 0;
-	font-size: var(--nw-font-sm);
-	color: var(--nw-text-muted);
-}
-
-.nw-options__status[data-tone="error"] {
-	color: var(--nw-danger);
-}
-
-.nw-options__status[data-tone="success"] {
-	color: var(--nw-success);
-}
-
 .nw-options__heading-row {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--nw-space-3);
 	align-items: center;
 	justify-content: space-between;
 }
 
-.nw-options__inline .nw-input,
-.nw-options__inline .nw-select {
-	flex: 1;
-	width: auto;
-	min-width: 0;
+.nw-options__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--nw-space-2);
+	justify-content: flex-end;
 }
 
-.nw-options__inline [hidden] {
+.nw-options__confirm:empty {
 	display: none;
 }
 
@@ -91,23 +72,19 @@ body {
 	gap: var(--nw-space-2);
 }
 
-.nw-providers:empty {
-	display: none;
-}
-
 .nw-provider {
 	display: flex;
 	gap: var(--nw-space-3);
 	align-items: center;
-	padding: var(--nw-space-3) var(--nw-space-3);
+	padding: var(--nw-space-3);
 	background: var(--nw-bg);
 	border: 1px solid var(--nw-border-light);
 	border-radius: var(--nw-radius-md);
 }
 
 .nw-provider[aria-current="true"] {
+	outline: 1px solid var(--nw-link);
 	border-color: var(--nw-link);
-	box-shadow: 0 0 0 3px var(--nw-primary-tint);
 }
 
 .nw-provider__radio {
@@ -116,6 +93,12 @@ body {
 	height: 16px;
 	margin: 0;
 	accent-color: var(--nw-link);
+}
+
+.nw-provider__radio:focus-visible,
+.nw-provider__body:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
 }
 
 .nw-provider__body {
@@ -149,12 +132,24 @@ body {
 	white-space: nowrap;
 }
 
-.nw-provider__badge {
-	flex-shrink: 0;
-	padding: 2px var(--nw-space-2);
-	font-size: var(--nw-font-xs);
-	font-weight: 600;
-	color: var(--nw-link);
-	background: var(--nw-primary-tint);
-	border-radius: var(--nw-radius-full);
+/* One column, edge to edge, on narrow windows and at high zoom. */
+@media (max-width: 640px) {
+	.nw-options {
+		padding: var(--nw-space-4) var(--nw-space-3);
+	}
+
+	.nw-options__card {
+		padding: var(--nw-space-4);
+	}
+
+	.nw-options__actions .nw-btn,
+	.nw-options__heading-row .nw-btn {
+		flex: 1 1 auto;
+	}
+
+	.nw-provider__name,
+	.nw-provider__meta {
+		overflow-wrap: anywhere;
+		white-space: normal;
+	}
 }

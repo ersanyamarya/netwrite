@@ -130,6 +130,6 @@ describe("message reply dialog", () => {
 		box.dispatchEvent(new Event("input", { bubbles: true }));
 		box.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
 		expect(dialog()).not.toBeNull();
-		expect(dialog()?.querySelector(".nw-modal__confirm")).not.toBeNull();
+		expect(dialog()?.querySelector(".nw-confirm")).not.toBeNull();
 	});
 });
