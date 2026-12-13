@@ -107,7 +107,8 @@ Load `dist/` through **Load unpacked** as above. `bun run dev` rebuilds on every
 | Command | What it does |
 |---|---|
 | `bun run build` | Clean build into `dist/` |
-| `bun test` | Checks the built extension (build first) |
+| `bun test` | Unit tests, plus checks on the built extension (build first) |
+| `bun run typecheck` | Type-checks `src/` and `tests/` |
 | `bun run format` | Fixes style with Ultracite (Biome) |
 | `bun run security` | Lockfile, manifest CSP, and secret checks |
 | `bun run package` | Builds and zips into `release/` |
@@ -123,14 +124,16 @@ src/
 ├── background/        # Service worker (AI calls, messaging) and encrypted voice storage
 ├── content-scripts/   # editable-text-area.ts (comments, replies, messages, reposts),
 │                      # profile.ts, job-description.ts, extract/ (DOM readers)
-├── options/           # Settings page logic
+├── options/           # Settings page, built from the UI kit (providers, sign-off name, voice)
 ├── lib/               # Selectors and constants, Zod schemas, AI client and settings,
 │                      # voice samples, the local wording check
 ├── prompt/            # One prompt builder per kind of writing
-├── ui/                # Prompt windows, quick replies, notices, base components
+├── ui/                # Prompt windows, quick replies, result window (built on the UI kit)
+├── ui-kit/            # The shared UI library: tokens, icons, buttons, forms, dialog, popover, notices
+├── styles/            # Ordered CSS partials, built into the extension's stylesheets
 └── crypto-key.ts      # AES-GCM encryption for the API token and samples
 
-public/                # manifest.json, options page, styles.css, logo.svg, icons/
+public/                # manifest.json, options.html (a shell), logo.svg, icons/
 scripts/               # Packaging, security checks, image generators
 store-assets/          # Screenshots and promo images
 tests/                 # Checks on the built extension

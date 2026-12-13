@@ -20,11 +20,14 @@ Then load the extension: open `chrome://extensions`, turn on **Developer mode**,
 ```bash
 bun run build
 bun test
+bun run typecheck
 bun run format
 bun run security
 ```
 
-- `bun test` checks the built extension, so run `bun run build` first.
+- `bun test` runs unit tests and checks the built extension, so run `bun run build` first.
+- `bun run typecheck` runs `tsc --noEmit`; the bundler doesn't typecheck.
+- Build UI from `src/ui-kit/` and the `--nw-*` tokens: no hard-coded colours, no `!important`, no `window.confirm`.
 - `bun run format` fixes style with Ultracite (Biome). The repo uses tabs, so keep them.
 - `bun run security` checks the lockfile, the manifest CSP, and tracked files for secrets.
 

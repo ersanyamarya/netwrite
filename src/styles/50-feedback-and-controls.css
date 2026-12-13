@@ -159,17 +159,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   Checkbox & Radio Rows
+   Checkbox (the size and reset that survive LinkedIn's own checkbox styles)
    -------------------------------------------------------------------------- */
-.nw-checkbox-row {
-	display: flex;
-	gap: var(--nw-space-2);
-	align-items: flex-start;
-	font-size: var(--nw-font-sm);
-	color: var(--nw-text);
-	cursor: pointer;
-}
-
 .nw-root input.nw-checkbox {
 	position: static;
 	display: inline-block;
@@ -190,18 +181,6 @@
 	width: 18px;
 	height: 18px;
 	margin-top: 1px;
-}
-
-.nw-checkbox-label {
-	display: block;
-	min-width: 0;
-	line-height: var(--nw-line-height-tight);
-	word-break: break-word;
-}
-
-.nw-checkbox-row .nw-checkbox-label {
-	padding-top: 1px;
-	word-break: break-word;
 }
 
 /* --------------------------------------------------------------------------

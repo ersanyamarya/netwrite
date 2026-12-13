@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] `bun run build`, `bun test`, `bun run format`, and `bun run security` pass
+- [ ] `bun run build`, `bun test`, `bun run typecheck`, `bun run format`, and `bun run security` pass
 - [ ] New dependencies use exact versions and `bun.lock` is updated
 - [ ] LinkedIn selectors changed only in `src/lib/constants.ts`
 - [ ] User-facing changes are in `CHANGELOG.md`

@@ -4,9 +4,32 @@ Each release's notes are the section for its version. The release workflow copie
 
 ## [Unreleased]
 
+### Added
+
+- A new look: ink-navy and liner-blue on plain paper, with a dark theme that follows LinkedIn's theme.
+- A privacy line in the result window that says where your text goes: "Stays on this page", or "Sent to the provider's address when you generate".
+- Message presets can be signed with your own name. Set it under "Name for sign-offs" in the options.
+- The first idea button on a page shows the word "Draft" until you use one.
+- Four choices at a time: tones, reply presets and message options fold the rest behind "More".
+
+### Changed
+
+- Every window is an accessible dialog: it is announced with its title, keeps keyboard focus inside, returns focus when closed, and only Escape pressed inside it closes it.
+- Closing a window or going back with unsaved edits asks inside the window, instead of a browser prompt. Removing a provider and clearing writing samples ask the same way.
+- Errors that need action stay on screen until dismissed, and notices wait while you hover or focus them.
+- The settings page is a single column that works on narrow windows and at high zoom.
+- Higher-contrast borders and focus rings, and support for forced-colors modes.
+
 ### Fixed
 
-- Quick-reply presets no longer sign every message with the original author's name. They sign with the name you save under "Name for sign-offs" in the options, or the name LinkedIn shows for you, and leave the signature out when neither is known.
+- Quick-reply presets no longer sign every message with the original author's name. They sign with the name you save, or the name LinkedIn shows for you, and leave the signature out when neither is known.
+- A provider arriving while you type in the prompt no longer pulls keyboard focus away.
+- Copy failures are reported instead of failing silently.
+
+### Removed
+
+- The green outline around post text on LinkedIn.
+- The sparkle icon.
 
 ## [0.2.0] - 2026-10-06
 
