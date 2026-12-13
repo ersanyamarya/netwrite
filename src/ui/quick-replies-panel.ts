@@ -10,7 +10,7 @@ import { normalizeWhitespace } from "../lib/text";
 import { el } from "./components";
 import { applyMessageTemplate, MESSAGE_REPLY_PRESETS, type MessageReplyPreset } from "./message-reply-modal";
 
-const PREFIX = "la-quick-replies";
+const PREFIX = "nw-quick-replies";
 const MAX_WIDTH = 440;
 const MIN_WIDTH = 260;
 // Below this width the preview is dropped so the panel stays short inside chat pop-ups.
@@ -118,7 +118,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 		position();
 		isOpen = true;
 		button.setAttribute("aria-expanded", "true");
-		button.classList.add("netwrite__idea-button--active");
+		button.classList.add("nw-idea-button--active");
 
 		document.addEventListener("pointerdown", onPointerDown, true);
 		document.addEventListener("keydown", onKeydown);
@@ -132,7 +132,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 		isOpen = false;
 		panel.remove();
 		button.setAttribute("aria-expanded", "false");
-		button.classList.remove("netwrite__idea-button--active");
+		button.classList.remove("nw-idea-button--active");
 
 		document.removeEventListener("pointerdown", onPointerDown, true);
 		document.removeEventListener("keydown", onKeydown);

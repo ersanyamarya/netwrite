@@ -127,22 +127,22 @@ const renderList = () => {
 			const radio = el("input", {
 				type: "radio",
 				name: "active-provider",
-				className: "la-provider__radio",
+				className: "nw-provider__radio",
 				checked: provider.id === inUseId,
 				"aria-label": `Use ${provider.name}`,
 			});
 			radio.addEventListener("change", () => useProvider(provider));
 
-			const body = el("button", { type: "button", className: "la-provider__body" }, [
-				el("span", { className: "la-provider__name" }, [provider.name]),
-				el("span", { className: "la-provider__meta" }, [`${provider.model} · ${hostOf(provider.baseUrl)}`]),
+			const body = el("button", { type: "button", className: "nw-provider__body" }, [
+				el("span", { className: "nw-provider__name" }, [provider.name]),
+				el("span", { className: "nw-provider__meta" }, [`${provider.model} · ${hostOf(provider.baseUrl)}`]),
 			]);
 			body.addEventListener("click", () => editProvider(provider.id));
 
-			return el("div", { className: "la-provider", "aria-current": String(provider.id === editingId) }, [
+			return el("div", { className: "nw-provider", "aria-current": String(provider.id === editingId) }, [
 				radio,
 				body,
-				...(provider.id === inUseId ? [el("span", { className: "la-provider__badge" }, ["In use"])] : []),
+				...(provider.id === inUseId ? [el("span", { className: "nw-provider__badge" }, ["In use"])] : []),
 			]);
 		})
 	);

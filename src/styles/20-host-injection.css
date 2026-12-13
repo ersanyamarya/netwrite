@@ -1,17 +1,17 @@
 /* --------------------------------------------------------------------------
    Comment Row (idea button injection)
    -------------------------------------------------------------------------- */
-.netwrite__comment-row {
+.nw-comment-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 }
 
-.netwrite__comment-editor {
+.nw-comment-editor {
 	flex: 1;
 }
 
-.netwrite__idea-button {
+.nw-idea-button {
 	display: inline-flex;
 	flex-shrink: 0;
 	align-items: center;
@@ -21,7 +21,7 @@
 	height: 32px;
 	padding: 0;
 	margin-left: 4px;
-	color: var(--la-icon);
+	color: var(--nw-icon);
 	cursor: pointer;
 	background: transparent;
 	border: none;
@@ -32,43 +32,43 @@
 		transform 0.1s ease;
 }
 
-.netwrite__idea-button svg {
+.nw-idea-button svg {
 	width: 18px;
 	height: 18px;
 	pointer-events: none;
 }
 
-.netwrite__idea-button:hover {
-	color: var(--la-primary);
-	background: var(--la-primary-tint);
+.nw-idea-button:hover {
+	color: var(--nw-primary);
+	background: var(--nw-primary-tint);
 }
 
-.netwrite__idea-button:active {
+.nw-idea-button:active {
 	transform: scale(0.9);
 }
 
-.netwrite__idea-button:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-idea-button:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 1px;
 }
 
-.netwrite__quick-actions {
+.nw-quick-actions {
 	display: inline-flex;
 	gap: 6px;
 	align-items: center;
 	margin-left: 8px;
 }
 
-.netwrite__idea-button--active {
-	color: var(--la-primary);
-	background: var(--la-primary-tint);
+.nw-idea-button--active {
+	color: var(--nw-primary);
+	background: var(--nw-primary-tint);
 }
 
 /* --------------------------------------------------------------------------
    Quick replies — popover of preset pills above a messaging composer.
    Portaled to <body> with fixed positioning so chat pop-ups can't clip it.
    -------------------------------------------------------------------------- */
-.la-quick-replies {
+.nw-quick-replies {
 	position: fixed;
 	z-index: 10000;
 	box-sizing: border-box;
@@ -77,15 +77,15 @@
 	overflow: hidden;
 	font-family:
 		-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-	color: var(--la-text);
-	background: var(--la-bg);
-	border: 1px solid var(--la-border-light);
+	color: var(--nw-text);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border-light);
 	border-radius: 12px;
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-	animation: la-modal-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
+	animation: nw-modal-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
-.la-quick-replies__header {
+.nw-quick-replies__header {
 	display: flex;
 	gap: 12px;
 	align-items: baseline;
@@ -93,40 +93,40 @@
 	padding: 14px 16px 10px;
 }
 
-.la-quick-replies__title,
-.la-quick-replies__preview-label {
+.nw-quick-replies__title,
+.nw-quick-replies__preview-label {
 	font-size: 12px;
 	font-weight: 600;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 	text-transform: uppercase;
 	letter-spacing: 0.02em;
 }
 
-.la-quick-replies__recipient {
+.nw-quick-replies__recipient {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	font-size: 12px;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 	white-space: nowrap;
 }
 
-.la-quick-replies__pills {
+.nw-quick-replies__pills {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 	padding: 0 16px;
 }
 
-.la-quick-replies__pill {
+.nw-quick-replies__pill {
 	min-height: 36px;
 	padding: 0 14px;
 	font-family: inherit;
 	font-size: 14px;
 	font-weight: 500;
-	color: var(--la-text);
+	color: var(--nw-text);
 	cursor: pointer;
-	background: var(--la-bg);
-	border: 1px solid var(--la-border);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border);
 	border-radius: 999px;
 	transition:
 		background-color 0.15s ease,
@@ -134,21 +134,21 @@
 		color 0.15s ease;
 }
 
-.la-quick-replies__pill.is-active {
+.nw-quick-replies__pill.is-active {
 	font-weight: 600;
-	color: var(--la-primary);
-	background: var(--la-primary-tint);
-	border-color: var(--la-primary);
-	box-shadow: inset 0 0 0 0.5px var(--la-primary);
+	color: var(--nw-primary);
+	background: var(--nw-primary-tint);
+	border-color: var(--nw-primary);
+	box-shadow: inset 0 0 0 0.5px var(--nw-primary);
 }
 
-.la-quick-replies__pill:focus-visible,
-.la-quick-replies__more:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-quick-replies__pill:focus-visible,
+.nw-quick-replies__more:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
-.la-quick-replies__preview {
+.nw-quick-replies__preview {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
@@ -158,11 +158,11 @@
 	border-radius: 8px;
 }
 
-.la-quick-replies__preview-label {
+.nw-quick-replies__preview-label {
 	font-size: 11px;
 }
 
-.la-quick-replies__preview-text {
+.nw-quick-replies__preview-text {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
@@ -172,15 +172,15 @@
 	white-space: pre-line;
 }
 
-.la-quick-replies--compact .la-quick-replies__preview {
+.nw-quick-replies--compact .nw-quick-replies__preview {
 	display: none;
 }
 
-.la-quick-replies--compact .la-quick-replies__more-hint {
+.nw-quick-replies--compact .nw-quick-replies__more-hint {
 	display: none;
 }
 
-.la-quick-replies__more {
+.nw-quick-replies__more {
 	display: flex;
 	flex-direction: column;
 	gap: 1px;
@@ -191,37 +191,37 @@
 	font-family: inherit;
 	text-align: left;
 	cursor: pointer;
-	background: var(--la-bg);
+	background: var(--nw-bg);
 	border: none;
-	border-top: 1px solid var(--la-border-light);
+	border-top: 1px solid var(--nw-border-light);
 }
 
-.la-quick-replies__more:hover {
-	background: var(--la-bg-muted);
+.nw-quick-replies__more:hover {
+	background: var(--nw-bg-muted);
 }
 
-.la-quick-replies__more-title {
+.nw-quick-replies__more-title {
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--la-primary);
+	color: var(--nw-primary);
 }
 
-.la-quick-replies__more-title::after {
+.nw-quick-replies__more-title::after {
 	content: " \203A";
 }
 
-.la-quick-replies__more-hint {
+.nw-quick-replies__more-hint {
 	font-size: 12px;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.la-quick-replies {
+	.nw-quick-replies {
 		animation: none;
 	}
 }
 
-.netwrite__commentary-text {
+.nw-commentary-text {
 	padding: 2px;
 	border: 1px solid #99cc00;
 	border-radius: 4px;

@@ -33,7 +33,7 @@ export const createConnectionNoteModal = (args: ConnectionNoteModalArgs): void =
 	);
 	const extra = textArea("", false, "e.g. mention we both spoke at the same meetup");
 	extra.rows = 2;
-	const extraField = el("div", { className: "la-field" }, [el("label", { className: "la-label" }, ["Extra instructions (optional)"]), extra]);
+	const extraField = el("div", { className: "nw-field" }, [el("label", { className: "nw-label" }, ["Extra instructions (optional)"]), extra]);
 
 	const form = modalForm([postPreview(profileSummary(profile), "Connecting with"), yourTake.el, tone.el, limit.el, extraField], (event) => {
 		event.preventDefault();
@@ -50,7 +50,7 @@ export const createConnectionNoteModal = (args: ConnectionNoteModalArgs): void =
 		const { hide, show } = modal;
 		if (submitIfValid(ConnectionNotePromptOptionsSchema, options, (data) => onSubmit(data, show))) hide();
 	});
-	form.classList.add("la-compose");
+	form.classList.add("nw-compose");
 
 	const footer = composeFooter("Opens the prompt, ready to copy.", "Generate prompt", () => modal?.close(), form.id);
 	modal = showModal(`Connect with ${profile.name || "this person"}`, [form], footer);

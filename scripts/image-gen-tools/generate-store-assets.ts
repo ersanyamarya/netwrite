@@ -49,8 +49,8 @@ body{margin:0;width:1280px;height:800px;overflow:hidden;background:#f3f2ef;font-
 .feed{position:absolute;top:116px;left:0;right:0;bottom:0;padding:32px 0;display:flex;flex-direction:column;gap:20px;align-items:center}
 .card{width:620px;height:260px;background:#fff;border-radius:8px;border:1px solid #e2e2e2;padding:20px}
 .card i{display:block;height:12px;border-radius:6px;background:#e9e8e4;margin-bottom:14px}
-.la-modal{align-items:flex-start;padding-top:140px;background:rgba(20,30,45,.3);animation:none}
-.la-modal__box{max-height:630px;animation:none}
+.nw-modal{align-items:flex-start;padding-top:140px;background:rgba(20,30,45,.3);animation:none}
+.nw-modal__box{max-height:630px;animation:none}
 `;
 
 const shell = (styles: string, caption: readonly [string, string]) => `<!doctype html><html><head><meta charset="utf-8">
@@ -76,7 +76,7 @@ const modalScene = async (browser: Browser, bundle: string, styles: string, capt
 
 const generateReply = async (page: Page) => {
 	await page.getByRole("button", { name: "Generate", exact: true }).click();
-	await page.waitForFunction(() => document.querySelector(".la-prompt-panel--output")?.textContent?.includes("."), undefined, { timeout: 10_000 });
+	await page.waitForFunction(() => document.querySelector(".nw-prompt-panel--output")?.textContent?.includes("."), undefined, { timeout: 10_000 });
 	await page.waitForTimeout(250);
 };
 
@@ -121,7 +121,7 @@ async function main() {
 		comments: SCENE.comments,
 		reply: SCENE.commentReply,
 	});
-	await page.locator(".la-modal textarea").first().fill(SCENE.commentTake);
+	await page.locator(".nw-modal textarea").first().fill(SCENE.commentTake);
 	await finish(await page.screenshot(), "screenshot-1-comment.png");
 
 	// 2. Generated answer
@@ -134,7 +134,7 @@ async function main() {
 		if (subline) subline.textContent = sub;
 	}, CAPTIONS.answer);
 	await finish(await page.screenshot(), "screenshot-2-answer.png");
-	const box = await page.locator(".la-modal__box").boundingBox();
+	const box = await page.locator(".nw-modal__box").boundingBox();
 	if (!box) throw new Error("Modal not found for the marquee crop");
 	const modalPng = await page.screenshot({ clip: box });
 
@@ -145,11 +145,11 @@ async function main() {
 		profile: SCENE.profile,
 		reply: SCENE.noteReply,
 	});
-	await page.locator(".la-modal textarea").first().fill(SCENE.noteTake);
+	await page.locator(".nw-modal textarea").first().fill(SCENE.noteTake);
 	await finish(await page.screenshot(), "screenshot-3-connection-note.png");
 
 	// 4. Provider settings: the real options page, under a caption
-	const dir = await mkdtemp(join(tmpdir(), "la-store-"));
+	const dir = await mkdtemp(join(tmpdir(), "nw-store-"));
 	const optionsUrl = `file://${resolve("public/options.html")}`;
 	await writeFile(
 		join(dir, "options.html"),

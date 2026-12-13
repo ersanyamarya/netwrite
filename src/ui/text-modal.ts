@@ -15,7 +15,7 @@ import { showNotice } from "./notice";
 
 const COPIED_RESET_MS = 1500;
 const EXTRA_BLANK_LINES = /\n{3,}/g;
-const OUTPUT_CLASS = "la-prompt-panel--output";
+const OUTPUT_CLASS = "nw-prompt-panel--output";
 
 const COPY_ICON =
 	'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
@@ -47,11 +47,11 @@ const findLengthProblems = (text: string, { maxChars, typicalWords }: Pick<TextM
 /** Copy button that briefly switches to "Copied" after a successful copy. */
 const copyButton = (getText: () => string, label: string, variant: "primary" | "secondary"): HTMLButtonElement => {
 	const button = btn("", variant);
-	button.classList.add("la-btn--icon");
+	button.classList.add("nw-btn--icon");
 	const setCopied = (copied: boolean) => {
 		button.innerHTML = copied ? CHECK_ICON : COPY_ICON;
 		button.append(el("span", {}, [copied ? "Copied" : label]));
-		button.classList.toggle("la-btn--success", copied);
+		button.classList.toggle("nw-btn--success", copied);
 	};
 	setCopied(false);
 
@@ -71,7 +71,7 @@ const copyButton = (getText: () => string, label: string, variant: "primary" | "
 
 const iconButton = (icon: string, label: string, variant: "primary" | "secondary"): HTMLButtonElement => {
 	const button = btn("", variant);
-	button.classList.add("la-btn--icon");
+	button.classList.add("nw-btn--icon");
 	button.innerHTML = icon;
 	button.append(el("span", {}, [label]));
 	return button;
@@ -109,29 +109,29 @@ export const createTextModal = (
 ): void => {
 	const originalPrompt = text.replace(EXTRA_BLANK_LINES, "\n\n");
 
-	const steps = el("nav", { className: "la-steps", "aria-label": "Steps" });
-	const label = el("span", { className: "la-label" });
-	const stats = el("small", { className: "la-hint" });
-	const resetLink = el("button", { type: "button", className: "la-link", hidden: true }, ["Undo edits"]);
-	const promptInput = el("textarea", { className: "la-prompt-panel", value: originalPrompt, readOnly: !generate, spellcheck: false });
+	const steps = el("nav", { className: "nw-steps", "aria-label": "Steps" });
+	const label = el("span", { className: "nw-label" });
+	const stats = el("small", { className: "nw-hint" });
+	const resetLink = el("button", { type: "button", className: "nw-link", hidden: true }, ["Undo edits"]);
+	const promptInput = el("textarea", { className: "nw-prompt-panel", value: originalPrompt, readOnly: !generate, spellcheck: false });
 	promptInput.setAttribute("aria-label", title);
-	const answerPanel = el("div", { className: `la-prompt-panel ${OUTPUT_CLASS}`, tabIndex: 0, hidden: true });
+	const answerPanel = el("div", { className: `nw-prompt-panel ${OUTPUT_CLASS}`, tabIndex: 0, hidden: true });
 	answerPanel.setAttribute("aria-label", "Generated answer");
-	const checks = el("div", { className: "la-checks", hidden: true });
-	const refineBar = el("div", { className: "la-chips", role: "group", hidden: true });
+	const checks = el("div", { className: "nw-checks", hidden: true });
+	const refineBar = el("div", { className: "nw-chips", role: "group", hidden: true });
 	refineBar.setAttribute("aria-label", "Rewrite the answer");
-	const content = el("div", { className: "la-field la-compose" }, [
+	const content = el("div", { className: "nw-field nw-compose" }, [
 		steps,
-		el("div", { className: "la-field__header" }, [label, el("span", { className: "la-field__meta" }, [resetLink, stats])]),
+		el("div", { className: "nw-field__header" }, [label, el("span", { className: "nw-field__meta" }, [resetLink, stats])]),
 		promptInput,
 		answerPanel,
 		checks,
 		refineBar,
 	]);
 
-	const hint = el("small", { className: "la-hint" });
-	const actions = el("div", { className: "la-modal__actions" });
-	const footer = modalFooter([el("div", { className: "la-modal__footer-row" }, [hint, actions])]);
+	const hint = el("small", { className: "nw-hint" });
+	const actions = el("div", { className: "nw-modal__actions" });
+	const footer = modalFooter([el("div", { className: "nw-modal__footer-row" }, [hint, actions])]);
 
 	let stopGenerating: (() => void) | undefined;
 	const stop = () => {
@@ -171,7 +171,7 @@ export const createTextModal = (
 		steps.hidden = available.length < 2;
 		steps.replaceChildren(
 			...available.map((step, index) => {
-				const button = el("button", { type: "button", className: "la-steps__step" }, [`${index + 1}. ${STEP_LABELS[step]}`]);
+				const button = el("button", { type: "button", className: "nw-steps__step" }, [`${index + 1}. ${STEP_LABELS[step]}`]);
 				if (step === view) button.setAttribute("aria-current", "step");
 				button.disabled = step === view || (step === "answer" && !answer);
 				button.addEventListener("click", () => {
@@ -191,7 +191,7 @@ export const createTextModal = (
 
 		const picker = el(
 			"select",
-			{ className: "la-select la-select--inline" },
+			{ className: "nw-select nw-select--inline" },
 			providers.map((p) => new Option(`${p.name} · ${p.model}`, p.id, false, p.id === aiStatus?.activeId))
 		);
 		picker.setAttribute("aria-label", "Provider to generate with");
@@ -239,7 +239,7 @@ export const createTextModal = (
 	const showLocalActions = (backBtn: HTMLButtonElement, copyBtn: HTMLButtonElement) => {
 		hint.replaceChildren(LOCAL_HINT);
 		if (generate && aiStatus) {
-			const setupLink = el("button", { type: "button", className: "la-link" }, ["Generate here instead"]);
+			const setupLink = el("button", { type: "button", className: "nw-link" }, ["Generate here instead"]);
 			setupLink.addEventListener("click", openAiSettings);
 			hint.append(" ", setupLink);
 		}
@@ -286,7 +286,7 @@ export const createTextModal = (
 	};
 
 	const fixPunctuationLink = (): HTMLButtonElement => {
-		const fixBtn = el("button", { type: "button", className: "la-link" }, ["Fix punctuation"]);
+		const fixBtn = el("button", { type: "button", className: "nw-link" }, ["Fix punctuation"]);
 		fixBtn.addEventListener("click", () => {
 			answer = fixPunctuation(answer);
 			answerPanel.textContent = answer;
@@ -297,17 +297,17 @@ export const createTextModal = (
 	};
 
 	const problemNodes = (problems: SlopIssue[]): Node[] => [
-		el("small", { className: "la-checks__title" }, ["Worth a look before you post"]),
+		el("small", { className: "nw-checks__title" }, ["Worth a look before you post"]),
 		el(
 			"ul",
-			{ className: "la-checks__list" },
+			{ className: "nw-checks__list" },
 			problems.map((problem) => el("li", {}, [problem.label]))
 		),
 		...(problems.some((problem) => problem.fixable) ? [fixPunctuationLink()] : []),
 	];
 
 	const checkNodes = (problems: SlopIssue[]): Node[] =>
-		problems.length ? problemNodes(problems) : [el("small", { className: "la-hint" }, ["No AI tells or length problems found."])];
+		problems.length ? problemNodes(problems) : [el("small", { className: "nw-hint" }, ["No AI tells or length problems found."])];
 
 	const showChecks = (problems: SlopIssue[]) => {
 		checks.hidden = false;
@@ -326,9 +326,9 @@ export const createTextModal = (
 
 	const renderRefineBar = () => {
 		refineBar.replaceChildren(
-			el("small", { className: "la-hint" }, ["Rewrite:"]),
+			el("small", { className: "nw-hint" }, ["Rewrite:"]),
 			...REFINEMENTS.map(({ label: chipLabel, instruction }) => {
-				const chip = el("button", { type: "button", className: "la-chip" }, [chipLabel]);
+				const chip = el("button", { type: "button", className: "nw-chip" }, [chipLabel]);
 				chip.addEventListener("click", () => showAnswer(true, instruction));
 				return chip;
 			})

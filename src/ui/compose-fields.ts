@@ -24,19 +24,19 @@ const toEmotionLabel = (emotion: string): string => emotion.charAt(0).toUpperCas
 
 /** The post, clamped to three lines with a toggle to read it in full. */
 export const postPreview = (postText: string, label = "The post"): HTMLDivElement => {
-	const toggle = el("button", { type: "button", className: "la-post-preview__toggle" }, ["Show full post"]);
-	const preview = el("div", { className: "la-post-preview la-post-preview--clamped" }, [
-		el("span", { className: "la-label" }, [label]),
-		el("div", { className: "la-post-preview__text" }, [postText]),
+	const toggle = el("button", { type: "button", className: "nw-post-preview__toggle" }, ["Show full post"]);
+	const preview = el("div", { className: "nw-post-preview nw-post-preview--clamped" }, [
+		el("span", { className: "nw-label" }, [label]),
+		el("div", { className: "nw-post-preview__text" }, [postText]),
 		toggle,
 	]);
 	toggle.addEventListener("click", () => {
-		const clamped = preview.classList.toggle("la-post-preview--clamped");
+		const clamped = preview.classList.toggle("nw-post-preview--clamped");
 		toggle.textContent = clamped ? "Show full post" : "Show less";
 	});
 	// Once laid out, drop the toggle for posts short enough to fit in the clamped lines.
 	requestAnimationFrame(() => {
-		const text = preview.querySelector(".la-post-preview__text");
+		const text = preview.querySelector(".nw-post-preview__text");
 		if (text && text.scrollHeight <= text.clientHeight) toggle.hidden = true;
 	});
 	return preview;
@@ -46,9 +46,9 @@ export const postPreview = (postText: string, label = "The post"): HTMLDivElemen
 export const yourTakeField = (hint: string, placeholder: string): { el: HTMLDivElement; input: HTMLTextAreaElement } => {
 	const input = textArea("", false, placeholder);
 	input.rows = 4;
-	input.classList.add("la-textarea--primary");
-	const wrapper = el("div", { className: "la-field" }, [
-		el("div", { className: "la-field__header" }, [el("label", { className: "la-label" }, ["Your take"]), el("small", { className: "la-hint" }, [hint])]),
+	input.classList.add("nw-textarea--primary");
+	const wrapper = el("div", { className: "nw-field" }, [
+		el("div", { className: "nw-field__header" }, [el("label", { className: "nw-label" }, ["Your take"]), el("small", { className: "nw-hint" }, [hint])]),
 		input,
 	]);
 	return { el: wrapper, input };
@@ -82,7 +82,7 @@ export const instructionsFields = (subject: string, placeholder: string) => {
 	const factCheck = toggleSwitch("Ask for a quick fact check", `The AI checks the topic online so the ${subject} stays accurate`, true);
 	const extra = textArea("", false, placeholder);
 	extra.rows = 2;
-	const extraField = el("div", { className: "la-field" }, [el("label", { className: "la-label" }, ["Extra instructions (optional)"]), extra]);
+	const extraField = el("div", { className: "nw-field" }, [el("label", { className: "nw-label" }, ["Extra instructions (optional)"]), extra]);
 
 	return {
 		factCheckEl: factCheck.el,
@@ -110,5 +110,5 @@ export const submitIfValid = <T>(schema: z.ZodType<T>, options: T, onValid: (dat
 /** Footer with a short hint on the left and Cancel / submit on the right. */
 export const composeFooter = (hint: string, submitLabel: string, onCancel: () => void, formId: string): HTMLElement =>
 	modalFooter([
-		el("div", { className: "la-modal__footer-row" }, [el("small", { className: "la-hint" }, [hint]), modalButtons("Cancel", submitLabel, onCancel, formId)]),
+		el("div", { className: "nw-modal__footer-row" }, [el("small", { className: "nw-hint" }, [hint]), modalButtons("Cancel", submitLabel, onCancel, formId)]),
 	]);

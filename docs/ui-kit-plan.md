@@ -71,9 +71,9 @@ Every piece of Netwrite UI (idea button, quick replies, the four form modals, th
 
 | Done | Task | Model |
 |---|---|---|
-| [ ] | Rename CSS classes `la-*` and `netwrite__*` to `nw-*` (keep BEM shape: `nw-block__elem--mod`) across `src/styles/**`, `src/**/*.ts`, `public/options.html`. Accept: rg check above for classes. | claude-agent/haiku |
-| [ ] | Rename attributes `data-la-*` to `data-nw-*` in `src/lib/constants.ts` (`DOM.ATTR`) and any literal uses; rename `AI_GENERATE_PORT` value `la-generate` to `nw-generate` in `src/lib/ai-bridge.ts` (both ends import the constant; confirm with `trail callers AI_GENERATE_PORT`). Accept: rg check, generation still streams after a full extension reload. | claude-agent/haiku |
-| [ ] | Docs: replace `linkedin-assist__*` and `la-` mentions in `CLAUDE.md` and `README.md` with `nw-`. Accept: rg check for docs. | claude-agent/haiku |
+| [x] | Rename CSS classes `la-*` and `netwrite__*` to `nw-*` (keep BEM shape: `nw-block__elem--mod`) across `src/styles/**`, `src/**/*.ts`, `public/options.html`. Accept: rg check above for classes. | claude-agent/haiku |
+| [x] | Rename attributes `data-la-*` to `data-nw-*` in `src/lib/constants.ts` (`DOM.ATTR`) and any literal uses; rename `AI_GENERATE_PORT` value `la-generate` to `nw-generate` in `src/lib/ai-bridge.ts` (both ends import the constant; confirm with `trail callers AI_GENERATE_PORT`). Accept: rg check, generation still streams after a full extension reload. | claude-agent/haiku |
+| [x] | Docs: replace `linkedin-assist__*` and `la-` mentions in `CLAUDE.md` and `README.md` with `nw-`. Accept: rg check for docs. | claude-agent/haiku |
 
 ## Phase 3: Tokens, themes and the scoped reset
 

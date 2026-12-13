@@ -60,6 +60,6 @@ export const fieldset = (legend: string | undefined, children: (Node | string)[]
 export const labeled = (labelText: string, input: HTMLElement, hint?: string): HTMLDivElement =>
 	el(
 		"div",
-		{ className: "la-field" },
-		[el("label", { className: "la-label" }, [labelText]), input, hint ? el("small", { className: "la-hint" }, [hint]) : null].filter(Boolean) as Node[]
+		{ className: "nw-field" },
+		[el("label", { className: "nw-label" }, [labelText]), input, hint ? el("small", { className: "nw-hint" }, [hint]) : null].filter(Boolean) as Node[]
 	);

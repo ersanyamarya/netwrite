@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
    Notice — replaces blocking browser alerts
    -------------------------------------------------------------------------- */
-.la-notice {
+.nw-notice {
 	position: fixed;
 	bottom: 24px;
 	left: 50%;
@@ -14,22 +14,22 @@
 	padding: 14px 12px 14px 16px;
 	font-family:
 		-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-	color: var(--la-text);
-	background: var(--la-bg);
-	border: 1px solid var(--la-border-light);
+	color: var(--nw-text);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border-light);
 	border-radius: 12px;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 	transform: translateX(-50%);
-	animation: la-notice-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+	animation: nw-notice-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 /* With a modal open (e.g. a form validation notice), sit at the top so the modal's buttons stay clear. */
-.la-modal ~ .la-notice {
+.nw-modal ~ .nw-notice {
 	top: 24px;
 	bottom: auto;
 }
 
-@keyframes la-notice-in {
+@keyframes nw-notice-in {
 	from {
 		opacity: 0;
 		transform: translate(-50%, 8px);
@@ -41,14 +41,14 @@
 	}
 }
 
-.la-notice__icon {
+.nw-notice__icon {
 	display: flex;
 	flex-shrink: 0;
 	margin-top: 1px;
 	color: #b24020;
 }
 
-.la-notice__text {
+.nw-notice__text {
 	display: flex;
 	flex-grow: 1;
 	flex-direction: column;
@@ -56,18 +56,18 @@
 	min-width: 0;
 }
 
-.la-notice__title {
+.nw-notice__title {
 	font-size: 14px;
 	font-weight: 600;
 }
 
-.la-notice__message {
+.nw-notice__message {
 	font-size: 13px;
 	line-height: 1.45;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 }
 
-.la-notice__dismiss {
+.nw-notice__dismiss {
 	display: flex;
 	flex-shrink: 0;
 	align-items: center;
@@ -75,46 +75,46 @@
 	width: 36px;
 	height: 36px;
 	padding: 0;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 	cursor: pointer;
 	background: transparent;
 	border: none;
 	border-radius: 50%;
 }
 
-.la-notice__dismiss:hover {
-	background: var(--la-bg-muted);
+.nw-notice__dismiss:hover {
+	background: var(--nw-bg-muted);
 }
 
-.la-notice__dismiss:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-notice__dismiss:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.la-notice {
+	.nw-notice {
 		animation: none;
 	}
 }
 
-.la-post-preview {
+.nw-post-preview {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	padding: 12px 14px;
 	background: #f7f6f3;
-	border-radius: var(--la-radius-lg);
+	border-radius: var(--nw-radius-lg);
 }
 
-.la-post-preview__text {
+.nw-post-preview__text {
 	font-size: 14px;
 	line-height: 1.5;
-	color: var(--la-text);
+	color: var(--nw-text);
 	white-space: pre-line;
 }
 
 /* Collapsed, paragraphs run together so the three visible lines aren't spent on blank lines. */
-.la-post-preview--clamped .la-post-preview__text {
+.nw-post-preview--clamped .nw-post-preview__text {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
@@ -122,29 +122,29 @@
 	white-space: normal;
 }
 
-.la-post-preview__toggle {
+.nw-post-preview__toggle {
 	align-self: flex-start;
 	min-height: 32px;
 	padding: 0;
 	font-family: inherit;
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--la-primary);
+	color: var(--nw-primary);
 	cursor: pointer;
 	background: none;
 	border: none;
 }
 
-.la-post-preview__toggle:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-post-preview__toggle:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
-.la-compose .la-textarea--primary {
-	border: 1.5px solid var(--la-primary);
+.nw-compose .nw-textarea--primary {
+	border: 1.5px solid var(--nw-primary);
 }
 
-.la-modal__footer-row {
+.nw-modal__footer-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
@@ -152,7 +152,7 @@
 	justify-content: space-between;
 }
 
-.la-modal__footer-row .la-btn {
+.nw-modal__footer-row .nw-btn {
 	min-height: 40px;
 	font-weight: 600;
 	border-radius: 20px;
@@ -161,16 +161,16 @@
 /* --------------------------------------------------------------------------
    Checkbox & Radio Rows
    -------------------------------------------------------------------------- */
-.la-checkbox-row {
+.nw-checkbox-row {
 	display: flex;
 	gap: 6px;
 	align-items: flex-start;
 	font-size: 13px;
-	color: var(--la-text);
+	color: var(--nw-text);
 	cursor: pointer;
 }
 
-.la-checkbox {
+.nw-checkbox {
 	position: static !important;
 	display: inline-block !important;
 	visibility: visible !important;
@@ -181,24 +181,24 @@
 	vertical-align: middle;
 	-webkit-appearance: checkbox !important;
 	appearance: auto !important;
-	accent-color: var(--la-primary);
+	accent-color: var(--nw-primary);
 	background: transparent !important;
 	border: none !important;
 	opacity: 1 !important;
 }
 
-.la-checkbox[type="radio"] {
+.nw-checkbox[type="radio"] {
 	-webkit-appearance: radio !important;
 }
 
-.la-checkbox-label {
+.nw-checkbox-label {
 	display: block;
 	min-width: 0;
 	line-height: 1.3;
 	word-break: break-word;
 }
 
-.la-checkbox-row .la-checkbox-label {
+.nw-checkbox-row .nw-checkbox-label {
 	padding-top: 1px;
 	word-break: break-word;
 }
@@ -206,14 +206,14 @@
 /* --------------------------------------------------------------------------
    Field Row (Inline Fields)
    -------------------------------------------------------------------------- */
-.la-row {
+.nw-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
 	align-items: flex-start;
 }
 
-.la-row > .la-field {
+.nw-row > .nw-field {
 	flex: 1 1 0;
 	min-width: 0;
 }
@@ -221,7 +221,7 @@
 /* --------------------------------------------------------------------------
    Buttons
    -------------------------------------------------------------------------- */
-.la-btn {
+.nw-btn {
 	padding: 8px 16px;
 	font-size: 14px;
 	font-weight: 500;
@@ -233,32 +233,32 @@
 		opacity 0.15s;
 }
 
-.la-btn:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-btn:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
-.la-btn--primary {
-	color: var(--la-primary-contrast);
-	background: var(--la-primary);
+.nw-btn--primary {
+	color: var(--nw-primary-contrast);
+	background: var(--nw-primary);
 }
 
-.la-btn--primary:hover {
-	background: var(--la-primary-hover);
+.nw-btn--primary:hover {
+	background: var(--nw-primary-hover);
 }
 
-.la-btn:disabled,
-.la-btn--primary:disabled {
+.nw-btn:disabled,
+.nw-btn--primary:disabled {
 	cursor: default;
 	opacity: 0.6;
 }
 
-.la-btn--secondary {
-	color: var(--la-text);
-	background: var(--la-bg-muted);
-	border: 1px solid var(--la-border-light);
+.nw-btn--secondary {
+	color: var(--nw-text);
+	background: var(--nw-bg-muted);
+	border: 1px solid var(--nw-border-light);
 }
 
-.la-btn--secondary:hover {
-	background: var(--la-bg-hover);
+.nw-btn--secondary:hover {
+	background: var(--nw-bg-hover);
 }

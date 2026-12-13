@@ -16,15 +16,15 @@ let current: { remove: () => void } | undefined;
 export const showNotice = (title: string, message: string): void => {
 	current?.remove();
 
-	const icon = el("span", { className: "la-notice__icon", innerHTML: WARNING_ICON });
-	const dismiss = el("button", { type: "button", className: "la-notice__dismiss", innerHTML: UI.SVG.CLOSE });
+	const icon = el("span", { className: "nw-notice__icon", innerHTML: WARNING_ICON });
+	const dismiss = el("button", { type: "button", className: "nw-notice__dismiss", innerHTML: UI.SVG.CLOSE });
 	dismiss.setAttribute("aria-label", "Dismiss");
 
-	const notice = el("div", { className: "la-notice", role: "alert" }, [
+	const notice = el("div", { className: "nw-notice", role: "alert" }, [
 		icon,
-		el("div", { className: "la-notice__text" }, [
-			el("div", { className: "la-notice__title" }, [title]),
-			el("div", { className: "la-notice__message" }, [message]),
+		el("div", { className: "nw-notice__text" }, [
+			el("div", { className: "nw-notice__title" }, [title]),
+			el("div", { className: "nw-notice__message" }, [message]),
 		]),
 		dismiss,
 	]);

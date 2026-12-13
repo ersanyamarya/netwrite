@@ -4,7 +4,7 @@
  * (CORS), and they shouldn't see the token. The worker does the call and streams text back.
  */
 
-export const AI_GENERATE_PORT = "la-generate";
+export const AI_GENERATE_PORT = "nw-generate";
 
 export type AiProviderSummary = { id: string; name: string; model: string };
 /** What content scripts may know about the setup: never the token or the full URL. */

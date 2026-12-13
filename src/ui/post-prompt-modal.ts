@@ -63,7 +63,7 @@ export const createPostCommentPromptModal = (args: CommentPromptModalArgs): void
 			if (submitIfValid(CommentPromptOptionsSchema, options, (data) => onSubmit(data, show))) hide();
 		}
 	);
-	form.classList.add("la-compose");
+	form.classList.add("nw-compose");
 
 	const footer = composeFooter("Opens the prompt, ready to copy.", "Generate prompt", () => modal?.close(), form.id);
 	modal = showModal(replyTo ? "Reply to this comment" : "Comment on this post", [form], footer);

@@ -127,11 +127,11 @@ const latestMessageFrom = (data: Messages, name: string) => {
 
 /** Card showing who you're replying to and what they last said, so the context stays in view. */
 const contextCard = () => {
-	const avatar = el("div", { className: "la-reply-context__avatar" });
+	const avatar = el("div", { className: "nw-reply-context__avatar" });
 	avatar.setAttribute("aria-hidden", "true");
-	const title = el("div", { className: "la-reply-context__title" });
-	const message = el("div", { className: "la-reply-context__message" });
-	const card = el("div", { className: "la-reply-context" }, [avatar, el("div", { className: "la-reply-context__text" }, [title, message])]);
+	const title = el("div", { className: "nw-reply-context__title" });
+	const message = el("div", { className: "nw-reply-context__message" });
+	const card = el("div", { className: "nw-reply-context" }, [avatar, el("div", { className: "nw-reply-context__text" }, [title, message])]);
 
 	const update = (data: Messages, recipient: string) => {
 		const latest = latestMessageFrom(data, recipient);
@@ -191,16 +191,16 @@ const createPresetControls = () => {
 	);
 	const preview = textArea("");
 	preview.rows = 7;
-	const charCount = el("small", { className: "la-hint" });
+	const charCount = el("small", { className: "nw-hint" });
 	const updateCharCount = () => {
 		charCount.textContent = `${preview.value.length} characters · edit freely`;
 	};
 	preview.addEventListener("input", updateCharCount);
-	const previewSection = el("div", { className: "la-field" }, [
-		el("div", { className: "la-field__header" }, [el("label", { className: "la-label" }, ["Message"]), charCount]),
+	const previewSection = el("div", { className: "nw-field" }, [
+		el("div", { className: "nw-field__header" }, [el("label", { className: "nw-label" }, ["Message"]), charCount]),
 		preview,
 	]);
-	const section = el("div", { className: "la-compose__section" }, [group.el, previewSection]);
+	const section = el("div", { className: "nw-compose__section" }, [group.el, previewSection]);
 	return { group, preview, section, updateCharCount };
 };
 
@@ -212,7 +212,7 @@ const createPromptControls = () => {
 	const cta = toggleSwitch("Include a call-to-action", "Ends the reply with a clear next step");
 	const extraInstructions = textArea("", false, "e.g. mention I'm free next Tuesday afternoon");
 	extraInstructions.rows = 3;
-	const section = el("div", { className: "la-compose__section" }, [
+	const section = el("div", { className: "nw-compose__section" }, [
 		tone.el,
 		length.el,
 		intent.el,
@@ -253,7 +253,7 @@ export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmi
 	const modeGroup = createModeGroup();
 	const preset = createPresetControls();
 	const prompt = createPromptControls();
-	const footerHint = el("small", { className: "la-hint" });
+	const footerHint = el("small", { className: "nw-hint" });
 
 	const updateVisibility = () => {
 		const mode = modeGroup.getValue();
@@ -303,10 +303,10 @@ export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmi
 			hide();
 		}
 	);
-	form.classList.add("la-compose");
+	form.classList.add("nw-compose");
 
 	const footer = modalFooter([
-		el("div", { className: "la-modal__footer-row" }, [footerHint, modalButtons("Cancel", SUBMIT_LABELS.preset, () => modal?.close(), form.id)]),
+		el("div", { className: "nw-modal__footer-row" }, [footerHint, modalButtons("Cancel", SUBMIT_LABELS.preset, () => modal?.close(), form.id)]),
 	]);
 	const submitBtn = footer.querySelector('button[type="submit"]') as HTMLButtonElement;
 

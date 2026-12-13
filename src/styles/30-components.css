@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
    Modal — Backdrop & Container
    -------------------------------------------------------------------------- */
-.la-modal {
+.nw-modal {
 	position: fixed;
 	inset: 0;
 	z-index: 10000;
@@ -9,10 +9,10 @@
 	align-items: center;
 	justify-content: center;
 	background: rgba(0, 0, 0, 0.5);
-	animation: la-fade-in 0.14s ease-out;
+	animation: nw-fade-in 0.14s ease-out;
 }
 
-.la-modal__box {
+.nw-modal__box {
 	display: flex;
 	flex-direction: column;
 	width: min(92vw, 680px);
@@ -21,14 +21,14 @@
 	font-family:
 		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
 		sans-serif;
-	color: var(--la-text);
-	background: var(--la-bg);
-	border-radius: var(--la-radius-lg);
-	box-shadow: var(--la-shadow);
-	animation: la-modal-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+	color: var(--nw-text);
+	background: var(--nw-bg);
+	border-radius: var(--nw-radius-lg);
+	box-shadow: var(--nw-shadow);
+	animation: nw-modal-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
-@keyframes la-fade-in {
+@keyframes nw-fade-in {
 	from {
 		opacity: 0;
 	}
@@ -38,7 +38,7 @@
 	}
 }
 
-@keyframes la-modal-in {
+@keyframes nw-modal-in {
 	from {
 		opacity: 0;
 		transform: scale(0.96) translateY(6px);
@@ -51,8 +51,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.la-modal,
-	.la-modal__box {
+	.nw-modal,
+	.nw-modal__box {
 		animation: none;
 	}
 }
@@ -60,24 +60,24 @@
 /* --------------------------------------------------------------------------
    Modal — Header (static)
    -------------------------------------------------------------------------- */
-.la-modal__header {
+.nw-modal__header {
 	display: flex;
 	flex-shrink: 0;
 	gap: 12px;
 	align-items: flex-start;
 	justify-content: space-between;
 	padding: 20px 24px 16px;
-	border-bottom: 1px solid var(--la-border-light);
+	border-bottom: 1px solid var(--nw-border-light);
 }
 
-.la-modal__title {
+.nw-modal__title {
 	margin: 0;
 	font-size: 18px;
 	font-weight: 600;
-	color: var(--la-text);
+	color: var(--nw-text);
 }
 
-.la-modal__close {
+.nw-modal__close {
 	display: flex;
 	flex-shrink: 0;
 	align-items: center;
@@ -85,7 +85,7 @@
 	width: 28px;
 	height: 28px;
 	padding: 0;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 	cursor: pointer;
 	background: transparent;
 	border: none;
@@ -95,20 +95,20 @@
 		color 0.15s ease;
 }
 
-.la-modal__close:hover {
-	color: var(--la-text);
-	background: var(--la-bg-muted);
+.nw-modal__close:hover {
+	color: var(--nw-text);
+	background: var(--nw-bg-muted);
 }
 
-.la-modal__close:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-modal__close:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 1px;
 }
 
 /* --------------------------------------------------------------------------
    Modal — Body (scrollable)
    -------------------------------------------------------------------------- */
-.la-modal__body {
+.nw-modal__body {
 	flex: 1 1 auto;
 	padding: 20px 24px;
 	overflow-y: auto;
@@ -117,19 +117,19 @@
 /* --------------------------------------------------------------------------
    Modal — Footer (static)
    -------------------------------------------------------------------------- */
-.la-modal__footer {
+.nw-modal__footer {
 	flex-shrink: 0;
 	padding: 16px 24px 20px;
-	border-top: 1px solid var(--la-border-light);
+	border-top: 1px solid var(--nw-border-light);
 }
 
-.la-modal__form {
+.nw-modal__form {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 }
 
-.la-modal__actions {
+.nw-modal__actions {
 	display: flex;
 	gap: 8px;
 	justify-content: flex-end;
@@ -138,60 +138,60 @@
 /* --------------------------------------------------------------------------
    Form Fields — Generic
    -------------------------------------------------------------------------- */
-.la-field {
+.nw-field {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
 
-.la-label {
+.nw-label {
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--la-text);
+	color: var(--nw-text);
 }
 
-.la-hint {
+.nw-hint {
 	font-size: 12px;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 }
 
-.la-input,
-.la-textarea,
-.la-select {
+.nw-input,
+.nw-textarea,
+.nw-select {
 	box-sizing: border-box;
 	width: 100%;
 	padding: 8px 10px;
 	font-size: 13px;
-	color: var(--la-text);
-	background: var(--la-bg);
-	border: 1px solid var(--la-border);
-	border-radius: var(--la-radius);
+	color: var(--nw-text);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border);
+	border-radius: var(--nw-radius);
 	transition:
 		border-color 0.15s ease,
 		box-shadow 0.15s ease;
 }
 
-.la-input:focus,
-.la-textarea:focus,
-.la-select:focus {
+.nw-input:focus,
+.nw-textarea:focus,
+.nw-select:focus {
 	outline: none;
-	border-color: var(--la-primary);
-	box-shadow: 0 0 0 3px var(--la-primary-tint);
+	border-color: var(--nw-primary);
+	box-shadow: 0 0 0 3px var(--nw-primary-tint);
 }
 
-.la-textarea {
+.nw-textarea {
 	min-height: 90px;
 	resize: vertical;
 }
 
-.la-textarea[readonly] {
-	background: var(--la-bg-muted);
+.nw-textarea[readonly] {
+	background: var(--nw-bg-muted);
 }
 
 /* --------------------------------------------------------------------------
    Fieldset & Legend (Checkbox/Radio Lists)
    -------------------------------------------------------------------------- */
-.la-list {
+.nw-list {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -201,7 +201,7 @@
 	border: none;
 }
 
-.la-list__header {
+.nw-list__header {
 	display: flex;
 	gap: 8px;
 	align-items: center;
@@ -211,95 +211,95 @@
 	margin-bottom: 2px;
 }
 
-.la-list__actions {
+.nw-list__actions {
 	display: flex;
 	flex-shrink: 0;
 	gap: 4px;
 }
 
-.la-list__action {
+.nw-list__action {
 	min-height: 32px;
 	padding: 0 8px;
 	font-family: inherit;
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--la-primary);
+	color: var(--nw-primary);
 	cursor: pointer;
 	background: none;
 	border: none;
-	border-radius: var(--la-radius);
+	border-radius: var(--nw-radius);
 }
 
-.la-list__action:hover {
-	background: var(--la-primary-tint);
+.nw-list__action:hover {
+	background: var(--nw-primary-tint);
 }
 
-.la-list__action:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-list__action:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 1px;
 }
 
-.la-list__item {
+.nw-list__item {
 	display: flex;
 	gap: 10px;
 	align-items: flex-start;
 	padding: 10px 12px;
 	cursor: pointer;
-	background: var(--la-bg);
-	border: 1px solid var(--la-border-light);
-	border-radius: var(--la-radius-lg);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-lg);
 	transition:
 		background-color 0.15s ease,
 		border-color 0.15s ease;
 }
 
-.la-list__item:has(.la-checkbox:checked) {
+.nw-list__item:has(.nw-checkbox:checked) {
 	background: #f3f8fd;
 	border-color: #b8d3ee;
 }
 
-.la-list__item .la-checkbox {
+.nw-list__item .nw-checkbox {
 	width: 18px !important;
 	height: 18px !important;
 	margin-top: 1px !important;
 }
 
-.la-list__text {
+.nw-list__text {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 	-webkit-line-clamp: 2;
 	font-size: 13px;
 	line-height: 1.45;
-	color: var(--la-text);
+	color: var(--nw-text);
 }
 
 /* --------------------------------------------------------------------------
    Segmented control (pill toggle) — for a small set of mutually exclusive options
    -------------------------------------------------------------------------- */
-.la-segmented {
+.nw-segmented {
 	padding: 0;
 	margin: 0;
 	border: none;
 }
 
-.la-segmented > legend {
+.nw-segmented > legend {
 	padding: 0;
 	margin-bottom: 6px;
 	font-size: 13px;
 	font-weight: 600;
 }
 
-.la-segmented__track {
+.nw-segmented__track {
 	display: flex;
 	gap: 2px;
 	padding: 3px;
-	background: var(--la-bg-muted);
-	border: 1px solid var(--la-border-light);
+	background: var(--nw-bg-muted);
+	border: 1px solid var(--nw-border-light);
 	border-radius: 999px;
 }
 
-.la-segmented__option {
+.nw-segmented__option {
 	position: relative;
 	display: flex;
 	flex: 1;
@@ -307,7 +307,7 @@
 	justify-content: center;
 	padding: 6px 12px;
 	font-size: 13px;
-	color: var(--la-text-muted);
+	color: var(--nw-text-muted);
 	text-align: center;
 	cursor: pointer;
 	border-radius: 999px;
@@ -316,28 +316,28 @@
 		color 0.15s ease;
 }
 
-.la-segmented__input {
+.nw-segmented__input {
 	position: absolute;
 	pointer-events: none;
 	opacity: 0;
 }
 
-.la-segmented__option:has(.la-segmented__input:checked) {
+.nw-segmented__option:has(.nw-segmented__input:checked) {
 	font-weight: 600;
-	color: var(--la-primary);
-	background: var(--la-bg);
+	color: var(--nw-primary);
+	background: var(--nw-bg);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-.la-segmented__option:has(.la-segmented__input:focus-visible) {
-	outline: 2px solid var(--la-primary);
+.nw-segmented__option:has(.nw-segmented__input:focus-visible) {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
 /* --------------------------------------------------------------------------
    Pill group — wrapping single-choice buttons (presets, tone, length, …)
    -------------------------------------------------------------------------- */
-.la-pills {
+.nw-pills {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -347,26 +347,26 @@
 	border: none;
 }
 
-.la-pills__header,
-.la-field__header {
+.nw-pills__header,
+.nw-field__header {
 	display: flex;
 	gap: 12px;
 	align-items: baseline;
 	justify-content: space-between;
 }
 
-.la-pills__header {
+.nw-pills__header {
 	width: 100%;
 	padding: 0;
 }
 
-.la-pills__track {
+.nw-pills__track {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 }
 
-.la-pill {
+.nw-pill {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -374,10 +374,10 @@
 	padding: 0 14px;
 	font-size: 14px;
 	font-weight: 500;
-	color: var(--la-text);
+	color: var(--nw-text);
 	cursor: pointer;
-	background: var(--la-bg);
-	border: 1px solid var(--la-border);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border);
 	border-radius: 999px;
 	transition:
 		background-color 0.15s ease,
@@ -385,55 +385,55 @@
 		color 0.15s ease;
 }
 
-.la-pill:hover {
-	background: var(--la-bg-hover);
+.nw-pill:hover {
+	background: var(--nw-bg-hover);
 }
 
-.la-pill__input {
+.nw-pill__input {
 	position: absolute;
 	pointer-events: none;
 	opacity: 0;
 }
 
-.la-pill:has(.la-pill__input:checked) {
+.nw-pill:has(.nw-pill__input:checked) {
 	font-weight: 600;
-	color: var(--la-primary);
-	background: var(--la-primary-tint);
-	border-color: var(--la-primary);
-	box-shadow: inset 0 0 0 0.5px var(--la-primary);
+	color: var(--nw-primary);
+	background: var(--nw-primary-tint);
+	border-color: var(--nw-primary);
+	box-shadow: inset 0 0 0 0.5px var(--nw-primary);
 }
 
-.la-pill:has(.la-pill__input:focus-visible) {
-	outline: 2px solid var(--la-primary);
+.nw-pill:has(.nw-pill__input:focus-visible) {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
 /* --------------------------------------------------------------------------
    Switch — single on/off setting
    -------------------------------------------------------------------------- */
-.la-switch-row {
+.nw-switch-row {
 	display: flex;
 	gap: 16px;
 	align-items: center;
 	justify-content: space-between;
 	padding: 12px 14px;
-	border: 1px solid var(--la-border-light);
-	border-radius: var(--la-radius-lg);
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-lg);
 }
 
-.la-switch-row__text {
+.nw-switch-row__text {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 }
 
-.la-switch-row__title {
+.nw-switch-row__title {
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--la-text);
+	color: var(--nw-text);
 }
 
-.la-switch {
+.nw-switch {
 	position: relative;
 	flex-shrink: 0;
 	width: 44px;
@@ -446,11 +446,11 @@
 	transition: background-color 0.15s ease;
 }
 
-.la-switch[aria-checked="true"] {
-	background: var(--la-primary);
+.nw-switch[aria-checked="true"] {
+	background: var(--nw-primary);
 }
 
-.la-switch__knob {
+.nw-switch__knob {
 	position: absolute;
 	top: 3px;
 	left: 3px;
@@ -462,18 +462,18 @@
 	transition: left 0.15s ease;
 }
 
-.la-switch[aria-checked="true"] .la-switch__knob {
+.nw-switch[aria-checked="true"] .nw-switch__knob {
 	left: 21px;
 }
 
-.la-switch:focus-visible {
-	outline: 2px solid var(--la-primary);
+.nw-switch:focus-visible {
+	outline: 2px solid var(--nw-primary);
 	outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.la-switch,
-	.la-switch__knob {
+	.nw-switch,
+	.nw-switch__knob {
 		transition: none;
 	}
 }

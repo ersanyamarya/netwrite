@@ -2,28 +2,28 @@
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 640px) {
-	.la-modal__box {
+	.nw-modal__box {
 		width: 94vw;
 		max-height: 85vh;
 		padding: 18px;
 		border-radius: 10px;
 	}
 
-	.la-list {
+	.nw-list {
 		max-height: 140px;
 	}
 
-	.la-modal__actions {
+	.nw-modal__actions {
 		flex-direction: column-reverse;
 		align-items: stretch;
 	}
 
-	.la-row {
+	.nw-row {
 		flex-direction: column;
 	}
 }
 
-.la-select--inline {
+.nw-select--inline {
 	display: inline-block;
 	width: auto;
 	max-width: 100%;

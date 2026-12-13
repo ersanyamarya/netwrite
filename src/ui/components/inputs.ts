@@ -5,13 +5,13 @@ import { el, fieldset, labeled } from "./dom";
 
 /** Textarea */
 export const textArea = (value = "", readonly = false, placeholder = ""): HTMLTextAreaElement =>
-	el("textarea", { value, readOnly: readonly, placeholder, className: "la-textarea" });
+	el("textarea", { value, readOnly: readonly, placeholder, className: "nw-textarea" });
 
 /** Select dropdown */
 export const select = (options: readonly string[], selected?: string): HTMLSelectElement => {
 	const selectEl = el(
 		"select",
-		{ className: "la-select" },
+		{ className: "nw-select" },
 		options.map((opt) => el("option", { value: opt, textContent: opt || "(none)" }))
 	);
 	if (selected) selectEl.value = selected;
@@ -32,17 +32,17 @@ export const updateOptions = (selectEl: HTMLSelectElement, options: readonly str
  */
 export const checkboxList = (legend: string, items: readonly string[], hint?: string): { el: HTMLFieldSetElement; getSelected: () => string[] } => {
 	if (items.length === 0) {
-		const fs = fieldset(legend, [el("em", { className: "la-hint" }, ["(none)"])], "la-list");
+		const fs = fieldset(legend, [el("em", { className: "nw-hint" }, ["(none)"])], "nw-list");
 		return { el: fs, getSelected: () => [] };
 	}
 
 	const boxes = items.map((item) => {
-		const input = el("input", { type: "checkbox", checked: true, className: "la-checkbox" });
-		const row = el("label", { className: "la-list__item" }, [input, el("span", { className: "la-list__text" }, [item])]);
+		const input = el("input", { type: "checkbox", checked: true, className: "nw-checkbox" });
+		const row = el("label", { className: "nw-list__item" }, [input, el("span", { className: "nw-list__text" }, [item])]);
 		return { input, value: item, row };
 	});
 
-	const count = el("span", { className: "la-label" });
+	const count = el("span", { className: "nw-label" });
 	const updateCount = () => {
 		count.textContent = `${legend} · ${boxes.filter((b) => b.input.checked).length} of ${items.length}`;
 	};
@@ -53,17 +53,17 @@ export const checkboxList = (legend: string, items: readonly string[], hint?: st
 			for (const b of boxes) b.input.checked = checked;
 			updateCount();
 		};
-		const selectAllBtn = el("button", { type: "button", className: "la-list__action" }, ["Select all"]);
+		const selectAllBtn = el("button", { type: "button", className: "nw-list__action" }, ["Select all"]);
 		selectAllBtn.addEventListener("click", () => setAll(true));
-		const clearBtn = el("button", { type: "button", className: "la-list__action" }, ["Clear"]);
+		const clearBtn = el("button", { type: "button", className: "nw-list__action" }, ["Clear"]);
 		clearBtn.addEventListener("click", () => setAll(false));
-		header.push(el("span", { className: "la-list__actions" }, [selectAllBtn, clearBtn]));
+		header.push(el("span", { className: "nw-list__actions" }, [selectAllBtn, clearBtn]));
 	}
 
-	const content: Node[] = [el("legend", { className: "la-list__header" }, header), ...boxes.map((b) => b.row)];
-	if (hint) content.push(el("small", { className: "la-hint" }, [hint]));
+	const content: Node[] = [el("legend", { className: "nw-list__header" }, header), ...boxes.map((b) => b.row)];
+	if (hint) content.push(el("small", { className: "nw-hint" }, [hint]));
 
-	const fs = el("fieldset", { className: "la-list" }, content);
+	const fs = el("fieldset", { className: "nw-list" }, content);
 	fs.addEventListener("change", updateCount);
 	updateCount();
 	return { el: fs, getSelected: () => boxes.filter((b) => b.input.checked).map((b) => b.value) };
@@ -75,18 +75,18 @@ export const radioGroup = <T extends string>(
 	options: readonly { value: T; label: string }[],
 	defaultValue: T
 ): { el: HTMLFieldSetElement; getValue: () => T } => {
-	const name = `la-radio-${Date.now()}`;
+	const name = `nw-radio-${Date.now()}`;
 	const radios = options.map((opt) => {
-		const input = el("input", { type: "radio", name, value: opt.value, checked: opt.value === defaultValue, className: "la-segmented__input" });
-		const option = el("label", { className: "la-segmented__option" }, [input, el("span", {}, [opt.label])]);
+		const input = el("input", { type: "radio", name, value: opt.value, checked: opt.value === defaultValue, className: "nw-segmented__input" });
+		const option = el("label", { className: "nw-segmented__option" }, [input, el("span", {}, [opt.label])]);
 		return { input, option };
 	});
 
-	const fs = el("fieldset", { className: "la-segmented" }, [
-		el("legend", { className: "la-label" }, [legend]),
+	const fs = el("fieldset", { className: "nw-segmented" }, [
+		el("legend", { className: "nw-label" }, [legend]),
 		el(
 			"div",
-			{ className: "la-segmented__track" },
+			{ className: "nw-segmented__track" },
 			radios.map((r) => r.option)
 		),
 	]);
@@ -106,16 +106,16 @@ export const pillGroup = <T extends string>(
 	defaultValue: T,
 	hint?: string
 ): { el: HTMLFieldSetElement; getValue: () => T } => {
-	const name = `la-pills-${++pillGroupCounter}`;
-	const inputs = options.map((opt) => el("input", { type: "radio", name, value: opt.value, checked: opt.value === defaultValue, className: "la-pill__input" }));
-	const pills = options.map((opt, i) => el("label", { className: "la-pill" }, [inputs[i] as HTMLInputElement, el("span", {}, [opt.label])]));
+	const name = `nw-pills-${++pillGroupCounter}`;
+	const inputs = options.map((opt) => el("input", { type: "radio", name, value: opt.value, checked: opt.value === defaultValue, className: "nw-pill__input" }));
+	const pills = options.map((opt, i) => el("label", { className: "nw-pill" }, [inputs[i] as HTMLInputElement, el("span", {}, [opt.label])]));
 
 	// The legend must stay the fieldset's first child to name the group, so the hint sits inside it.
-	const header = el("legend", { className: "la-pills__header" }, [
-		el("span", { className: "la-label" }, [legend]),
-		...(hint ? [el("small", { className: "la-hint" }, [hint])] : []),
+	const header = el("legend", { className: "nw-pills__header" }, [
+		el("span", { className: "nw-label" }, [legend]),
+		...(hint ? [el("small", { className: "nw-hint" }, [hint])] : []),
 	]);
-	const fs = el("fieldset", { className: "la-pills" }, [header, el("div", { className: "la-pills__track" }, pills)]);
+	const fs = el("fieldset", { className: "nw-pills" }, [header, el("div", { className: "nw-pills__track" }, pills)]);
 
 	return { el: fs, getValue: () => (inputs.find((input) => input.checked)?.value as T) ?? defaultValue };
 };
@@ -123,8 +123,8 @@ export const pillGroup = <T extends string>(
 /** On/off switch with a title and optional description, for a single boolean setting */
 export const toggleSwitch = (title: string, description?: string, initial = false): { el: HTMLDivElement; isOn: () => boolean } => {
 	let on = initial;
-	const knob = el("span", { className: "la-switch__knob" });
-	const button = el("button", { type: "button", className: "la-switch", role: "switch" }, [knob]);
+	const knob = el("span", { className: "nw-switch__knob" });
+	const button = el("button", { type: "button", className: "nw-switch", role: "switch" }, [knob]);
 	button.setAttribute("aria-label", title);
 	const sync = () => button.setAttribute("aria-checked", String(on));
 	button.addEventListener("click", () => {
@@ -133,15 +133,15 @@ export const toggleSwitch = (title: string, description?: string, initial = fals
 	});
 	sync();
 
-	const text = el("div", { className: "la-switch-row__text" }, [
-		el("div", { className: "la-switch-row__title" }, [title]),
-		...(description ? [el("small", { className: "la-hint" }, [description])] : []),
+	const text = el("div", { className: "nw-switch-row__text" }, [
+		el("div", { className: "nw-switch-row__title" }, [title]),
+		...(description ? [el("small", { className: "nw-hint" }, [description])] : []),
 	]);
-	return { el: el("div", { className: "la-switch-row" }, [text, button]), isOn: () => on };
+	return { el: el("div", { className: "nw-switch-row" }, [text, button]), isOn: () => on };
 };
 
 /** Labeled field (wraps any input with label + optional hint) */
 export const field = labeled;
 
 /** Row of fields (inline layout) */
-export const fieldRow = (...fields: HTMLElement[]): HTMLDivElement => el("div", { className: "la-row" }, fields);
+export const fieldRow = (...fields: HTMLElement[]): HTMLDivElement => el("div", { className: "nw-row" }, fields);

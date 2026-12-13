@@ -89,21 +89,21 @@ export const DOM = {
 
 	ATTR: {
 		DATA_MUTATED: "data-mutated",
-		DATA_JOB_IDEA: "data-la-job-idea",
-		DATA_REPOST_IDEA: "data-la-repost-idea",
-		DATA_PROFILE_IDEA: "data-la-profile-idea",
-		DATA_PROFILE_NOTE: "data-la-profile-note",
+		DATA_JOB_IDEA: "data-nw-job-idea",
+		DATA_REPOST_IDEA: "data-nw-repost-idea",
+		DATA_PROFILE_IDEA: "data-nw-profile-idea",
+		DATA_PROFILE_NOTE: "data-nw-profile-note",
 	},
 };
 
 export const UI = {
 	CLASSES: {
 		BUTTON_DEFAULTS: ["artdeco-button", "artdeco-button--muted", "artdeco-button--tertiary", "artdeco-button--circle"],
-		IDEA_BUTTON: "netwrite__idea-button",
-		QUICK_ACTIONS: "netwrite__quick-actions",
-		COMMENT_ROW: "netwrite__comment-row",
-		COMMENT_EDITOR: "netwrite__comment-editor",
-		COMMENTARY_TEXT: "netwrite__commentary-text",
+		IDEA_BUTTON: "nw-idea-button",
+		QUICK_ACTIONS: "nw-quick-actions",
+		COMMENT_ROW: "nw-comment-row",
+		COMMENT_EDITOR: "nw-comment-editor",
+		COMMENTARY_TEXT: "nw-commentary-text",
 	},
 
 	SVG: {

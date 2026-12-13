@@ -5,7 +5,7 @@
 import { UI } from "../../lib/constants";
 import { el } from "./dom";
 
-const PREFIX = "la-modal";
+const PREFIX = "nw-modal";
 
 let formIdCounter = 0;
 const generateFormId = (): string => `${PREFIX}-form-${++formIdCounter}`;
@@ -60,7 +60,7 @@ export const modalForm = (children: HTMLElement[], onSubmit: (e: SubmitEvent) =>
 
 /** Button */
 export const btn = (text: string, variant: "primary" | "secondary" = "secondary", type: "button" | "submit" = "button"): HTMLButtonElement =>
-	el("button", { type, className: `la-btn la-btn--${variant}`, textContent: text });
+	el("button", { type, className: `nw-btn nw-btn--${variant}`, textContent: text });
 
 /** Button row (cancel + submit) - typically placed in footer, linked to form via `form` attribute */
 export const modalButtons = (cancelText: string, submitText: string, onCancel: () => void, formId?: string): HTMLDivElement => {

@@ -41,7 +41,7 @@ export const createRepostPromptModal = (args: RepostPromptModalArgs): void => {
 			if (submitIfValid(RepostPromptOptionsSchema, options, (data) => onSubmit(data, show))) hide();
 		}
 	);
-	form.classList.add("la-compose");
+	form.classList.add("nw-compose");
 
 	const footer = composeFooter("Opens the prompt, ready to copy.", "Generate prompt", () => modal?.close(), form.id);
 	modal = showModal("Repost with your thoughts", [form], footer);
