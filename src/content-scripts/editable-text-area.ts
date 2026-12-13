@@ -95,11 +95,7 @@ const openMessagingPromptModal = async (editableTextArea: Element) => {
 
 	const parsed = MessagesSchema.safeParse({ senderName, messages });
 	if (!parsed.success) {
-		console.warn("Netwrite messaging schema validation failed:", {
-			issues: parsed.error.issues,
-			senderName,
-			messages,
-		});
+		console.warn("Netwrite messaging schema validation failed:", parsed.error.issues);
 		showNotice({
 			title: "Couldn't use this conversation's messages",
 			message: "Something in them didn't look right. Reload the page and try again.",
@@ -108,10 +104,6 @@ const openMessagingPromptModal = async (editableTextArea: Element) => {
 		return;
 	}
 
-	console.log("Netwrite extracted from message:", {
-		senderName,
-		messages,
-	});
 	const voiceSamples = await loadVoiceSamples();
 	const signerName = await resolveSignerName();
 	createMessageReplyModal({
@@ -141,19 +133,11 @@ const openPostPromptModal = async (editableTextArea: Element) => {
 
 	const parsed = PostCommentsSchema.safeParse({ postText, comments });
 	if (!parsed.success) {
-		console.warn("Netwrite post schema validation failed:", {
-			issues: parsed.error.issues,
-			postText,
-			comments,
-		});
+		console.warn("Netwrite post schema validation failed:", parsed.error.issues);
 		showNotice({ title: "Couldn't use this post's text", message: "Something in it didn't look right. Reload the page and try again.", tone: "error" });
 		return;
 	}
 
-	console.log("Netwrite extracted from post:", {
-		postText,
-		comments,
-	});
 	const replyTo = extractReplyTarget(editableTextArea);
 	const voiceSamples = await loadVoiceSamples();
 	createPostCommentPromptModal({
@@ -196,15 +180,11 @@ const openRepostPromptModal = async (repostButton: Element) => {
 
 	const parsed = RepostSchema.safeParse({ postText });
 	if (!parsed.success) {
-		console.warn("Netwrite repost schema validation failed:", {
-			issues: parsed.error.issues,
-			postText,
-		});
+		console.warn("Netwrite repost schema validation failed:", parsed.error.issues);
 		showNotice({ title: "Couldn't use this post's text", message: "Something in it didn't look right. Reload the page and try again.", tone: "error" });
 		return;
 	}
 
-	console.log("Netwrite extracted for repost:", { postText });
 	const voiceSamples = await loadVoiceSamples();
 	createRepostPromptModal({
 		postText: parsed.data.postText,
