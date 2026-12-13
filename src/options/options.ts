@@ -15,6 +15,8 @@ import {
 	originPattern,
 	saveProviders,
 } from "../lib/ai-settings";
+import { cleanSignerName } from "../lib/signature";
+import { loadSignerName, saveSignerName } from "../lib/signer-settings";
 import { formatVoiceSamples, loadVoiceSamples, MAX_VOICE_SAMPLE_LENGTH, MAX_VOICE_SAMPLES, parseVoiceSamples, saveVoiceSamples } from "../lib/voice-settings";
 import { el } from "../ui/components/dom";
 
@@ -323,4 +325,35 @@ clearVoiceBtn.addEventListener("click", async () => {
 loadVoiceSamples().then((samples) => {
 	voiceInput.value = formatVoiceSamples(samples);
 	syncVoiceHint();
+});
+
+// --- Name for sign-offs: the quick-reply presets end with it, and with no name they end with no signature ---
+
+const signerForm = byId<HTMLFormElement>("signer-form");
+const signerInput = byId<HTMLInputElement>("signer-name");
+const signerStatus = byId<HTMLParagraphElement>("signer-status");
+
+const setSignerStatus = (message: string, tone: "info" | "error" | "success" = "info") => {
+	signerStatus.textContent = message;
+	signerStatus.dataset.tone = tone;
+};
+
+signerInput.addEventListener("input", () => setSignerStatus(""));
+
+signerForm.addEventListener("submit", async (event) => {
+	event.preventDefault();
+	try {
+		await saveSignerName(signerInput.value);
+		signerInput.value = cleanSignerName(signerInput.value);
+		setSignerStatus(
+			signerInput.value ? "Saved. Presets will be signed with this name." : "Saved. Presets use the name LinkedIn shows, or no sign-off.",
+			"success"
+		);
+	} catch (error) {
+		setSignerStatus(error instanceof Error ? error.message : "Couldn't save your name.", "error");
+	}
+});
+
+loadSignerName().then((name) => {
+	signerInput.value = name;
 });

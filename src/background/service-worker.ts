@@ -6,7 +6,9 @@ import type { AiRuntimeMessage, AiStatus, GenerateEvent, GenerateRequest } from 
 import { AI_GENERATE_PORT } from "../lib/ai-bridge";
 import { describeAiError, streamChat } from "../lib/ai-client";
 import { activeProvider, isAiConfigured, loadAiSettings, loadProviders, originPattern, saveProviders } from "../lib/ai-settings";
+import type { SignerRuntimeMessage } from "../lib/signer-settings";
 import type { VoiceRuntimeMessage } from "../lib/voice-settings";
+import { readSignerName, writeSignerName } from "./signer-store";
 import { readVoiceSamples, writeVoiceSamples } from "./voice-store";
 
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
@@ -35,7 +37,7 @@ const setActive = async (id: string): Promise<AiStatus> => {
 const isExtensionPage = (sender: chrome.runtime.MessageSender): boolean =>
 	sender.id === chrome.runtime.id && Boolean(sender.url?.startsWith(chrome.runtime.getURL("")));
 
-type RuntimeMessage = AiRuntimeMessage | VoiceRuntimeMessage;
+type RuntimeMessage = AiRuntimeMessage | VoiceRuntimeMessage | SignerRuntimeMessage;
 type MessageOf<T extends RuntimeMessage["type"]> = Extract<RuntimeMessage, { type: T }>;
 type Respond = (response?: unknown) => void;
 /** Returns true when it will answer later through `respond`, which keeps the message channel open. */
@@ -56,6 +58,18 @@ const handlers: { [T in RuntimeMessage["type"]]: Handler<T> } = {
 		}
 		return respondLater(
 			writeVoiceSamples(message.samples).then(() => true),
+			respond,
+			false
+		);
+	},
+	"signer-load": (_message, _sender, respond) => respondLater(readSignerName(), respond, ""),
+	"signer-save": (message, sender, respond) => {
+		if (!isExtensionPage(sender)) {
+			respond(false);
+			return false;
+		}
+		return respondLater(
+			writeSignerName(message.name).then(() => true),
 			respond,
 			false
 		);

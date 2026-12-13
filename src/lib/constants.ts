@@ -27,6 +27,9 @@ export const DOM = {
 		// names and no aria-label or data-* hooks at all, so it can't be targeted with a CSS
 		// selector. It's located structurally instead — see `REACTION_COUNT_TEXT_PATTERN` in
 		// editable-text-area.ts, which matches the reaction-count text itself (e.g. "376 reactions").
+		// The signed-in user's own name: the alt text of the "Me" photo in the global nav. Used only when no sign-off
+		// name is saved in the options; not verified against every LinkedIn build, so a miss just means no signature.
+		SIGNED_IN_NAME_IMAGES: ["img.global-nav__me-photo", ".global-nav__me img[alt]"],
 		// Messaging thread selectors
 		MESSAGING_THREAD_CONTAINER: ".msg-thread",
 		MESSAGING_THREAD_PARTNER_NAME: ".msg-thread__link-to-profile h2",

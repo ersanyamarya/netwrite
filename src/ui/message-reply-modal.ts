@@ -1,5 +1,5 @@
 import type { Formality, Intent, Length, Messages, Tone } from "../lib";
-import { ALLOWED_FORMALITIES, ALLOWED_INTENTS, ALLOWED_LENGTHS, ALLOWED_TONES, normalizeWhitespace } from "../lib";
+import { ALLOWED_FORMALITIES, ALLOWED_INTENTS, ALLOWED_LENGTHS, ALLOWED_TONES, applySignature, normalizeWhitespace } from "../lib";
 import type { MessagePromptOptions } from "../prompt";
 import {
 	el,
@@ -32,13 +32,16 @@ type MessageReplyModalResult = {
 
 type MessageReplyModalArgs = {
 	readonly data: Messages;
+	/** The user's own name for sign-offs; presets end with no signature when it is empty. */
+	readonly signerName: string;
 	readonly buildPrompt: (data: Messages, options: MessagePromptOptions) => string;
 	/** `reopen` brings this form back, as the user left it (used after a prompt, not a preset). */
 	readonly onSubmit: (result: MessageReplyModalResult, reopen: () => void) => void;
 };
 
-const SIGNATURE_REGARDS = "Regards,\nSanyam Arya";
-const SIGNATURE_BEST = "Best, Sanyam";
+// Sign-offs are tokens resolved from the user's own name by `applySignature`; with no name they are left out.
+const SIGNATURE_REGARDS = "{signoff:regards}";
+const SIGNATURE_BEST = "{signoff:best}";
 
 export const MESSAGE_REPLY_PRESETS: readonly MessageReplyPreset[] = [
 	{
@@ -89,7 +92,11 @@ const collectParticipants = (data: Messages): readonly string[] => {
 	return uniqueNames([...messageNames, senderName].filter((n) => n.length > 0));
 };
 
-export const applyMessageTemplate = (template: string, name: string): string => template.replace(/\{name\}/g, name || "there");
+const NAME_TOKEN = /\{name\}/g;
+
+/** Fills `{name}` with the recipient and the sign-off tokens with `signerName` (left out when it is empty). */
+export const applyMessageTemplate = (template: string, name: string, signerName = ""): string =>
+	applySignature(template, signerName).replace(NAME_TOKEN, name || "there");
 
 const TONE_HINT = "How it should feel";
 const LENGTH_HINT = "Roughly how long";
@@ -238,7 +245,7 @@ const presetTemplate = (id: string): string => (MESSAGE_REPLY_PRESETS.find((p) =
  * Creates a modal for replying to LinkedIn message threads: either a preset reply inserted into
  * the message box, or a prompt for an LLM built from tone, length, intent and formality.
  */
-export const createMessageReplyModal = ({ data, buildPrompt, onSubmit }: MessageReplyModalArgs): void => {
+export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmit }: MessageReplyModalArgs): void => {
 	const participants = collectParticipants(data);
 	const senderName = normalizeWhitespace(data.senderName);
 	const { yourNameSelect, recipientSelect } = createNameSelects(participants, senderName);
@@ -258,7 +265,7 @@ export const createMessageReplyModal = ({ data, buildPrompt, onSubmit }: Message
 
 	// Picking a preset replaces whatever was typed in the message box.
 	const updatePreview = () => {
-		preset.preview.value = applyMessageTemplate(presetTemplate(preset.group.getValue()), recipientSelect.value);
+		preset.preview.value = applyMessageTemplate(presetTemplate(preset.group.getValue()), recipientSelect.value, signerName);
 		preset.updateCharCount();
 	};
 

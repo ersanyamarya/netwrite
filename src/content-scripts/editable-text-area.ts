@@ -1,5 +1,16 @@
 import type { CommentPromptOptions, RepostPromptOptions } from "../lib";
-import { countWords, DOM, ensureEnterToSend, loadVoiceSamples, MessagesSchema, PostCommentsSchema, RepostSchema, setEditableText, UI } from "../lib";
+import {
+	countWords,
+	DOM,
+	ensureEnterToSend,
+	loadSignerName,
+	loadVoiceSamples,
+	MessagesSchema,
+	PostCommentsSchema,
+	RepostSchema,
+	setEditableText,
+	UI,
+} from "../lib";
 import { buildLinkedInCommentPrompt, buildLinkedInRepostPrompt, buildMessagesPrompt } from "../prompt";
 import {
 	createIdeaButton,
@@ -20,6 +31,7 @@ import {
 	findCommentaryTextElement,
 	findReactionsCountAnchors,
 	isMessagingThread,
+	readSignedInName,
 } from "./extract";
 
 // LinkedIn rejects comments longer than this.
@@ -32,6 +44,9 @@ const typicalWordCount = (comments: readonly string[]): number | undefined => {
 	const sorted = comments.map(countWords).sort((a, b) => a - b);
 	return sorted[Math.floor(sorted.length / 2)];
 };
+
+/** The name for message sign-offs: the one saved in the options, else the signed-in LinkedIn name, else none (no signature). */
+const resolveSignerName = async (): Promise<string> => (await loadSignerName()) || readSignedInName() || "";
 
 const observer = new MutationObserver(() => {
 	for (const editableTextArea of Array.from(document.querySelectorAll(DOM.SELECTORS.EDITABLE_COMMENT_BOX)).filter(
@@ -104,8 +119,10 @@ const openMessagingPromptModal = async (editableTextArea: Element) => {
 		messages,
 	});
 	const voiceSamples = await loadVoiceSamples();
+	const signerName = await resolveSignerName();
 	createMessageReplyModal({
 		data: parsed.data,
+		signerName,
 		buildPrompt: (data, options) => buildMessagesPrompt(data, { ...options, voiceSamples }),
 		onSubmit: (result, reopen) => {
 			if (result.mode === "preset") {
@@ -215,10 +232,13 @@ const attachRepostIdeaButton = (anchor: Element) => {
 const addIdeaButton = (editableTextArea: Element) => {
 	const isMessaging = isMessagingThread();
 	let quickReplies: QuickRepliesPanel | undefined;
+	let signerName = "";
 
 	const button = createIdeaButton(
-		() => {
+		async () => {
 			if (quickReplies) {
+				// Read fresh each time, so a name saved in the options applies without reloading the page.
+				signerName = await resolveSignerName();
 				quickReplies.toggle();
 				return;
 			}
@@ -233,6 +253,7 @@ const addIdeaButton = (editableTextArea: Element) => {
 			button,
 			editor: editableTextArea as HTMLElement,
 			getRecipientName: () => extractSenderName(editableTextArea),
+			getSignerName: () => signerName,
 			onInsert: (text) => setEditableText(editableTextArea, text),
 			onMoreOptions: () => openMessagingPromptModal(editableTextArea),
 		});

@@ -2,6 +2,12 @@
 
 Each release's notes are the section for its version. The release workflow copies that section into the GitHub release, so write it before you tag.
 
+## [Unreleased]
+
+### Fixed
+
+- Quick-reply presets no longer sign every message with the original author's name. They sign with the name you save under "Name for sign-offs" in the options, or the name LinkedIn shows for you, and leave the signature out when neither is known.
+
 ## [0.2.0] - 2026-10-06
 
 ### Added

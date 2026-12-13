@@ -21,6 +21,8 @@ type QuickRepliesPanelArgs = {
 	readonly button: HTMLButtonElement;
 	readonly editor: HTMLElement;
 	readonly getRecipientName: () => string;
+	/** The user's own name for sign-offs; presets end with no signature when it is empty. */
+	readonly getSignerName: () => string;
 	readonly onInsert: (text: string) => void;
 	readonly onMoreOptions: () => void;
 };
@@ -33,7 +35,7 @@ export type QuickRepliesPanel = {
 const clamp = (value: number, min: number, max: number): number => Math.min(Math.max(value, min), max);
 
 export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepliesPanel => {
-	const { button, editor, getRecipientName, onInsert, onMoreOptions } = args;
+	const { button, editor, getRecipientName, getSignerName, onInsert, onMoreOptions } = args;
 
 	let recipientName = "";
 	let isOpen = false;
@@ -46,7 +48,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 		pill.addEventListener("mouseenter", () => peek(preset));
 		pill.addEventListener("focus", () => peek(preset));
 		pill.addEventListener("click", () => {
-			onInsert(applyMessageTemplate(preset.template, recipientName));
+			onInsert(applyMessageTemplate(preset.template, recipientName, getSignerName()));
 			close();
 		});
 		return { preset, pill };
@@ -75,7 +77,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 
 	function peek(preset: MessageReplyPreset) {
 		// One flowing line: the template's blank lines would waste the clamped preview's space.
-		previewText.textContent = normalizeWhitespace(applyMessageTemplate(preset.template, recipientName));
+		previewText.textContent = normalizeWhitespace(applyMessageTemplate(preset.template, recipientName, getSignerName()));
 		for (const p of pills) p.pill.classList.toggle("is-active", p.preset.id === preset.id);
 	}
 

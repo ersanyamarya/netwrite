@@ -69,6 +69,23 @@
 				</div>
 			</form>
 
+			<form id="signer-form" class="la-options__card" autocomplete="off">
+				<h2 id="signer-heading" class="la-options__heading">Your name</h2>
+				<div class="la-field">
+					<label class="la-label" for="signer-name">Name for sign-offs</label>
+					<input id="signer-name" class="la-input" type="text" maxlength="80" placeholder="e.g. Ada Lovelace" autocomplete="name" spellcheck="false" >
+					<small id="signer-hint" class="la-hint"
+						>Quick-reply presets end with "Regards," and this name. Leave it empty to use the name LinkedIn shows for you, or no sign-off if it can't be read.</small
+					>
+				</div>
+
+				<p id="signer-status" class="la-options__status" role="status" aria-live="polite"></p>
+
+				<div class="la-modal__actions">
+					<button id="save-signer" class="la-btn la-btn--primary" type="submit">Save</button>
+				</div>
+			</form>
+
 			<form id="voice-form" class="la-options__card" autocomplete="off">
 				<h2 id="voice-heading" class="la-options__heading">Your writing voice</h2>
 				<div class="la-field">
