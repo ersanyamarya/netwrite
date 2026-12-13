@@ -12,44 +12,12 @@
 }
 
 .nw-idea-button {
-	display: inline-flex;
-	flex-shrink: 0;
-	align-items: center;
 	align-self: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	padding: 0;
 	margin-left: var(--nw-space-1);
-	color: var(--nw-icon);
-	cursor: pointer;
-	background: transparent;
-	border: none;
-	border-radius: var(--nw-radius-full);
-	transition:
-		background-color 0.15s ease,
-		color 0.15s ease,
-		transform 0.1s ease;
-}
-
-.nw-idea-button svg {
-	width: 18px;
-	height: 18px;
-	pointer-events: none;
-}
-
-.nw-idea-button:hover {
-	color: var(--nw-link);
-	background: var(--nw-primary-tint);
 }
 
 .nw-idea-button:active {
-	transform: scale(0.9);
-}
-
-.nw-idea-button:focus-visible {
-	outline: var(--nw-focus-width) solid var(--nw-focus);
-	outline-offset: var(--nw-focus-offset);
+	transform: scale(0.94);
 }
 
 .nw-quick-actions {
@@ -65,25 +33,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   Quick replies — popover of preset pills above a messaging composer.
-   Portaled to <body> with fixed positioning so chat pop-ups can't clip it.
+   Quick replies — content of the kit popover above a messaging composer.
+   The box, layer and positioning come from .nw-popover (src/styles/58-kit-overlay.css).
    -------------------------------------------------------------------------- */
-.nw-quick-replies {
-	position: fixed;
-	z-index: var(--nw-z-popover);
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	font-family: var(--nw-font-family);
-	color: var(--nw-text);
-	background: var(--nw-bg);
-	border: 1px solid var(--nw-border-light);
-	border-radius: var(--nw-radius-lg);
-	box-shadow: var(--nw-shadow);
-	animation: nw-modal-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-
 .nw-quick-replies__header {
 	display: flex;
 	gap: var(--nw-space-3);
@@ -109,39 +61,33 @@
 	white-space: nowrap;
 }
 
-.nw-quick-replies__pills {
+.nw-quick-replies__chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--nw-space-2);
+	align-items: center;
 	padding: 0 var(--nw-space-4);
 }
 
-.nw-quick-replies__pill {
+.nw-quick-replies__chip {
 	min-height: 36px;
 	padding: 0 var(--nw-space-4);
-	font-family: inherit;
 	font-size: var(--nw-font-md);
 	font-weight: 500;
 	color: var(--nw-text);
-	cursor: pointer;
-	background: var(--nw-bg);
-	border: 1px solid var(--nw-border);
-	border-radius: var(--nw-radius-full);
-	transition:
-		background-color 0.15s ease,
-		border-color 0.15s ease,
-		color 0.15s ease;
 }
 
-.nw-quick-replies__pill.is-active {
+.nw-quick-replies__chip.is-active {
 	font-weight: 600;
 	color: var(--nw-link);
 	background: var(--nw-primary-tint);
 	border-color: var(--nw-link);
-	box-shadow: inset 0 0 0 0.5px var(--nw-link);
 }
 
-.nw-quick-replies__pill:focus-visible,
+.nw-quick-replies__show-more {
+	font-size: var(--nw-font-sm);
+}
+
 .nw-quick-replies__more:focus-visible {
 	outline: var(--nw-focus-width) solid var(--nw-focus);
 	outline-offset: var(--nw-focus-offset);
@@ -212,10 +158,4 @@
 .nw-quick-replies__more-hint {
 	font-size: var(--nw-font-xs);
 	color: var(--nw-text-muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.nw-quick-replies {
-		animation: none;
-	}
 }

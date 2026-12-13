@@ -44,6 +44,8 @@ type PopoverOptions = {
 	gap?: number;
 	/** Extra class names for the panel. */
 	className?: string;
+	/** Called after each placement, e.g. to switch to a compact layout when the panel is narrow. */
+	onPosition?: (position: PopoverPosition) => void;
 	onOpen?: () => void;
 	onClose?: () => void;
 };
@@ -74,6 +76,7 @@ export const openPopover = ({
 	maxWidth = 440,
 	gap = 8,
 	className,
+	onPosition,
 	onOpen,
 	onClose,
 }: PopoverOptions): PopoverHandle => {
@@ -98,6 +101,7 @@ export const openPopover = ({
 		panel.style.width = `${position.width}px`;
 		panel.style.left = `${position.left}px`;
 		panel.style.top = `${position.top}px`;
+		onPosition?.(position);
 	};
 
 	const onPointerDown = (event: Event) => {

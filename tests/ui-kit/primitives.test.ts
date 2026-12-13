@@ -92,12 +92,12 @@ describe("iconButton", () => {
 		expect(() => iconButton({ icon: "close", label: "  " })).toThrow();
 	});
 
-	test("showing the label swaps aria-label for visible text and back", () => {
-		const node = iconButton({ icon: "idea", label: "Draft", showLabel: true });
-		expect(node.hasAttribute("aria-label")).toBe(false);
+	test("showing text keeps the accessible name and can be turned off and on", () => {
+		const node = iconButton({ icon: "idea", label: "Draft a comment", text: "Draft", showLabel: true });
+		expect(node.getAttribute("aria-label")).toBe("Draft a comment");
 		expect(node.textContent).toBe("Draft");
 		setIconButtonLabelVisible(node, false);
-		expect(node.getAttribute("aria-label")).toBe("Draft");
+		expect(node.getAttribute("aria-label")).toBe("Draft a comment");
 		expect(node.textContent).toBe("");
 		setIconButtonLabelVisible(node, true);
 		expect(node.textContent).toBe("Draft");

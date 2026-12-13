@@ -1,14 +1,12 @@
 /**
- * Quick-replies popover: preset reply pills with a preview, opened from the idea button in a
- * messaging composer. Works in both the Messaging page and the small chat pop-ups.
- *
- * The panel is portaled to <body> with fixed positioning, because LinkedIn's chat pop-ups clip
- * overflowing children; it is sized to the composer it belongs to and flips below the button
- * when there is no room above.
+ * Quick replies: a popover of preset reply chips above a messaging composer. Built on the kit's
+ * popover (portaled to <body>, fixed position, so chat pop-ups can't clip it) and chips. Four presets
+ * show at first and the rest sit behind "More replies"; hovering or focusing a chip previews it, and
+ * choosing one puts it in the message box. Nothing is sent.
  */
 import { UI } from "../lib/constants";
 import { normalizeWhitespace } from "../lib/text";
-import { el } from "./components";
+import { chip, el, link, openPopover } from "../ui-kit";
 import { applyMessageTemplate, MESSAGE_REPLY_PRESETS, type MessageReplyPreset } from "./message-reply-modal";
 
 const PREFIX = "nw-quick-replies";
@@ -17,6 +15,7 @@ const MIN_WIDTH = 260;
 // Below this width the preview is dropped so the panel stays short inside chat pop-ups.
 const COMPACT_WIDTH = 360;
 const GAP = 8;
+const VISIBLE_PRESETS = 4;
 
 type QuickRepliesPanelArgs = {
 	readonly button: HTMLButtonElement;
@@ -33,117 +32,94 @@ export type QuickRepliesPanel = {
 	readonly close: () => void;
 };
 
-const clamp = (value: number, min: number, max: number): number => Math.min(Math.max(value, min), max);
-
 export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepliesPanel => {
 	const { button, editor, getRecipientName, getSignerName, onInsert, onMoreOptions } = args;
 
 	let recipientName = "";
-	let isOpen = false;
 
 	const recipientLabel = el("span", { className: `${PREFIX}__recipient` });
 	const previewText = el("div", { className: `${PREFIX}__preview-text` });
 
-	const pills = MESSAGE_REPLY_PRESETS.map((preset) => {
-		const pill = el("button", { type: "button", className: `${PREFIX}__pill` }, [preset.label]);
-		pill.addEventListener("mouseenter", () => peek(preset));
-		pill.addEventListener("focus", () => peek(preset));
-		pill.addEventListener("click", () => {
-			onInsert(applyMessageTemplate(preset.template, recipientName, getSignerName()));
-			close();
+	const chips = MESSAGE_REPLY_PRESETS.map((preset) => {
+		const node = chip({
+			text: preset.label,
+			onClick: () => {
+				onInsert(applyMessageTemplate(preset.template, recipientName, getSignerName()));
+				popover.close({ restoreFocus: false });
+			},
 		});
-		return { preset, pill };
+		node.classList.add(`${PREFIX}__chip`);
+		node.addEventListener("mouseenter", () => peek(preset));
+		node.addEventListener("focus", () => peek(preset));
+		return { preset, node };
 	});
+
+	const chipRow = el(
+		"div",
+		{ className: `${PREFIX}__chips` },
+		chips.slice(0, VISIBLE_PRESETS).map((c) => c.node)
+	);
+	const hidden = chips.slice(VISIBLE_PRESETS);
+	if (hidden.length > 0) {
+		const more = link(`More replies (${hidden.length})`, () => {
+			chipRow.append(...hidden.map((c) => c.node));
+			more.remove();
+			hidden[0]?.node.focus();
+		});
+		more.classList.add(`${PREFIX}__show-more`);
+		chipRow.append(more);
+	}
 
 	const moreOptions = el("button", { type: "button", className: `${PREFIX}__more` }, [
 		el("span", { className: `${PREFIX}__more-title` }, ["More options"]),
 		el("span", { className: `${PREFIX}__more-hint` }, ["Edit a preset, or generate a prompt with tone and length"]),
 	]);
 	moreOptions.addEventListener("click", () => {
-		close();
+		popover.close({ restoreFocus: false });
 		onMoreOptions();
 	});
 
-	const panel = el("div", { className: `${PREFIX} ${UI.CLASSES.ROOT}`, role: "dialog" }, [
-		el("div", { className: `${PREFIX}__header` }, [el("span", { className: `${PREFIX}__title` }, ["Quick replies"]), recipientLabel]),
-		el(
-			"div",
-			{ className: `${PREFIX}__pills` },
-			pills.map((p) => p.pill)
-		),
-		el("div", { className: `${PREFIX}__preview` }, [el("div", { className: `${PREFIX}__preview-label` }, ["Preview · click to insert"]), previewText]),
-		moreOptions,
-	]);
-	panel.setAttribute("aria-label", "Quick replies");
+	const closeOnInput = () => popover.close({ restoreFocus: false });
+
+	const popover = openPopover({
+		trigger: button,
+		label: "Quick replies",
+		className: PREFIX,
+		minWidth: MIN_WIDTH,
+		maxWidth: MAX_WIDTH,
+		gap: GAP,
+		boundsFor: () => editor.closest("form") ?? editor.parentElement ?? editor,
+		content: [
+			el("div", { className: `${PREFIX}__header` }, [el("span", { className: `${PREFIX}__title` }, ["Quick replies"]), recipientLabel]),
+			chipRow,
+			el("div", { className: `${PREFIX}__preview` }, [el("div", { className: `${PREFIX}__preview-label` }, ["Preview · choose to insert"]), previewText]),
+			moreOptions,
+		],
+		onPosition: ({ width }) => popover.el.classList.toggle(`${PREFIX}--compact`, width < COMPACT_WIDTH),
+		onOpen: () => {
+			button.classList.add("nw-idea-button--active");
+			editor.addEventListener("input", closeOnInput, { once: true });
+		},
+		onClose: () => {
+			button.classList.remove("nw-idea-button--active");
+			editor.removeEventListener("input", closeOnInput);
+		},
+	});
+	popover.el.classList.add(UI.CLASSES.ROOT);
 
 	function peek(preset: MessageReplyPreset) {
 		// One flowing line: the template's blank lines would waste the clamped preview's space.
 		previewText.textContent = normalizeWhitespace(applyMessageTemplate(preset.template, recipientName, getSignerName()));
-		for (const p of pills) p.pill.classList.toggle("is-active", p.preset.id === preset.id);
+		for (const c of chips) c.node.classList.toggle("is-active", c.preset.id === preset.id);
 	}
 
-	/** Sizes the panel to its composer and places it above the button, or below when it doesn't fit. */
-	const position = () => {
-		const composer = editor.closest("form") ?? editor.parentElement ?? editor;
-		const composerRect = composer.getBoundingClientRect();
-		const buttonRect = button.getBoundingClientRect();
-
-		const width = clamp(composerRect.width - GAP * 2, MIN_WIDTH, MAX_WIDTH);
-		panel.style.width = `${width}px`;
-		panel.classList.toggle(`${PREFIX}--compact`, width < COMPACT_WIDTH);
-
-		const left = clamp(composerRect.left + GAP, GAP, window.innerWidth - width - GAP);
-		const above = buttonRect.top - panel.offsetHeight - GAP;
-		const top = above >= GAP ? above : Math.min(buttonRect.bottom + GAP, window.innerHeight - panel.offsetHeight - GAP);
-		panel.style.left = `${left}px`;
-		panel.style.top = `${Math.max(top, GAP)}px`;
-	};
-
-	const onPointerDown = (event: PointerEvent) => {
-		const target = event.target as Node;
-		if (!(panel.contains(target) || button.contains(target))) close();
-	};
-	const onKeydown = (event: KeyboardEvent) => {
-		if (event.key !== "Escape") return;
-		close();
-		button.focus();
-	};
-
-	function open() {
+	const open = () => {
 		recipientName = getRecipientName();
 		recipientLabel.textContent = recipientName ? `to ${recipientName}` : "";
 		const first = MESSAGE_REPLY_PRESETS[0];
 		if (first) peek(first);
+		popover.open();
+	};
 
-		document.body.append(panel);
-		position();
-		isOpen = true;
-		button.setAttribute("aria-expanded", "true");
-		button.classList.add("nw-idea-button--active");
-
-		document.addEventListener("pointerdown", onPointerDown, true);
-		document.addEventListener("keydown", onKeydown);
-		window.addEventListener("resize", position);
-		window.addEventListener("scroll", position, true);
-		editor.addEventListener("input", close, { once: true });
-	}
-
-	function close() {
-		if (!isOpen) return;
-		isOpen = false;
-		panel.remove();
-		button.setAttribute("aria-expanded", "false");
-		button.classList.remove("nw-idea-button--active");
-
-		document.removeEventListener("pointerdown", onPointerDown, true);
-		document.removeEventListener("keydown", onKeydown);
-		window.removeEventListener("resize", position);
-		window.removeEventListener("scroll", position, true);
-		editor.removeEventListener("input", close);
-	}
-
-	button.setAttribute("aria-haspopup", "dialog");
-	button.setAttribute("aria-expanded", "false");
-
-	return { toggle: () => (isOpen ? close() : open()), close };
+	return { toggle: () => (popover.isOpen() ? popover.close() : open()), close: () => popover.close({ restoreFocus: false }) };
 };

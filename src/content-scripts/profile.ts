@@ -187,7 +187,7 @@ const createProfileIdeaButton = (): HTMLButtonElement => {
 };
 
 const createConnectionNoteButton = (): HTMLButtonElement => {
-	const button = createIdeaButton(openConnectionNoteModal, UI.TEXT.CONNECTION_NOTE_BUTTON, UI.SVG.CONNECT);
+	const button = createIdeaButton(openConnectionNoteModal, UI.TEXT.CONNECTION_NOTE_BUTTON, "connect");
 	button.setAttribute(DOM.ATTR.DATA_PROFILE_NOTE, "true");
 	return button;
 };
