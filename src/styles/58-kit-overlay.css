@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Netwrite — UI kit overlays (src/ui-kit/overlay): dialog extras and the popover
+   ========================================================================== */
+
+/* The dialog takes focus when its own padding is clicked (so Escape keeps working); no ring for that. */
+.nw-modal__box:focus {
+	outline: none;
+}
+
+/* "Discard your changes?" bar, shown inside the dialog instead of a blocking browser prompt. */
+.nw-modal__confirm {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--nw-space-3);
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--nw-space-3) var(--nw-space-6);
+	background: var(--nw-danger-tint);
+	border-top: 1px solid var(--nw-border-light);
+}
+
+.nw-modal__confirm-text {
+	font-size: var(--nw-font-sm);
+	font-weight: 600;
+	color: var(--nw-text);
+}
+
+.nw-modal__confirm-actions {
+	display: flex;
+	gap: var(--nw-space-2);
+}
+
+/* Popover: a small panel anchored to a button, in the layer under dialogs. */
+.nw-popover {
+	position: fixed;
+	z-index: var(--nw-z-popover);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	color: var(--nw-text);
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-lg);
+	box-shadow: var(--nw-shadow);
+	animation: nw-modal-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
+}

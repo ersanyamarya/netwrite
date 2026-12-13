@@ -48,7 +48,7 @@ describe("src/ui-kit boundary", () => {
 
 	test("the index exports every component file", () => {
 		const index = readFileSync(join(KIT, "index.ts"), "utf8");
-		for (const folder of ["primitives", "forms", "feedback"]) {
+		for (const folder of ["primitives", "forms", "feedback", "overlay"]) {
 			for (const file of walk(join(KIT, folder))) {
 				expect(index).toContain(`./${folder}/${relative(join(KIT, folder), file).replace(TS_EXTENSION, "")}`);
 			}
