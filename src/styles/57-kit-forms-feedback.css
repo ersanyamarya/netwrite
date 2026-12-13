@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Netwrite — UI kit forms and feedback (src/ui-kit/forms, src/ui-kit/feedback)
+   ========================================================================== */
+
+/* Forms -------------------------------------------------------------------- */
+.nw-field__error {
+	font-size: var(--nw-font-xs);
+	color: var(--nw-danger);
+}
+
+.nw-counter {
+	font-size: var(--nw-font-xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--nw-text-muted);
+}
+
+.nw-counter[data-over="true"] {
+	font-weight: 600;
+	color: var(--nw-danger);
+}
+
+.nw-input[aria-invalid="true"],
+.nw-textarea[aria-invalid="true"],
+.nw-select[aria-invalid="true"] {
+	border-color: var(--nw-danger);
+}
+
+.nw-choice__more {
+	align-self: flex-start;
+	margin-top: var(--nw-space-1);
+	font-size: var(--nw-font-xs);
+}
+
+.nw-post-preview__toggle:focus-visible,
+.nw-list__action:focus-visible,
+.nw-link:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
+}
+
+/* Feedback ----------------------------------------------------------------- */
+.nw-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	white-space: nowrap;
+	border: 0;
+	clip-path: inset(50%);
+}
+
+.nw-notice--info .nw-notice__icon {
+	color: var(--nw-link);
+}
+
+.nw-notice--success .nw-notice__icon {
+	color: var(--nw-success);
+}
+
+.nw-notice--error .nw-notice__icon {
+	color: var(--nw-danger);
+}
+
+.nw-notice__action {
+	margin-top: var(--nw-space-1);
+	font-size: var(--nw-font-sm);
+}
+
+.nw-status {
+	display: flex;
+	gap: var(--nw-space-2);
+	align-items: center;
+	min-height: 20px;
+	font-size: var(--nw-font-sm);
+	color: var(--nw-text-muted);
+}
+
+.nw-status[data-tone="success"] {
+	color: var(--nw-success);
+}
+
+.nw-status[data-tone="error"] {
+	color: var(--nw-danger);
+}
+
+.nw-spinner {
+	display: inline-flex;
+	align-items: center;
+}
+
+.nw-spinner__ring {
+	width: 16px;
+	height: 16px;
+	border: 2px solid var(--nw-border-light);
+	border-top-color: var(--nw-link);
+	border-radius: var(--nw-radius-full);
+	animation: nw-spin 0.8s linear infinite;
+}
+
+@keyframes nw-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* The privacy strip: a fine-line liner edge above a plain line of text. The pattern never sits behind text. */
+.nw-liner {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--nw-bg);
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-md);
+}
+
+.nw-liner__edge {
+	height: 8px;
+	background:
+		repeating-linear-gradient(
+			45deg,
+			var(--nw-liner-line) 0 1px,
+			transparent 1px 5px
+		),
+		repeating-linear-gradient(
+			-45deg,
+			var(--nw-liner-line) 0 1px,
+			transparent 1px 5px
+		);
+	border-bottom: 1px solid var(--nw-border-light);
+}
+
+.nw-liner__text {
+	display: flex;
+	gap: var(--nw-space-2);
+	align-items: center;
+	padding: var(--nw-space-2) var(--nw-space-3);
+	font-size: var(--nw-font-xs);
+	color: var(--nw-text-muted);
+}
+
+.nw-liner[data-destination="remote"] .nw-liner__text {
+	color: var(--nw-text);
+}
+
+.nw-liner-empty {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--nw-border-light);
+	border-radius: var(--nw-radius-md);
+}
+
+.nw-liner-empty__text {
+	padding: var(--nw-space-4);
+	font-size: var(--nw-font-sm);
+	color: var(--nw-text-muted);
+	text-align: center;
+}
+
+@media (forced-colors: active) {
+	.nw-liner__edge {
+		display: none;
+	}
+}

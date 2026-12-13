@@ -46,10 +46,12 @@ describe("src/ui-kit boundary", () => {
 		expect(offenders).toEqual([]);
 	});
 
-	test("the index exports every primitive", () => {
+	test("the index exports every component file", () => {
 		const index = readFileSync(join(KIT, "index.ts"), "utf8");
-		for (const file of walk(join(KIT, "primitives"))) {
-			expect(index).toContain(`./primitives/${relative(join(KIT, "primitives"), file).replace(TS_EXTENSION, "")}`);
+		for (const folder of ["primitives", "forms", "feedback"]) {
+			for (const file of walk(join(KIT, folder))) {
+				expect(index).toContain(`./${folder}/${relative(join(KIT, folder), file).replace(TS_EXTENSION, "")}`);
+			}
 		}
 	});
 });
