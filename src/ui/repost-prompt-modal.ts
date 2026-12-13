@@ -1,7 +1,7 @@
 import type { RepostPromptOptions } from "../lib";
 import { RepostPromptOptionsSchema } from "../lib";
-import { modalForm, showModal } from "./components";
-import { composeFooter, instructionsFields, lengthGroup, postPreview, submitIfValid, toneGroup, yourTakeField } from "./compose-fields";
+import { dialogForm, openDialog, postPreview } from "../ui-kit";
+import { composeFooter, hasText, instructionsFields, lengthGroup, PROMPT_FOOTER_HINT, submitIfValid, toneGroup, yourTakeField } from "./compose-fields";
 
 type RepostPromptModalArgs = {
 	readonly postText: string;
@@ -10,20 +10,18 @@ type RepostPromptModalArgs = {
 };
 
 /**
- * Creates a modal that captures inputs for the LinkedIn repost-with-thoughts prompt.
+ * Opens the dialog that captures inputs for the LinkedIn repost-with-thoughts prompt.
  */
 export const createRepostPromptModal = (args: RepostPromptModalArgs): void => {
 	const { postText, onSubmit } = args;
-
-	let modal: { close: () => void; hide: () => void; show: () => void } | undefined;
 
 	const yourTake = yourTakeField("This shapes the caption most", "Why are you sharing this? What should your network take from it?");
 	const tone = toneGroup();
 	const length = lengthGroup("Word limit for the caption");
 	const instructions = instructionsFields("caption", "e.g. tag the author's point about pricing, keep it to one paragraph");
 
-	const form = modalForm(
-		[postPreview(postText, "The post you're reposting"), yourTake.el, tone.el, length.el, instructions.factCheckEl, instructions.extraEl],
+	const form = dialogForm(
+		[postPreview({ text: postText, label: "The post you're reposting" }), yourTake.el, tone.el, length.el, instructions.factCheckEl, instructions.extraEl],
 		(event) => {
 			event.preventDefault();
 
@@ -36,14 +34,20 @@ export const createRepostPromptModal = (args: RepostPromptModalArgs): void => {
 				extraInstructions: instructions.getExtraInstructions(),
 			};
 
-			if (!modal) return;
-			const { hide, show } = modal;
-			if (submitIfValid(RepostPromptOptionsSchema, options, (data) => onSubmit(data, show))) hide();
+			submitIfValid(RepostPromptOptionsSchema, options, (data) => {
+				dialog.hide();
+				onSubmit(data, dialog.show);
+			});
 		}
 	);
 	form.classList.add("nw-compose");
 
-	const footer = composeFooter("Opens the prompt, ready to copy.", "Generate prompt", () => modal?.close(), form.id);
-	modal = showModal("Repost with your thoughts", [form], footer);
-	yourTake.input.focus();
+	const footer = composeFooter({ hint: PROMPT_FOOTER_HINT, submitLabel: "Generate prompt", onCancel: () => dialog.requestClose(), formId: form.id });
+	const dialog = openDialog({
+		title: "Repost with your thoughts",
+		body: [form],
+		footer: footer.el,
+		isDirty: () => hasText(yourTake.input, instructions.extraInput),
+		initialFocus: () => yourTake.input,
+	});
 };

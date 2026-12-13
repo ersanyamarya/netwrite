@@ -1,70 +1,49 @@
 /**
- * Form pieces shared by the prompt modals that write about a post (comment, repost with thoughts):
- * the post preview, "your take" field, tone and length pills, fact-check switch and footer.
+ * Form pieces shared by the prompt dialogs that write about a post, a profile or a thread: "your take",
+ * tone and length choices, the fact-check switch, extra instructions and the footer. Built on the UI kit.
  */
-
 import type { z } from "zod";
 import type { Emotion } from "../lib";
 import { ALLOWED_EMOTIONS } from "../lib";
-import { el, modalButtons, modalFooter, pillGroup, textArea, toggleSwitch } from "./components";
+import { button, dialogFooter, field, pillGroup, segmented, textArea, toggleSwitch } from "../ui-kit";
 import { showNotice } from "./notice";
 
 const DEFAULT_EMOTION: Emotion = "thoughtful";
 
-// Word limits offered as pills; "any" means no limit.
+/** How many tones show before "More tones". At most four choices at once keeps the decision light. */
+export const VISIBLE_TONES = 4;
+
+// Word limits offered as one segmented choice; "any" means no limit.
 const LENGTH_OPTIONS = [
 	{ value: "any", label: "No limit" },
 	{ value: "25", label: "Short · 25 words" },
-	{ value: "50", label: "Medium · 50" },
-	{ value: "100", label: "Long · 100" },
+	{ value: "50", label: "Medium · 50 words" },
+	{ value: "100", label: "Long · 100 words" },
 ] as const;
 type LengthOption = (typeof LENGTH_OPTIONS)[number]["value"];
 
 const toEmotionLabel = (emotion: string): string => emotion.charAt(0).toUpperCase() + emotion.slice(1);
 
-/** The post, clamped to three lines with a toggle to read it in full. */
-export const postPreview = (postText: string, label = "The post"): HTMLDivElement => {
-	const toggle = el("button", { type: "button", className: "nw-post-preview__toggle" }, ["Show full post"]);
-	const preview = el("div", { className: "nw-post-preview nw-post-preview--clamped" }, [
-		el("span", { className: "nw-label" }, [label]),
-		el("div", { className: "nw-post-preview__text" }, [postText]),
-		toggle,
-	]);
-	toggle.addEventListener("click", () => {
-		const clamped = preview.classList.toggle("nw-post-preview--clamped");
-		toggle.textContent = clamped ? "Show full post" : "Show less";
-	});
-	// Once laid out, drop the toggle for posts short enough to fit in the clamped lines.
-	requestAnimationFrame(() => {
-		const text = preview.querySelector(".nw-post-preview__text");
-		if (text && text.scrollHeight <= text.clientHeight) toggle.hidden = true;
-	});
-	return preview;
-};
-
 /** The highlighted "Your take" field, the input that shapes the generated text most. */
 export const yourTakeField = (hint: string, placeholder: string): { el: HTMLDivElement; input: HTMLTextAreaElement } => {
-	const input = textArea("", false, placeholder);
-	input.rows = 4;
-	input.classList.add("nw-textarea--primary");
-	const wrapper = el("div", { className: "nw-field" }, [
-		el("div", { className: "nw-field__header" }, [el("label", { className: "nw-label" }, ["Your take"]), el("small", { className: "nw-hint" }, [hint])]),
-		input,
-	]);
-	return { el: wrapper, input };
+	const input = textArea({ rows: 4, placeholder, emphasis: true });
+	return { el: field({ label: "Your take", control: input, hint }).el, input };
 };
 
+/** Tone choices; the first four show and the rest sit behind "More tones". */
 export const toneGroup = () =>
-	pillGroup<Emotion>(
-		"Tone",
-		ALLOWED_EMOTIONS.map((emotion) => ({ value: emotion, label: toEmotionLabel(emotion) })),
-		DEFAULT_EMOTION,
-		"How it should come across"
-	);
+	pillGroup<Emotion>({
+		legend: "Tone",
+		options: ALLOWED_EMOTIONS.map((emotion) => ({ value: emotion, label: toEmotionLabel(emotion) })),
+		value: DEFAULT_EMOTION,
+		hint: "How it should come across",
+		visibleCount: VISIBLE_TONES,
+		moreLabel: "More tones",
+	});
 
-/** Word-limit pills; `getWords()` is undefined for "No limit". */
+/** Word-limit choice; `getWords()` is undefined for "No limit". */
 export const lengthGroup = (hint: string) => {
-	const group = pillGroup<LengthOption>("Length", LENGTH_OPTIONS, "any", hint);
+	const group = segmented<LengthOption>({ legend: "Length", options: LENGTH_OPTIONS, value: "any", hint });
 	return {
 		el: group.el,
 		getWords: (): number | undefined => {
@@ -74,21 +53,30 @@ export const lengthGroup = (hint: string) => {
 	};
 };
 
+/** The optional "Extra instructions" box. */
+export const extraInstructionsField = (placeholder: string): { el: HTMLDivElement; input: HTMLTextAreaElement } => {
+	const input = textArea({ rows: 2, placeholder });
+	return { el: field({ label: "Extra instructions (optional)", control: input }).el, input };
+};
+
 /**
  * Fact-check switch (on by default) plus the optional extra-instructions box.
  * The prompt builders turn `isFactCheckOn()` into the fact-check section.
  */
 export const instructionsFields = (subject: string, placeholder: string) => {
-	const factCheck = toggleSwitch("Ask for a quick fact check", `The AI checks the topic online so the ${subject} stays accurate`, true);
-	const extra = textArea("", false, placeholder);
-	extra.rows = 2;
-	const extraField = el("div", { className: "nw-field" }, [el("label", { className: "nw-label" }, ["Extra instructions (optional)"]), extra]);
+	const factCheck = toggleSwitch({
+		title: "Ask for a quick fact check",
+		description: `Asks the AI to double-check claims before it writes the ${subject}`,
+		checked: true,
+	});
+	const extra = extraInstructionsField(placeholder);
 
 	return {
 		factCheckEl: factCheck.el,
-		extraEl: extraField,
+		extraEl: extra.el,
+		extraInput: extra.input,
 		isFactCheckOn: (): boolean => factCheck.isOn(),
-		getExtraInstructions: (): string | undefined => extra.value.trim() || undefined,
+		getExtraInstructions: (): string | undefined => extra.input.value.trim() || undefined,
 	};
 };
 
@@ -107,8 +95,23 @@ export const submitIfValid = <T>(schema: z.ZodType<T>, options: T, onValid: (dat
 	return true;
 };
 
-/** Footer with a short hint on the left and Cancel / submit on the right. */
-export const composeFooter = (hint: string, submitLabel: string, onCancel: () => void, formId: string): HTMLElement =>
-	modalFooter([
-		el("div", { className: "nw-modal__footer-row" }, [el("small", { className: "nw-hint" }, [hint]), modalButtons("Cancel", submitLabel, onCancel, formId)]),
-	]);
+/** True when any of the text fields has something typed in it: the signal that closing would lose work. */
+export const hasText = (...inputs: readonly (HTMLTextAreaElement | HTMLInputElement)[]): boolean => inputs.some((input) => input.value.trim() !== "");
+
+type ComposeFooterOptions = {
+	hint: string;
+	submitLabel: string;
+	onCancel: () => void;
+	/** Id of the form the submit button belongs to (it sits in the footer, outside the form). */
+	formId: string;
+};
+
+/** Footer with a short hint on the left and Cancel and submit on the right. */
+export const composeFooter = ({ hint, submitLabel, onCancel, formId }: ComposeFooterOptions) =>
+	dialogFooter({
+		hint,
+		actions: [button({ text: "Cancel", onClick: onCancel }), button({ text: submitLabel, variant: "primary", type: "submit", form: formId })],
+	});
+
+/** The hint every "generate a prompt" form shows. */
+export const PROMPT_FOOTER_HINT = "You can edit the prompt before you use it.";

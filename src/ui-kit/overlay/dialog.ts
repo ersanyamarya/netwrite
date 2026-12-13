@@ -185,6 +185,7 @@ export const dialogFooter = ({
 	actions?: readonly Node[];
 } = {}): { el: HTMLElement; setHint: (hint: Node | string) => void; setActions: (actions: readonly Node[]) => void } => {
 	const hintEl = el("small", { className: "nw-hint" }, hint === undefined ? [] : [hint]);
+	hintEl.setAttribute("aria-live", "polite");
 	const actionsEl = el("div", { className: "nw-modal__actions" }, [...actions]);
 	return {
 		el: el("footer", { className: "nw-modal__footer" }, [el("div", { className: "nw-modal__footer-row" }, [hintEl, actionsEl])]),

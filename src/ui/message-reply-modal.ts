@@ -2,20 +2,23 @@ import type { Formality, Intent, Length, Messages, Tone } from "../lib";
 import { ALLOWED_FORMALITIES, ALLOWED_INTENTS, ALLOWED_LENGTHS, ALLOWED_TONES, applySignature, normalizeWhitespace } from "../lib";
 import type { MessagePromptOptions } from "../prompt";
 import {
+	button,
+	dialogFooter,
+	dialogForm,
 	el,
 	field,
 	fieldRow,
-	modalButtons,
-	modalFooter,
-	modalForm,
+	openDialog,
 	pillGroup,
-	radioGroup,
+	type SelectOption,
+	segmented,
 	select,
-	showModal,
+	setButtonText,
+	setSelectOptions,
 	textArea,
 	toggleSwitch,
-	updateOptions,
-} from "./components";
+} from "../ui-kit";
+import { extraInstructionsField, hasText } from "./compose-fields";
 
 type MessageReplyMode = "preset" | "prompt";
 
@@ -106,18 +109,25 @@ const FORMALITY_HINT = "How formal";
 const SUBMIT_LABELS: Record<MessageReplyMode, string> = { preset: "Insert reply", prompt: "Generate prompt" };
 const FOOTER_HINTS: Record<MessageReplyMode, string> = {
 	preset: "Goes into the message box. Nothing is sent.",
-	prompt: "Opens the prompt, ready to copy.",
+	prompt: "You can edit the prompt before you use it.",
 };
+
+/** Tone shows four of its five choices first; the rest sit behind "More tones". */
+const VISIBLE_TONES = 4;
 
 const HYPHENS = /-/g;
 
-// "follow-up" → "Follow up", "qualify-lead" → "Qualify lead"
+// "follow-up" -> "Follow up"
 const toOptionLabel = (value: string): string => {
 	const words = value.replace(HYPHENS, " ");
 	return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-const toOptions = <T extends string>(values: readonly T[]) => values.map((value) => ({ value, label: toOptionLabel(value) }));
+// Plainer wording for an intent that reads as sales jargon.
+const INTENT_LABELS: Partial<Record<Intent, string>> = { "qualify-lead": "Check if it's a fit" };
+
+const toOptions = <T extends string>(values: readonly T[], labels: Partial<Record<T, string>> = {}) =>
+	values.map((value) => ({ value, label: labels[value] ?? toOptionLabel(value) }));
 
 /** The latest message from `name`, falling back to the latest message in the thread. */
 const latestMessageFrom = (data: Messages, name: string) => {
@@ -151,18 +161,13 @@ const defaultNames = (participants: readonly string[], senderName: string) => {
 	return { yourName, recipient };
 };
 
-/** In a one-person thread there is nothing to choose: "You are" stays blank and both selects are locked. */
-const createSingleNameSelects = (participants: readonly string[]) => {
-	const yourNameSelect = select(participants, "");
-	yourNameSelect.disabled = true;
-	yourNameSelect.value = "";
-	const recipientSelect = select(participants, participants[0]);
-	recipientSelect.disabled = true;
-	return { yourNameSelect, recipientSelect };
-};
-
+/** In a one-person thread there is nothing to choose: only "Replying to" is shown, locked to that person. */
 const createNameSelects = (participants: readonly string[], senderName: string) => {
-	if (participants.length === 1) return createSingleNameSelects(participants);
+	if (participants.length === 1) {
+		const recipientSelect = select(participants, participants[0]);
+		recipientSelect.disabled = true;
+		return { yourNameSelect: undefined, recipientSelect };
+	}
 	const { yourName, recipient } = defaultNames(participants, senderName);
 	return {
 		yourNameSelect: select(participants, yourName),
@@ -174,53 +179,56 @@ const createNameSelects = (participants: readonly string[], senderName: string) 
 };
 
 const createModeGroup = () =>
-	radioGroup<MessageReplyMode>(
-		"Reply type",
-		[
+	segmented<MessageReplyMode>({
+		legend: "Reply type",
+		options: [
 			{ value: "preset", label: "Preset reply" },
 			{ value: "prompt", label: "Generate a prompt" },
 		],
-		"preset"
-	);
+		value: "preset",
+	});
 
 const createPresetControls = () => {
-	const group = pillGroup(
-		"Pick a preset",
-		MESSAGE_REPLY_PRESETS.map((p) => ({ value: p.id, label: p.label })),
-		MESSAGE_REPLY_PRESETS[0]?.id ?? ""
-	);
-	const preview = textArea("");
-	preview.rows = 7;
+	const group = pillGroup({
+		legend: "Pick a preset",
+		options: MESSAGE_REPLY_PRESETS.map((p) => ({ value: p.id, label: p.label })),
+		value: MESSAGE_REPLY_PRESETS[0]?.id ?? "",
+		visibleCount: 4,
+		moreLabel: "More presets",
+	});
+	const preview = textArea({ rows: 7 });
 	const charCount = el("small", { className: "nw-hint" });
 	const updateCharCount = () => {
 		charCount.textContent = `${preview.value.length} characters · edit freely`;
 	};
 	preview.addEventListener("input", updateCharCount);
-	const previewSection = el("div", { className: "nw-field" }, [
-		el("div", { className: "nw-field__header" }, [el("label", { className: "nw-label" }, ["Message"]), charCount]),
-		preview,
-	]);
-	const section = el("div", { className: "nw-compose__section" }, [group.el, previewSection]);
+	const previewField = field({ label: "Message", control: preview, meta: charCount });
+	const section = el("div", { className: "nw-compose__section" }, [group.el, previewField.el]);
 	return { group, preview, section, updateCharCount };
 };
 
 const createPromptControls = () => {
-	const tone = pillGroup<Tone>("Tone", toOptions(ALLOWED_TONES), ALLOWED_TONES[0], TONE_HINT);
-	const length = pillGroup<Length>("Length", toOptions(ALLOWED_LENGTHS), ALLOWED_LENGTHS[0], LENGTH_HINT);
-	const intent = pillGroup<Intent>("Intent", toOptions(ALLOWED_INTENTS), ALLOWED_INTENTS[0], INTENT_HINT);
-	const formality = pillGroup<Formality>("Formality", toOptions(ALLOWED_FORMALITIES), "medium", FORMALITY_HINT);
-	const cta = toggleSwitch("Include a call-to-action", "Ends the reply with a clear next step");
-	const extraInstructions = textArea("", false, "e.g. mention I'm free next Tuesday afternoon");
-	extraInstructions.rows = 3;
-	const section = el("div", { className: "nw-compose__section" }, [
-		tone.el,
-		length.el,
-		intent.el,
+	const tone = pillGroup<Tone>({
+		legend: "Tone",
+		options: toOptions(ALLOWED_TONES),
+		value: ALLOWED_TONES[0],
+		hint: TONE_HINT,
+		visibleCount: VISIBLE_TONES,
+		moreLabel: "More tones",
+	});
+	const length = segmented<Length>({ legend: "Length", options: toOptions(ALLOWED_LENGTHS), value: ALLOWED_LENGTHS[0], hint: LENGTH_HINT });
+	const intent = segmented<Intent>({ legend: "Intent", options: toOptions(ALLOWED_INTENTS, INTENT_LABELS), value: ALLOWED_INTENTS[0], hint: INTENT_HINT });
+	const formality = segmented<Formality>({ legend: "Formality", options: toOptions(ALLOWED_FORMALITIES), value: "medium", hint: FORMALITY_HINT });
+	const cta = toggleSwitch({ title: "Include a call-to-action", description: "Ends the reply with a clear next step" });
+	const extra = extraInstructionsField("e.g. mention I'm free next Tuesday afternoon");
+	const more = el("details", { className: "nw-disclosure" }, [
+		el("summary", { className: "nw-disclosure__summary" }, ["More options"]),
 		formality.el,
 		cta.el,
-		field("Extra instructions (optional)", extraInstructions),
+		extra.el,
 	]);
-	return { tone, length, intent, formality, cta, extraInstructions, section };
+	const section = el("div", { className: "nw-compose__section" }, [tone.el, length.el, intent.el, more]);
+	return { tone, length, intent, formality, cta, extraInput: extra.input, section };
 };
 
 type PromptControls = ReturnType<typeof createPromptControls>;
@@ -235,14 +243,16 @@ const buildPromptOptions = (controls: PromptControls, yourName: string, recipien
 	intent: controls.intent.getValue(),
 	formality: controls.formality.getValue(),
 	includeCTA: controls.cta.isOn() || undefined,
-	extraInstructions: orUndefined(controls.extraInstructions.value),
+	extraInstructions: orUndefined(controls.extraInput.value),
 });
 
 /** Template text for the preset with this id, or the first preset's. */
 const presetTemplate = (id: string): string => (MESSAGE_REPLY_PRESETS.find((p) => p.id === id) ?? MESSAGE_REPLY_PRESETS[0])?.template ?? "";
 
+const toSelectOptions = (names: readonly string[]): SelectOption[] => names.map((name) => ({ value: name, label: name }));
+
 /**
- * Creates a modal for replying to LinkedIn message threads: either a preset reply inserted into
+ * Opens a dialog for replying to LinkedIn message threads: either a preset reply inserted into
  * the message box, or a prompt for an LLM built from tone, length, intent and formality.
  */
 export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmit }: MessageReplyModalArgs): void => {
@@ -253,19 +263,24 @@ export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmi
 	const modeGroup = createModeGroup();
 	const preset = createPresetControls();
 	const prompt = createPromptControls();
-	const footerHint = el("small", { className: "nw-hint" });
+	/** What the preset box held when it was last filled in, to tell whether the user has edited it since. */
+	let presetBaseline = "";
+
+	const submitBtn = button({ text: SUBMIT_LABELS.preset, variant: "primary", type: "submit" });
+	const footer = dialogFooter({ hint: FOOTER_HINTS.preset, actions: [button({ text: "Cancel", onClick: () => dialog.requestClose() }), submitBtn] });
 
 	const updateVisibility = () => {
 		const mode = modeGroup.getValue();
 		preset.section.hidden = mode !== "preset";
 		prompt.section.hidden = mode !== "prompt";
-		submitBtn.textContent = SUBMIT_LABELS[mode];
-		footerHint.textContent = FOOTER_HINTS[mode];
+		setButtonText(submitBtn, SUBMIT_LABELS[mode]);
+		footer.setHint(FOOTER_HINTS[mode]);
 	};
 
 	// Picking a preset replaces whatever was typed in the message box.
 	const updatePreview = () => {
 		preset.preview.value = applyMessageTemplate(presetTemplate(preset.group.getValue()), recipientSelect.value, signerName);
+		presetBaseline = preset.preview.value;
 		preset.updateCharCount();
 	};
 
@@ -274,44 +289,46 @@ export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmi
 		updatePreview();
 	};
 
-	yourNameSelect.addEventListener("change", () => {
+	yourNameSelect?.addEventListener("change", () => {
 		const available = participants.filter((n) => n !== yourNameSelect.value);
-		updateOptions(recipientSelect, available, available[0] ?? "");
+		setSelectOptions(recipientSelect, toSelectOptions(available), available[0] ?? "");
 		updateRecipient();
 	});
 	recipientSelect.addEventListener("change", updateRecipient);
 	preset.group.el.addEventListener("change", updatePreview);
 	modeGroup.el.addEventListener("change", updateVisibility);
 
-	let modal: { close: () => void; hide: () => void; show: () => void } | undefined;
+	const nameFields = yourNameSelect
+		? fieldRow(field({ label: "You are", control: yourNameSelect }).el, field({ label: "Replying to", control: recipientSelect }).el)
+		: field({ label: "Replying to", control: recipientSelect }).el;
 
-	const form = modalForm(
-		[context.el, fieldRow(field("You are", yourNameSelect), field("Replying to", recipientSelect)), modeGroup.el, preset.section, prompt.section],
-		(event) => {
-			event.preventDefault();
-			if (!modal) return;
-			const { close, hide, show } = modal;
+	const form = dialogForm([context.el, nameFields, modeGroup.el, preset.section, prompt.section], (event) => {
+		event.preventDefault();
 
-			if (modeGroup.getValue() === "preset") {
-				onSubmit({ mode: "preset", text: preset.preview.value.trim() }, show);
-				close();
-				return;
-			}
-
-			const options = buildPromptOptions(prompt, yourNameSelect.value, recipientSelect.value || senderName);
-			onSubmit({ mode: "prompt", text: buildPrompt(data, options) }, show);
-			hide();
+		if (modeGroup.getValue() === "preset") {
+			// The reply goes into the message box and the dialog is done.
+			const text = preset.preview.value.trim();
+			dialog.close();
+			onSubmit({ mode: "preset", text }, dialog.show);
+			return;
 		}
-	);
-	form.classList.add("nw-compose");
 
-	const footer = modalFooter([
-		el("div", { className: "nw-modal__footer-row" }, [footerHint, modalButtons("Cancel", SUBMIT_LABELS.preset, () => modal?.close(), form.id)]),
-	]);
-	const submitBtn = footer.querySelector('button[type="submit"]') as HTMLButtonElement;
+		const options = buildPromptOptions(prompt, yourNameSelect?.value ?? "", recipientSelect.value || senderName);
+		// Hide before handing over: only one dialog can be on the page, and the prompt window needs the room.
+		dialog.hide();
+		onSubmit({ mode: "prompt", text: buildPrompt(data, options) }, dialog.show);
+	});
+	form.classList.add("nw-compose");
+	submitBtn.setAttribute("form", form.id);
 
 	updateRecipient();
 	updateVisibility();
 
-	modal = showModal("Reply to message", [form], footer);
+	const dialog = openDialog({
+		title: "Reply to message",
+		body: [form],
+		footer: footer.el,
+		isDirty: () => preset.preview.value !== presetBaseline || hasText(prompt.extraInput),
+		initialFocus: () => preset.group.el.querySelector<HTMLElement>("input:checked"),
+	});
 };
