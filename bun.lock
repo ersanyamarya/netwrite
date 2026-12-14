@@ -16,6 +16,7 @@
         "chokidar-cli": "3.0.0",
         "chrome-types": "0.1.469",
         "concurrently": "10.1.0",
+        "opentype.js": "2.0.1",
         "playwright-core": "1.66.0",
         "sharp": "0.35.6",
         "typescript": "5.9.3",
@@ -277,6 +278,8 @@
     "onetime": ["onetime@7.0.0", "", { "dependencies": { "mimic-function": "^5.0.0" } }, "sha512-VXJjc87FScF88uafS3JllDgvAm+c/Slfz06lorj2uAY34rlUu0Nt+v8wreiImcrgAjjIHp1rXpTDlLOGw29WwQ=="],
 
     "openai": ["openai@7.74.0", "", { "peerDependencies": { "@aws-sdk/credential-provider-node": ">=3.972.0 <4", "@smithy/hash-node": ">=4.3.0 <5", "@smithy/signature-v4": ">=5.4.0 <6", "google-auth-library": ">=9.15.1 <12", "undici": ">=5 <9", "ws": "^8.21.0", "zod": "^3.25 || ^4.0" }, "optionalPeers": ["@aws-sdk/credential-provider-node", "@smithy/hash-node", "@smithy/signature-v4", "google-auth-library", "undici", "ws", "zod"] }, "sha512-oXCaHYpjeG8YjWS6IwO885iX3895x+b7Dfbo2McTyuhMVjPJVvhy8ptjk3jlVYjRE8Pw6Z19UoDhtLfimzrQww=="],
+
+    "opentype.js": ["opentype.js@2.0.1", "", { "bin": { "ot": "bin/ot" } }, "sha512-P4rQdJ4EY09DSqRk41cFK6Qo25bPVIZXOi23g4E9iJCTFXMsalX+QQfsaSepDAdGDmbO3LzYyF/ksiFDB9E+5Q=="],
 
     "p-limit": ["p-limit@2.3.0", "", { "dependencies": { "p-try": "^2.0.0" } }, "sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w=="],
 

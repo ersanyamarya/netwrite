@@ -1,6 +1,16 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["ultracite/biome/core"],
+  "files": {
+    "includes": [
+      // The gentlemans-stack brand tool, synced as is (node scripts/sync-from-stack.mjs --check shows drift), formatted by the stack's own settings.
+      "!tools/image-gen-tools",
+      // `bun run brand --check` compares the exact text of the files it draws from docs/brand/mark.svg.
+      "!docs/brand/lockup.svg",
+      "!docs/brand/logo.svg",
+      "!docs/brand/wordmark.svg"
+    ]
+  },
   "javascript": {
     "globals": ["chrome", "Bun"]
   },

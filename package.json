@@ -32,7 +32,8 @@
     "scan-secrets": "node scripts/scan-secrets.cjs",
     "security": "bun run validate-lock && bun run verify-lock && bun run check-csp && bun run scan-secrets",
     "build:css": "node scripts/build-css.cjs",
-    "css:watch": "chokidar \"src/styles/**\" -c \"bun run build:css\""
+    "css:watch": "chokidar \"src/styles/**\" -c \"bun run build:css\"",
+    "brand": "node tools/image-gen-tools/brand.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
@@ -42,6 +43,7 @@
     "chokidar-cli": "3.0.0",
     "chrome-types": "0.1.469",
     "concurrently": "10.1.0",
+    "opentype.js": "2.0.1",
     "playwright-core": "1.66.0",
     "sharp": "0.35.6",
     "typescript": "5.9.3",
