@@ -55,7 +55,7 @@ const isMounted = (handle: DialogHandle | undefined): handle is DialogHandle => 
  * One dialog at a time: opening another while one is mounted returns the first.
  */
 export const openDialog = (options: DialogOptions): DialogHandle => {
-	if (isMounted(active)) return active;
+	if (isMounted(active)) { return active; }
 	const { title, description, body, footer, isDirty, onClose, initialFocus } = options;
 
 	const titleId = uid("nw-dialog-title");
@@ -76,7 +76,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	]);
 	box.setAttribute("aria-modal", "true");
 	box.setAttribute("aria-labelledby", titleId);
-	if (descriptionEl) box.setAttribute("aria-describedby", descriptionId);
+	if (descriptionEl) { box.setAttribute("aria-describedby", descriptionId); }
 	const backdrop = el("div", { className: cx("nw-modal", "nw-root") }, [box]);
 
 	const opener: Element | null = options.opener ?? document.activeElement;
@@ -92,16 +92,16 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		confirmThen: (action) => confirmThen(action),
 		close: () => finish(),
 		hide: () => {
-			if (document.activeElement instanceof HTMLElement && backdrop.contains(document.activeElement)) lastFocused = document.activeElement;
+			if (document.activeElement instanceof HTMLElement && backdrop.contains(document.activeElement)) { lastFocused = document.activeElement; }
 			backdrop.remove();
-			if (active === handle) active = undefined;
+			if (active === handle) { active = undefined; }
 		},
 		show: () => {
-			if (isMounted(active) && active !== handle) return;
+			if (isMounted(active) && active !== handle) { return; }
 			document.body.append(backdrop);
 			active = handle;
-			if (lastFocused?.isConnected) lastFocused.focus();
-			else focusInside();
+			if (lastFocused?.isConnected) { lastFocused.focus(); }
+			else { focusInside(); }
 		},
 		setBusy: (busy) => box.setAttribute("aria-busy", String(busy)),
 		setTitle: (next) => {
@@ -122,7 +122,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	};
 
 	const finish = () => {
-		if (closed) return;
+		if (closed) { return; }
 		closed = true;
 		dismissConfirm();
 		handle.hide();
@@ -131,7 +131,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 	};
 
 	const showConfirm = (onDiscard: () => void) => {
-		if (confirmBarEl) return;
+		if (confirmBarEl) { return; }
 		const bar = confirmBar({
 			message: "Discard your changes?",
 			onCancel: dismissConfirmAndFocus,
@@ -155,8 +155,8 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 			dismissConfirmAndFocus();
 			return;
 		}
-		if (isDirty?.()) showConfirm(action);
-		else action();
+		if (isDirty?.()) { showConfirm(action); }
+		else { action(); }
 	}
 
 	function requestClose() {
@@ -168,7 +168,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		pressStartedOnBackdrop = event.target === backdrop;
 	});
 	backdrop.addEventListener("click", (event) => {
-		if (event.target === backdrop && pressStartedOnBackdrop) requestClose();
+		if (event.target === backdrop && pressStartedOnBackdrop) { requestClose(); }
 		pressStartedOnBackdrop = false;
 	});
 	// Handled on the dialog, so only keystrokes from inside it count.

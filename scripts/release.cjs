@@ -20,11 +20,11 @@ const flags = new Set(args.filter((arg) => arg.startsWith("--")));
 const positional = args.filter((arg) => !arg.startsWith("--"));
 const dryRun = flags.has("--dry-run");
 
-const SEMVER = /^\d+\.\d+\.\d+$/;
+const SEMVER = /^\d+\.\d+\.\d+$/u;
 const TODO_MARKER = "TODO: edit before releasing";
 const VERSION_FIELD = /("version":\s*")[^"]+(")/;
-const GIT_SUFFIX = /\.git$/;
-const SSH_PREFIX = /^git@github\.com:/;
+const GIT_SUFFIX = /\.git$/u;
+const SSH_PREFIX = /^git@github\.com:/u;
 
 const fail = (message) => {
 	console.error(`\n${message}`);
@@ -36,11 +36,11 @@ const readManifest = () => fs.readFileSync(manifestPath, "utf8");
 const manifestVersion = () => JSON.parse(readManifest()).version;
 
 const bump = (current, kind) => {
-	if (SEMVER.test(kind)) return kind;
+	if (SEMVER.test(kind)) { return kind; }
 	const [major, minor, patch] = current.split(".").map(Number);
-	if (kind === "major") return `${major + 1}.0.0`;
-	if (kind === "minor") return `${major}.${minor + 1}.0`;
-	if (kind === "patch") return `${major}.${minor}.${patch + 1}`;
+	if (kind === "major") { return `${major + 1}.0.0`; }
+	if (kind === "minor") { return `${major}.${minor + 1}.0`; }
+	if (kind === "patch") { return `${major}.${minor}.${patch + 1}`; }
 	return fail("Usage: release:prepare <patch|minor|major|x.y.z>");
 };
 
@@ -48,7 +48,6 @@ const lastTag = () => {
 	try {
 		return execFileSync("git", ["describe", "--tags", "--abbrev=0"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 	} catch {
-		return;
 	}
 };
 
@@ -66,7 +65,7 @@ const draftSection = (version) => {
 	for (const subject of subjects) {
 		const match = COMMIT.exec(subject);
 		const heading = match && SECTIONS[match[1]];
-		if (!heading) continue;
+		if (!heading) { continue; }
 		const text = match[2].charAt(0).toUpperCase() + match[2].slice(1);
 		grouped[heading] = grouped[heading] ?? [];
 		grouped[heading].push(`- ${text}`);
@@ -84,12 +83,12 @@ const prepare = () => {
 	const current = manifestVersion();
 	const next = bump(current, positional[1]);
 	const changelog = fs.readFileSync(changelogPath, "utf8");
-	if (changelog.includes(`## [${next}]`)) fail(`CHANGELOG.md already has a section for ${next}.`);
-	if (next === current) fail(`The manifest is already at ${next}.`);
+	if (changelog.includes(`## [${next}]`)) { fail(`CHANGELOG.md already has a section for ${next}.`); }
+	if (next === current) { fail(`The manifest is already at ${next}.`); }
 
 	const section = draftSection(next);
 	console.log(`${current} -> ${next}\n\n${section}`);
-	if (dryRun) return console.log("Dry run: nothing written.");
+	if (dryRun) { return console.log("Dry run: nothing written."); }
 
 	fs.writeFileSync(manifestPath, readManifest().replace(VERSION_FIELD, `$1${next}$2`));
 	const firstSection = changelog.indexOf("\n## [");
@@ -104,7 +103,7 @@ const prepare = () => {
 const section = (changelog, version) => {
 	const lines = changelog.split("\n");
 	const start = lines.findIndex((line) => line.startsWith(`## [${version}]`));
-	if (start === -1) return "";
+	if (start === -1) { return ""; }
 	const end = lines.findIndex((line, index) => index > start && line.startsWith("## ["));
 	return lines
 		.slice(start + 1, end === -1 ? undefined : end)
@@ -115,7 +114,7 @@ const section = (changelog, version) => {
 const run = (label, command, commandArgs) => {
 	console.log(`\n> ${label}`);
 	const result = spawnSync(command, commandArgs, { cwd: root, stdio: "inherit" });
-	if (result.status !== 0) fail(`${label} failed. Fix it and run again.`);
+	if (result.status !== 0) { fail(`${label} failed. Fix it and run again.`); }
 };
 
 const release = async () => {
@@ -123,17 +122,17 @@ const release = async () => {
 	const tag = `v${version}`;
 	const problems = [];
 
-	if (!SEMVER.test(version)) problems.push(`Manifest version "${version}" is not x.y.z.`);
+	if (!SEMVER.test(version)) { problems.push(`Manifest version "${version}" is not x.y.z.`); }
 	const branch = git("rev-parse", "--abbrev-ref", "HEAD");
-	if (branch !== "main") problems.push(`You're on "${branch}". Release from main.`);
-	if (git("status", "--porcelain")) problems.push("The working tree has uncommitted changes. Everything in the release has to be committed first.");
+	if (branch !== "main") { problems.push(`You're on "${branch}". Release from main.`); }
+	if (git("status", "--porcelain")) { problems.push("The working tree has uncommitted changes. Everything in the release has to be committed first."); }
 	const notes = section(fs.readFileSync(changelogPath, "utf8"), version);
-	if (!notes) problems.push(`CHANGELOG.md has no section for ${version}. Run release:prepare, or add one.`);
-	if (notes.includes("TODO")) problems.push("The CHANGELOG.md section still has the TODO line. Edit the notes and remove it.");
-	if (git("tag", "--list", tag)) problems.push(`Tag ${tag} already exists locally.`);
-	else if (git("ls-remote", "--tags", "origin", tag)) problems.push(`Tag ${tag} already exists on origin.`);
+	if (!notes) { problems.push(`CHANGELOG.md has no section for ${version}. Run release:prepare, or add one.`); }
+	if (notes.includes("TODO")) { problems.push("The CHANGELOG.md section still has the TODO line. Edit the notes and remove it."); }
+	if (git("tag", "--list", tag)) { problems.push(`Tag ${tag} already exists locally.`); }
+	else if (git("ls-remote", "--tags", "origin", tag)) { problems.push(`Tag ${tag} already exists on origin.`); }
 
-	if (problems.length) fail(`Not ready to release ${tag}:\n  - ${problems.join("\n  - ")}`);
+	if (problems.length) { fail(`Not ready to release ${tag}:\n  - ${problems.join("\n  - ")}`); }
 
 	run("Security checks", "bun", ["run", "security"]);
 	run("Build", "bun", ["run", "build"]);
@@ -141,13 +140,13 @@ const release = async () => {
 	run("Lint", "bunx", ["biome", "check", "."]);
 
 	console.log(`\nReady to release ${tag} from ${git("rev-parse", "--short", "HEAD")}.\n\n${notes}\n`);
-	if (dryRun) return console.log("Dry run: nothing tagged or pushed.");
+	if (dryRun) { return console.log("Dry run: nothing tagged or pushed."); }
 
 	if (!flags.has("--yes")) {
 		const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 		const answer = await rl.question(`Tag ${tag} and push main and the tag to origin? [y/N] `);
 		rl.close();
-		if (answer.trim().toLowerCase() !== "y") fail("Cancelled.");
+		if (answer.trim().toLowerCase() !== "y") { fail("Cancelled."); }
 	}
 
 	git("tag", tag);

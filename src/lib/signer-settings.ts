@@ -20,5 +20,5 @@ export const loadSignerName = async (): Promise<string> => {
 /** Only extension pages (the options page) may save; the worker rejects the same message from content scripts. */
 export const saveSignerName = async (name: string): Promise<void> => {
 	const saved: unknown = await chrome.runtime.sendMessage({ type: "signer-save", name: cleanSignerName(name) } satisfies SignerRuntimeMessage);
-	if (saved !== true) throw new Error("Couldn't save your name. Reload the extension and try again.");
+	if (saved !== true) { throw new Error("Couldn't save your name. Reload the extension and try again."); }
 };

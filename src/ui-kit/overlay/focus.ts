@@ -12,7 +12,7 @@ const FOCUSABLE = [
 /** True unless the element, or an ancestor inside `root`, is hidden. */
 const isShown = (node: Element, root: Element): boolean => {
 	for (let current: Element | null = node; current && current !== root.parentElement; current = current.parentElement) {
-		if (current.hasAttribute("hidden") || current.getAttribute("aria-hidden") === "true") return false;
+		if (current.hasAttribute("hidden") || current.getAttribute("aria-hidden") === "true") { return false; }
 	}
 	return true;
 };
@@ -31,7 +31,7 @@ export const firstFieldIn = (root: HTMLElement): HTMLElement | undefined =>
  * (and prevented the default), so the caller can stop other handling.
  */
 export const trapTab = (event: KeyboardEvent, root: HTMLElement): boolean => {
-	if (event.key !== "Tab") return false;
+	if (event.key !== "Tab") { return false; }
 	const items = focusableIn(root);
 	const first = items[0];
 	const last = items.at(-1);
@@ -56,5 +56,5 @@ export const trapTab = (event: KeyboardEvent, root: HTMLElement): boolean => {
 
 /** Puts focus back on `opener` if it is still on the page; otherwise leaves focus alone rather than throwing. */
 export const restoreFocus = (opener: Element | null | undefined): void => {
-	if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+	if (opener instanceof HTMLElement && opener.isConnected) { opener.focus(); }
 };

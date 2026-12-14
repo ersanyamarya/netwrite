@@ -29,7 +29,7 @@ const getKey = async (): Promise<CryptoKey> => {
 	const db = await openDb();
 	try {
 		const existing = await idbRequest<CryptoKey | undefined>(db, "readonly", (s) => s.get(KEY_ID));
-		if (existing) return existing;
+		if (existing) { return existing; }
 		const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 		await idbRequest(db, "readwrite", (s) => s.put(key, KEY_ID));
 		return key;
@@ -51,9 +51,9 @@ export const encryptApiKey = async (apiKey: string): Promise<string> => {
 
 /** Throws when the payload is malformed, was tampered with, or the key is gone. */
 export const decryptApiKey = async (payload: string): Promise<string> => {
-	if (!payload.startsWith(VERSION_PREFIX)) throw new Error("Unsupported encrypted key format.");
+	if (!payload.startsWith(VERSION_PREFIX)) { throw new Error("Unsupported encrypted key format."); }
 	const [iv, cipher] = payload.slice(VERSION_PREFIX.length).split(":");
-	if (!(iv && cipher)) throw new Error("Malformed encrypted key.");
+	if (!(iv && cipher)) { throw new Error("Malformed encrypted key."); }
 	const key = await getKey();
 	const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(iv) }, key, fromBase64(cipher));
 	return new TextDecoder().decode(plain);

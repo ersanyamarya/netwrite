@@ -36,7 +36,6 @@ export const setActiveProvider = async (id: string): Promise<AiStatus | undefine
 	try {
 		return (await chrome.runtime.sendMessage({ type: "ai-set-active", id } satisfies AiRuntimeMessage)) as AiStatus | undefined;
 	} catch {
-		return;
 	}
 };
 
@@ -64,8 +63,8 @@ export const generateReply = (prompt: string, { onDelta, onDone, onError }: Gene
 	}
 
 	port.onMessage.addListener((event: GenerateEvent) => {
-		if (finished) return;
-		if (event.type === "delta") onDelta(event.text);
+		if (finished) { return; }
+		if (event.type === "delta") { onDelta(event.text); }
 		else if (event.type === "done") {
 			finish();
 			onDone();
@@ -75,7 +74,7 @@ export const generateReply = (prompt: string, { onDelta, onDone, onError }: Gene
 		}
 	});
 	port.onDisconnect.addListener(() => {
-		if (finished) return;
+		if (finished) { return; }
 		finished = true;
 		onError("The connection to the extension closed. Try again.");
 	});

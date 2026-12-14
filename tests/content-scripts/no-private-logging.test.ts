@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const SRC = resolve(import.meta.dir, "../../src");
-const CONSOLE_LOG = /console\.log\(/;
+const CONSOLE_LOG = /console\.log\(/u;
 const WARN_WITH_TEXT = /console\.warn\([^)]*\b(postText|comments|messages|snapshot|senderName)\b/;
 
 const walk = (dir: string): string[] =>
@@ -21,7 +21,7 @@ describe("what Netwrite writes to the page console", () => {
 	});
 
 	test("warnings carry schema issues only, not the content they were about", () => {
-		const offenders = files.filter((file) => WARN_WITH_TEXT.test(readFileSync(file, "utf8").replace(/\n\s*/g, " ")));
+		const offenders = files.filter((file) => WARN_WITH_TEXT.test(readFileSync(file, "utf8").replace(/\n\s*/gu, " ")));
 		expect(offenders).toEqual([]);
 	});
 });

@@ -4,7 +4,7 @@ import { button, dialogFooter, dialogForm, el, input, openDialog } from "../../s
 const closers: (() => void)[] = [];
 
 afterEach(() => {
-	for (const close of closers.splice(0)) close();
+	for (const close of closers.splice(0)) { close(); }
 	document.body.innerHTML = "";
 });
 

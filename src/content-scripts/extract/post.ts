@@ -56,7 +56,7 @@ export const findCommentaryTextElement = (anchor: Element): Element | null => {
  */
 const findCommentTextElements = (container: Element): Element[] => {
 	const commentaries = Array.from(container.querySelectorAll(DOM.SELECTORS.COMMENT_COMMENTARY));
-	if (commentaries.length > 0) return commentaries.map((commentary) => commentary.querySelector(DOM.SELECTORS.EXPANDABLE_TEXT_BOX) ?? commentary);
+	if (commentaries.length > 0) { return commentaries.map((commentary) => commentary.querySelector(DOM.SELECTORS.EXPANDABLE_TEXT_BOX) ?? commentary); }
 
 	const singlePostComments = Array.from(container.querySelectorAll(DOM.SELECTORS.SINGLE_POST_COMMENT));
 	if (singlePostComments.length > 0) {
@@ -79,7 +79,7 @@ const textOf = (element: Element): string => (element.textContent ?? "").trim();
  */
 const extractPostComments = (anchor: Element): string[] => {
 	const container = findFeedContainer(anchor);
-	if (!container) return [];
+	if (!container) { return []; }
 
 	return findCommentTextElements(container)
 		.map(textOf)
@@ -94,7 +94,7 @@ const extractPostComments = (anchor: Element): string[] => {
  */
 export const extractReplyTarget = (anchor: Element): string | undefined => {
 	const container = findFeedContainer(anchor);
-	if (!container) return;
+	if (!container) { return; }
 
 	const preceding = findCommentTextElements(container).filter(
 		(comment) =>
@@ -112,7 +112,7 @@ export const extractReplyTarget = (anchor: Element): string | undefined => {
  */
 export const extractPostContent = (anchor: Element): string => {
 	const commentaryTextElement = findCommentaryTextElement(anchor);
-	if (!commentaryTextElement) return "";
+	if (!commentaryTextElement) { return ""; }
 
 	// Directly return trimmed text content of the found element.
 	return (commentaryTextElement.textContent ?? "").trim();
@@ -142,7 +142,7 @@ const REACTION_COUNT_TEXT_PATTERN = /^\d[\d,.]*[km]?\+?\s*(reactions?|likes?)$|r
  */
 const findPostContainers = (): Element[] => {
 	const listItems = Array.from(document.querySelectorAll(DOM.SELECTORS.ROLE_LISTITEM));
-	if (listItems.length > 0) return listItems;
+	if (listItems.length > 0) { return listItems; }
 
 	const articleContainer = document.querySelector(DOM.SELECTORS.POST_ARTICLE_CONTAINER);
 	return articleContainer ? [articleContainer] : [];
@@ -158,7 +158,7 @@ const findReactionsCountAnchor = (container: Element): Element | null => {
 	const leafSpan = Array.from(container.querySelectorAll("span")).find(
 		(span) => span.children.length === 0 && REACTION_COUNT_TEXT_PATTERN.test((span.textContent ?? "").trim()) && !commentList?.contains(span)
 	);
-	if (!leafSpan) return null;
+	if (!leafSpan) { return null; }
 
 	return leafSpan.closest("a, button") ?? leafSpan.parentElement;
 };

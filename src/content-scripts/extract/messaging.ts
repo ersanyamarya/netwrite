@@ -6,7 +6,7 @@ const isOnMessagingThreadRoute = (): boolean => window.location.pathname.startsW
  * Checks if the current page is a messaging thread.
  */
 export const isMessagingThread = (): boolean => {
-	if (isOnMessagingThreadRoute()) return true;
+	if (isOnMessagingThreadRoute()) { return true; }
 	return document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER) !== null;
 };
 
@@ -17,11 +17,11 @@ export const isMessagingThread = (): boolean => {
 export const extractSenderName = (scope?: Element): string => {
 	// Prefer the thread that contains the editor, so the right name is used when several chat pop-ups are open.
 	const threadContainer = scope?.closest(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER) ?? document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER);
-	if (!threadContainer) return "";
+	if (!threadContainer) { return ""; }
 
 	const partnerHeading = threadContainer.querySelector(DOM.SELECTORS.MESSAGING_THREAD_PARTNER_NAME);
 	const partnerName = normalizeWhitespace(partnerHeading?.textContent);
-	if (partnerName) return partnerName;
+	if (partnerName) { return partnerName; }
 
 	const fallbackHeading = threadContainer.querySelector("h2");
 	return normalizeWhitespace(fallbackHeading?.textContent);
@@ -38,7 +38,7 @@ const extractMessageSenderNameRaw = (messageEvent: Element): string => {
 
 	const candidates = linksToConsider
 		// biome-ignore lint/performance/useTopLevelRegex: <-- acceptable here -->
-		.map((a) => normalizeWhitespace(a.textContent).replace(/^@/, ""))
+		.map((a) => normalizeWhitespace(a.textContent).replace(/^@/u, ""))
 		.filter((text) => text.length > 0)
 		.filter((text) => !text.toLowerCase().startsWith("view "));
 
@@ -52,10 +52,10 @@ const getMessagingThreadElements = (): {
 	readonly messageEvents: readonly Element[];
 } | null => {
 	const threadContainer = document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER);
-	if (!threadContainer) return null;
+	if (!threadContainer) { return null; }
 
 	const messageList = threadContainer.querySelector(DOM.SELECTORS.MESSAGING_MESSAGE_LIST);
-	if (!messageList) return null;
+	if (!messageList) { return null; }
 
 	const messageEvents = Array.from(messageList.querySelectorAll(DOM.SELECTORS.MESSAGING_MESSAGE_EVENT));
 
@@ -65,7 +65,7 @@ const getMessagingThreadElements = (): {
 const extractMessageText = (messageEvent: Element): string => {
 	const paragraphs = Array.from(messageEvent.querySelectorAll("p"));
 	const text = paragraphs
-		.map((p) => normalizeWhitespace((p as HTMLElement).innerText ?? p.textContent))
+		.map((p) => normalizeWhitespace((p as HTMLElement).textContent ?? p.textContent))
 		.filter((t) => t.length > 0)
 		.join("\n");
 	return text;
@@ -79,7 +79,7 @@ const extractLastThreeMessages = (): ReadonlyArray<{
 	text: string;
 }> => {
 	const thread = getMessagingThreadElements();
-	if (!thread) return [];
+	if (!thread) { return []; }
 
 	const isNotNull = <T>(value: T | null): value is T => value !== null;
 

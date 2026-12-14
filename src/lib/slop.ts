@@ -48,15 +48,15 @@ export type SlopIssue = {
 	fixable: boolean;
 };
 
-const DASHES = /[—–]/g;
-const NUMERIC_RANGE_DASH = /(\d)[—–](\d)/g;
-const DASH_WITH_SPACES = /\s*[—–]\s*/g;
-const CURLY_QUOTE = /[“”‘’]/;
-const CURLY_DOUBLE = /[“”]/g;
-const CURLY_SINGLE = /[‘’]/g;
-const HASHTAG = /(^|\s)#\w+/g;
+const DASHES = /[—–]/gu;
+const NUMERIC_RANGE_DASH = /(\d)[—–](\d)/gu;
+const DASH_WITH_SPACES = /\s*[—–]\s*/gu;
+const CURLY_QUOTE = /[“”‘’]/u;
+const CURLY_DOUBLE = /[“”]/gu;
+const CURLY_SINGLE = /[‘’]/gu;
+const HASHTAG = /(^|\s)#\w+/gu;
 
-const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const BANNED_WORD_PATTERN = new RegExp(`\\b(?:${BANNED_WORDS.map(escapeRegExp).join("|")})\\w*`, "gi");
 
 // Phrases that give a text away on their own. Each entry is reported once, by `label`.
@@ -80,7 +80,7 @@ const quoteIssues = (text: string): SlopIssue[] => (CURLY_QUOTE.test(text) ? [{ 
 
 const wordIssues = (text: string): SlopIssue[] => {
 	const words = new Set((text.match(BANNED_WORD_PATTERN) ?? []).map((word) => word.toLowerCase()));
-	if (!words.size) return [];
+	if (!words.size) { return []; }
 	return [{ label: `AI-flavoured ${words.size === 1 ? "word" : "words"}: ${[...words].join(", ")}`, fixable: false }];
 };
 

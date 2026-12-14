@@ -4,9 +4,9 @@ import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "../..");
 const STYLES = join(ROOT, "src/styles");
-const CSS_CLASS = /\.(nw-[a-z0-9_-]+)/g;
+const CSS_CLASS = /\.(nw-[a-z0-9_-]+)/gu;
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
-const DANGLING_SELECTOR = /[a-z0-9_-]\s*\n\s*\/\*/;
+const DANGLING_SELECTOR = /[a-z0-9_-]\s*\n\s*\/\*/u;
 const BEM_PARTS = /^(.*?)(--|__)(.+)$/;
 
 const walk = (dir: string): string[] =>
@@ -35,9 +35,9 @@ const sources = [...walk(join(ROOT, "src")).filter((f) => f.endsWith(".ts")), ..
  * `nw-btn--${variant}` for `nw-btn--primary`, or `${PREFIX}__chip` for `nw-quick-replies__chip`.
  */
 const isReferenced = (name: string): boolean => {
-	if (sources.includes(name)) return true;
+	if (sources.includes(name)) { return true; }
 	const parts = BEM_PARTS.exec(name);
-	if (!parts) return false;
+	if (!parts) { return false; }
 	const [, block, separator, rest] = parts;
 	return sources.includes(`${block}${separator}\${`) || sources.includes(`}${separator}${rest}`);
 };
@@ -49,8 +49,8 @@ describe("stylesheet syntax", () => {
 		for (const file of files) {
 			let depth = 0;
 			for (const char of readFileSync(file, "utf8").replace(BLOCK_COMMENT, "")) {
-				if (char === "{") depth++;
-				if (char === "}") depth--;
+				if (char === "{") { depth++; }
+				if (char === "}") { depth--; }
 				expect(depth).toBeGreaterThanOrEqual(0);
 			}
 			expect(depth).toBe(0);
@@ -58,7 +58,7 @@ describe("stylesheet syntax", () => {
 	});
 
 	test("no selector is left dangling before a comment", () => {
-		for (const file of files) expect(readFileSync(file, "utf8")).not.toMatch(DANGLING_SELECTOR);
+		for (const file of files) { expect(readFileSync(file, "utf8")).not.toMatch(DANGLING_SELECTOR); }
 	});
 });
 

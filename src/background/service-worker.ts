@@ -16,7 +16,7 @@ chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 const getStatus = async (): Promise<AiStatus> => {
 	const state = await loadProviders();
 	const active = activeProvider(state);
-	if (!isAiConfigured(active)) return { configured: false };
+	if (!isAiConfigured(active)) { return { configured: false }; }
 	return {
 		configured: true,
 		activeId: active.id,
@@ -29,7 +29,7 @@ const getStatus = async (): Promise<AiStatus> => {
 
 const setActive = async (id: string): Promise<AiStatus> => {
 	const state = await loadProviders();
-	if (state.providers.some((p) => p.id === id)) await saveProviders({ ...state, activeId: id });
+	if (state.providers.some((p) => p.id === id)) { await saveProviders({ ...state, activeId: id }); }
 	return getStatus();
 };
 
@@ -89,7 +89,7 @@ chrome.runtime.onMessage.addListener((message: RuntimeMessage, sender, respond) 
 
 const generate = async (port: chrome.runtime.Port, prompt: string, signal: AbortSignal): Promise<void> => {
 	const send = (event: GenerateEvent) => {
-		if (!signal.aborted) port.postMessage(event);
+		if (!signal.aborted) { port.postMessage(event); }
 	};
 
 	const settings = await loadAiSettings();
@@ -103,15 +103,15 @@ const generate = async (port: chrome.runtime.Port, prompt: string, signal: Abort
 	}
 
 	try {
-		for await (const text of streamChat(settings, prompt, signal)) send({ type: "delta", text });
+		for await (const text of streamChat(settings, prompt, signal)) { send({ type: "delta", text }); }
 		send({ type: "done" });
 	} catch (err) {
-		if (!signal.aborted) send({ type: "error", message: describeAiError(err) });
+		if (!signal.aborted) { send({ type: "error", message: describeAiError(err) }); }
 	}
 };
 
 chrome.runtime.onConnect.addListener((port) => {
-	if (port.name !== AI_GENERATE_PORT) return;
+	if (port.name !== AI_GENERATE_PORT) { return; }
 	const controller = new AbortController();
 	port.onDisconnect.addListener(() => controller.abort());
 	port.onMessage.addListener((request: GenerateRequest) => {

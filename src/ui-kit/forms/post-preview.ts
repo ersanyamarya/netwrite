@@ -19,7 +19,7 @@ export const postPreview = ({ text, label = "The post", expandLabel = "Show full
 	});
 	// Once laid out, drop the toggle for text short enough to fit in the clamped lines.
 	requestAnimationFrame(() => {
-		if (textEl.scrollHeight <= textEl.clientHeight) toggle.hidden = true;
+		if (textEl.scrollHeight <= textEl.clientHeight) { toggle.hidden = true; }
 	});
 	return root;
 };

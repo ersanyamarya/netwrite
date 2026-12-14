@@ -16,7 +16,7 @@ const createClient = ({ baseUrl, apiKey }: AiConnection): OpenAI =>
 
 export const listModels = async (connection: AiConnection): Promise<string[]> => {
 	const ids: string[] = [];
-	for await (const model of createClient(connection).models.list()) ids.push(model.id);
+	for await (const model of createClient(connection).models.list()) { ids.push(model.id); }
 	return ids.sort((a, b) => a.localeCompare(b));
 };
 
@@ -28,7 +28,7 @@ export async function* streamChat(settings: AiSettings, prompt: string, signal: 
 	);
 	for await (const chunk of stream) {
 		const text = chunk.choices[0]?.delta?.content;
-		if (text) yield text;
+		if (text) { yield text; }
 	}
 }
 
@@ -46,7 +46,7 @@ const describeApiError = (err: APIError): string => {
 
 /** A short, human explanation of an SDK/network error. */
 export const describeAiError = (err: unknown): string => {
-	if (err instanceof APIConnectionError) return "Couldn't reach the server. Check the base URL and that the server is running.";
-	if (err instanceof APIError) return describeApiError(err);
+	if (err instanceof APIConnectionError) { return "Couldn't reach the server. Check the base URL and that the server is running."; }
+	if (err instanceof APIError) { return describeApiError(err); }
 	return err instanceof Error ? err.message : String(err);
 };

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import type { AiStatus } from "../../../src/lib/ai-bridge";
-import { createResultFlow, type GenerateHandlers } from "../../../src/ui/result/flow";
+import type { GenerateHandlers } from "../../../src/ui/result/flow";
+import { createResultFlow, } from "../../../src/ui/result/flow";
 import { openResultView } from "../../../src/ui/result/view";
 
 const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));

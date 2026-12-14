@@ -2,7 +2,8 @@
 import { cleanSignerName } from "../lib/signature";
 import { loadSignerName, saveSignerName } from "../lib/signer-settings";
 import { button, el, field, input } from "../ui-kit";
-import { card, type Section, sectionStatus } from "./section";
+import type { Section, } from "./section";
+import { card, sectionStatus } from "./section";
 
 export const createSignoffSection = (): Section => {
 	const name = input({ maxLength: 80, placeholder: "e.g. Ada Lovelace", autocomplete: "name", spellcheck: false });

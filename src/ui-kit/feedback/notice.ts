@@ -1,5 +1,6 @@
 import { cx, el } from "../dom";
-import { type IconName, icon } from "../icons";
+import type { IconName, } from "../icons";
+import { icon } from "../icons";
 
 export type NoticeTone = "info" | "success" | "error";
 
@@ -58,9 +59,9 @@ export const showNotice = ({
 		el: node,
 		dismiss: () => {
 			clearTimeout(timer);
-			if (!node.isConnected) return;
+			if (!node.isConnected) { return; }
 			node.remove();
-			if (current === handle) current = undefined;
+			if (current === handle) { current = undefined; }
 			onDismiss?.();
 		},
 	};
@@ -68,10 +69,10 @@ export const showNotice = ({
 	const stopTimer = () => clearTimeout(timer);
 	const startTimer = () => {
 		stopTimer();
-		if (!persistent) timer = setTimeout(handle.dismiss, autoHideMs);
+		if (!persistent) { timer = setTimeout(handle.dismiss, autoHideMs); }
 	};
 	const settle = () => {
-		if (!(hovered || node.contains(document.activeElement))) startTimer();
+		if (!(hovered || node.contains(document.activeElement))) { startTimer(); }
 	};
 
 	dismissButton.addEventListener("click", handle.dismiss);

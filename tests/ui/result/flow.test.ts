@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { createResultFlow, type GenerateHandlers } from "../../../src/ui/result/flow";
+import type { GenerateHandlers } from "../../../src/ui/result/flow";
+import { createResultFlow, } from "../../../src/ui/result/flow";
 
 /** A fake generation backend the test drives by hand. */
 const setup = (options: { hasBack?: boolean; originalPrompt?: string } = {}) => {

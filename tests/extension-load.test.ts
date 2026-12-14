@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ERROR_WORD = /\berror\b/i;
-const SEMVER_LIKE = /^\d+(\.\d+){0,3}$/;
+const SEMVER_LIKE = /^\d+(\.\d+){0,3}$/u;
 
 const ROOT = resolve(import.meta.dir, "..");
 const DIST = join(ROOT, "dist");
@@ -115,7 +115,7 @@ describe("dist/ layout", () => {
 describe("package.json scripts", () => {
 	test("every script file they run exists", () => {
 		const { scripts } = readJson<{ scripts: Record<string, string> }>(join(ROOT, "package.json"));
-		const files = Object.values(scripts).flatMap((command) => [...command.matchAll(/\bscripts\/[\w.-]+\.cjs\b/g)].map((match) => match[0]));
+		const files = Object.values(scripts).flatMap((command) => [...command.matchAll(/\bscripts\/[\w.-]+\.cjs\b/gu)].map((match) => match[0]));
 
 		expect(files.length).toBeGreaterThan(0);
 		expect(files.filter((file) => !existsSync(join(ROOT, file)))).toEqual([]);

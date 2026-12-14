@@ -1,6 +1,9 @@
 import type { Formality, Intent, Length, Messages, Tone } from "../lib";
 import { ALLOWED_FORMALITIES, ALLOWED_INTENTS, ALLOWED_LENGTHS, ALLOWED_TONES, applySignature, normalizeWhitespace } from "../lib";
 import type { MessagePromptOptions } from "../prompt";
+import type {
+	SelectOption,
+} from "../ui-kit";
 import {
 	button,
 	dialogFooter,
@@ -10,7 +13,6 @@ import {
 	fieldRow,
 	openDialog,
 	pillGroup,
-	type SelectOption,
 	segmented,
 	select,
 	setButtonText,
@@ -83,7 +85,7 @@ const uniqueNames = (names: readonly string[]): readonly string[] => {
 	const seen = new Set<string>();
 	return names.filter((name) => {
 		const key = normalizeWhitespace(name);
-		if (!key || seen.has(key)) return false;
+		if (!key || seen.has(key)) { return false; }
 		seen.add(key);
 		return true;
 	});
@@ -95,7 +97,7 @@ const collectParticipants = (data: Messages): readonly string[] => {
 	return uniqueNames([...messageNames, senderName].filter((n) => n.length > 0));
 };
 
-const NAME_TOKEN = /\{name\}/g;
+const NAME_TOKEN = /\{name\}/gu;
 
 /** Fills `{name}` with the recipient and the sign-off tokens with `signerName` (left out when it is empty). */
 export const applyMessageTemplate = (template: string, name: string, signerName = ""): string =>
@@ -115,7 +117,7 @@ const FOOTER_HINTS: Record<MessageReplyMode, string> = {
 /** Tone shows four of its five choices first; the rest sit behind "More tones". */
 const VISIBLE_TONES = 4;
 
-const HYPHENS = /-/g;
+const HYPHENS = /-/gu;
 
 // "follow-up" -> "Follow up"
 const toOptionLabel = (value: string): string => {

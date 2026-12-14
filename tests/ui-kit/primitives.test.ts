@@ -145,7 +145,7 @@ describe("stepBar", () => {
 	test("selecting another step reports it, but not the current or a disabled one", () => {
 		const picked: string[] = [];
 		const bar = stepBar({ label: "Steps", steps, current: "prompt", onSelect: (id) => picked.push(id) });
-		for (const node of bar.el.querySelectorAll("button")) node.click();
+		for (const node of bar.el.querySelectorAll("button")) { node.click(); }
 		expect(picked).toEqual(["inputs"]);
 	});
 

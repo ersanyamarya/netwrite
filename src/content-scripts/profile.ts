@@ -1,4 +1,5 @@
-import { DOM, loadVoiceSamples, normalizeWhitespace, type Profile, ProfileSchema, UI } from "../lib";
+import type { Profile, } from "../lib";
+import { DOM, loadVoiceSamples, normalizeWhitespace, ProfileSchema, UI } from "../lib";
 import { startHostTheme } from "../lib/host-theme";
 import { buildConnectionNotePrompt, buildProfileSummaryPrompt } from "../prompt";
 import { createConnectionNoteModal, createIdeaButton, createTextModal } from "../ui";
@@ -24,9 +25,9 @@ const NOISE_PATTERN =
 const TOP_CARD_META_PATTERN = /^(·|(she|he|they)\/\w+)/i;
 
 // Notification count LinkedIn prefixes to the title, e.g. "(3) Jane Doe | LinkedIn".
-const TITLE_NOTIFICATION_PREFIX = /^\(\d+\)\s*/;
+const TITLE_NOTIFICATION_PREFIX = /^\(\d+\)\s*/u;
 // "… more" toggle label that trails a clamped post body.
-const MORE_TOGGLE_SUFFIX = /…\s*more$/;
+const MORE_TOGGLE_SUFFIX = /…\s*more$/u;
 
 const CONTACT_INFO_LABEL = "Contact info";
 const MAX_ACTIVITY_ITEMS = 5;
@@ -43,7 +44,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const queryFirst = (selectors: readonly string[]): Element | null => {
 	for (const selector of selectors) {
 		const el = document.querySelector(selector);
-		if (el) return el;
+		if (el) { return el; }
 	}
 	return null;
 };
@@ -55,12 +56,12 @@ const queryFirst = (selectors: readonly string[]): Element | null => {
  */
 const loadLazySections = async () => {
 	const scroller = document.querySelector<HTMLElement>(DOM.SELECTORS.PROFILE_SCROLL_CONTAINER) ?? document.scrollingElement;
-	if (!scroller) return;
+	if (!scroller) { return; }
 
 	const startTop = scroller.scrollTop;
 	for (let step = 0; step < LAZY_LOAD_MAX_STEPS; step++) {
 		const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-		if (atBottom) break;
+		if (atBottom) { break; }
 		scroller.scrollBy(0, LAZY_LOAD_STEP_PX);
 		await wait(LAZY_LOAD_STEP_MS);
 	}
@@ -85,8 +86,8 @@ const findSection = (heading: string): HTMLElement | undefined => {
 
 /** The section's visible lines, minus its heading, control labels, and consecutive duplicates. */
 const getSectionLines = (section: HTMLElement | undefined): string[] => {
-	if (!section) return [];
-	const lines = section.innerText.split("\n").map(normalizeWhitespace).filter(Boolean).slice(1);
+	if (!section) { return []; }
+	const lines = section.textContent.split("\n").map(normalizeWhitespace).filter(Boolean).slice(1);
 	return lines.filter((line, i) => !NOISE_PATTERN.test(line) && line !== lines[i - 1]);
 };
 
@@ -114,7 +115,7 @@ const truncate = (text: string): string => (text.length > MAX_POST_LENGTH ? `${t
 // Each post in the Activity carousel keeps its body in the shared expandable-text-box component.
 const getRecentPosts = (): string[] => {
 	const activity = findSection(SECTION_HEADINGS.activity);
-	if (!activity) return [];
+	if (!activity) { return []; }
 	return Array.from(activity.querySelectorAll(DOM.SELECTORS.EXPANDABLE_TEXT_BOX))
 		.map((box) => truncate(normalizeWhitespace(box.textContent).replace(MORE_TOGGLE_SUFFIX, "")))
 		.filter((text) => text.length > 0)
@@ -161,12 +162,12 @@ const readProfile = async (button: HTMLButtonElement): Promise<Profile | undefin
 
 const openProfilePromptModal = async (button: HTMLButtonElement) => {
 	const profile = await readProfile(button);
-	if (profile) createTextModal(buildProfileSummaryPrompt(profile), "Your profile summary prompt is ready");
+	if (profile) { createTextModal(buildProfileSummaryPrompt(profile), "Your profile summary prompt is ready"); }
 };
 
 const openConnectionNoteModal = async (button: HTMLButtonElement) => {
 	const profile = await readProfile(button);
-	if (!profile) return;
+	if (!profile) { return; }
 
 	const voiceSamples = await loadVoiceSamples();
 	createConnectionNoteModal({
@@ -204,7 +205,7 @@ const findActionRowItem = (actionButton: Element): Element => {
 	for (let depth = 0; depth < MAX_ACTION_ROW_DEPTH && item.parentElement; depth++) {
 		const row = item.parentElement;
 		const hasSiblingAction = Array.from(row.children).some((child) => child !== item && child.matches("button, a, :has(button)"));
-		if (hasSiblingAction) return item;
+		if (hasSiblingAction) { return item; }
 		item = row;
 	}
 	return actionButton;
@@ -219,10 +220,10 @@ type Placement = (button: HTMLElement) => void;
 /** How to put a button in the action row, or next to the name when the row can't be found. */
 const findPlacement = (): Placement | undefined => {
 	const actions = queryFirst(DOM.SELECTORS.PROFILE_ACTIONS_SELECTORS);
-	if (actions) return (button) => actions.append(button);
+	if (actions) { return (button) => actions.append(button); }
 
 	const actionButton = queryFirst(DOM.SELECTORS.PROFILE_ACTION_BUTTON_FALLBACKS);
-	if (actionButton) return (button) => findActionRowItem(actionButton).insertAdjacentElement("afterend", button);
+	if (actionButton) { return (button) => findActionRowItem(actionButton).insertAdjacentElement("afterend", button); }
 
 	const nameHeading = findNameHeading();
 	return nameHeading ? (button) => nameHeading.insertAdjacentElement("afterend", button) : undefined;
@@ -230,7 +231,7 @@ const findPlacement = (): Placement | undefined => {
 
 const addProfileIdeaButton = () => {
 	const place = findPlacement();
-	if (place) place(createProfileIdeaButton());
+	if (place) { place(createProfileIdeaButton()); }
 };
 
 /** The connection-note button goes right after the profile summary button. */
@@ -244,8 +245,8 @@ const addConnectionNoteButton = () => {
  * the name when the action row can't be found.
  */
 const attachIdeaButtons = () => {
-	if (!findProfileButton(DOM.ATTR.DATA_PROFILE_IDEA)) addProfileIdeaButton();
-	if (!findProfileButton(DOM.ATTR.DATA_PROFILE_NOTE)) addConnectionNoteButton();
+	if (!findProfileButton(DOM.ATTR.DATA_PROFILE_IDEA)) { addProfileIdeaButton(); }
+	if (!findProfileButton(DOM.ATTR.DATA_PROFILE_NOTE)) { addConnectionNoteButton(); }
 };
 
 // LinkedIn is a single-page app, so this script runs on every page and checks the path on each
@@ -253,7 +254,7 @@ const attachIdeaButtons = () => {
 startHostTheme();
 
 const observer = new MutationObserver(() => {
-	if (isProfilePage()) attachIdeaButtons();
+	if (isProfilePage()) { attachIdeaButtons(); }
 });
 
 observer.observe(document.body, { childList: true, subtree: true });

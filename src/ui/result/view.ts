@@ -4,10 +4,14 @@
  * goes, and the actions with one primary button. Streaming text sits in a polite live region marked
  * `aria-busy` until it ends, and focus is only moved when it would otherwise be lost.
  */
-import { type AiStatus, openAiSettings, setActiveProvider } from "../../lib/ai-bridge";
+import type { AiStatus, } from "../../lib/ai-bridge";
+import { openAiSettings, setActiveProvider } from "../../lib/ai-bridge";
 import { REFINEMENTS } from "../../prompt";
+import type {
+	Step as BarStep,
+	StepBar,
+} from "../../ui-kit";
 import {
-	type Step as BarStep,
 	button,
 	checksList,
 	chip,
@@ -16,14 +20,14 @@ import {
 	linerStrip,
 	link,
 	openDialog,
-	type StepBar,
 	setButtonText,
 	showNotice,
 	statusText,
 	stepBar,
 	textArea,
 } from "../../ui-kit";
-import { collectIssues, describeLength, type LengthLimits } from "./checks";
+import type { LengthLimits } from "./checks";
+import { collectIssues, describeLength, } from "./checks";
 import type { ResultFlow, ResultState, Step } from "./flow";
 import { destinationOf, providerPicker } from "./provider-picker";
 
@@ -110,9 +114,9 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 	};
 
 	function selectStep(step: Step) {
-		if (step === "inputs") goBack();
-		else if (step === "prompt") flow.showPrompt();
-		else flow.showAnswer();
+		if (step === "inputs") { goBack(); }
+		else if (step === "prompt") { flow.showPrompt(); }
+		else { flow.showAnswer(); }
 	}
 
 	/** Copy with a "Copied" confirmation, and a plain failure message instead of a silent console error. */
@@ -186,22 +190,22 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 
 	/** Focus only moves when it would be lost: onto the stop button while generating, else the primary action. */
 	const keepFocus = (state: ResultState, wasOnBusyControl: boolean) => {
-		if (!actions) return;
+		if (!actions) { return; }
 		const active = document.activeElement;
 		const lost = !active || active === document.body || active === dialog.box || !dialog.box.contains(active) || Boolean(active.closest("[hidden]"));
-		if (state.busy && actions.stop && (lost || active === actions.primary)) actions.stop.focus();
-		else if (wasOnBusyControl && !state.busy) (actions.insert && !actions.insert.disabled ? actions.insert : actions.stop)?.focus();
-		else if (lost) actions.primary.focus();
+		if (state.busy && actions.stop && (lost || active === actions.primary)) { actions.stop.focus(); }
+		else if (wasOnBusyControl && !state.busy) { (actions.insert && !actions.insert.disabled ? actions.insert : actions.stop)?.focus(); }
+		else if (lost) { actions.primary.focus(); }
 	};
 
 	/** Stop/Regenerate wording, and Copy and Insert off while streaming or when there is no answer. */
 	const syncActionState = (state: ResultState) => {
-		if (!actions) return;
-		if (actions.stop) setButtonText(actions.stop, state.busy ? "Stop" : "Regenerate");
-		if (state.step !== "answer") return;
+		if (!actions) { return; }
+		if (actions.stop) { setButtonText(actions.stop, state.busy ? "Stop" : "Regenerate"); }
+		if (state.step !== "answer") { return; }
 		const locked = state.busy || !state.answer;
 		actions.copy.disabled = locked;
-		if (actions.insert) actions.insert.disabled = locked;
+		if (actions.insert) { actions.insert.disabled = locked; }
 	};
 
 	const renderActions = (state: ResultState) => {
@@ -218,17 +222,18 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 
 	const renderAnswer = (state: ResultState) => {
 		answerPanel.setAttribute("aria-busy", String(state.busy));
-		if (state.answer || state.busy) answerPanel.textContent = state.answer;
-		else if (state.error)
+		if (state.answer || state.busy) { answerPanel.textContent = state.answer; }
+		else if (state.error) {
 			answerPanel.replaceChildren(el("p", { className: "nw-hint" }, [`Couldn't generate an answer: ${state.error} Use Regenerate to try again.`]));
-		else answerPanel.textContent = "";
+		}
+		else { answerPanel.textContent = ""; }
 	};
 
 	const promptLabel = generate ? "Prompt · editable" : "Details";
 
 	/** Counts for whatever is showing; with no answer text, the status ("Generating...", "Stopped", "Failed"). */
 	const statsText = (state: ResultState): string => {
-		if (state.step !== "answer") return describeLength(state.prompt);
+		if (state.step !== "answer") { return describeLength(state.prompt); }
 		return state.answer ? describeLength(state.answer) : state.message;
 	};
 
@@ -243,7 +248,7 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 		answerPanel.hidden = !inAnswer;
 		refineBar.hidden = !inAnswer;
 		undo.hidden = inAnswer || !flow.isEdited();
-		if (promptInput.value !== state.prompt) promptInput.value = state.prompt;
+		if (promptInput.value !== state.prompt) { promptInput.value = state.prompt; }
 		stats.textContent = statsText(state);
 		renderAnswer(state);
 
@@ -255,8 +260,8 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 					flow.setAnswer(fixed);
 				})
 			);
-		} else checks.hide();
-		for (const node of refineChips) node.disabled = state.busy || !state.answer;
+		} else { checks.hide(); }
+		for (const node of refineChips) { node.disabled = state.busy || !state.answer; }
 
 		liner.setDestination(destinationOf(state.aiStatus));
 		renderActions(state);
@@ -270,7 +275,7 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 		const atBottom = answerPanel.scrollHeight - answerPanel.scrollTop - answerPanel.clientHeight < SCROLL_FOLLOW_PX;
 		answerPanel.textContent = state.answer;
 		stats.textContent = describeLength(state.answer);
-		if (atBottom) answerPanel.scrollTop = answerPanel.scrollHeight;
+		if (atBottom) { answerPanel.scrollTop = answerPanel.scrollHeight; }
 	});
 	render(flow.state());
 	// The dialog opened before the actions existed, so put focus on the primary action now.

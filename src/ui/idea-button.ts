@@ -1,5 +1,6 @@
 import { UI } from "../lib/constants";
-import { type IconName, iconButton, setIconButtonLabelVisible } from "../ui-kit";
+import type { IconName, } from "../ui-kit";
+import { iconButton, setIconButtonLabelVisible } from "../ui-kit";
 
 /** Set on <html> (shared by every content script on the page) while the one-time "Draft" label is shown or after it was used. */
 const INTRO_ATTRIBUTE = "data-nw-intro";
@@ -14,7 +15,7 @@ const introState = (doc: Document): IntroState => {
 
 /** True for the first idea button on a page until one has been used. Only one button carries the label at a time. */
 export const claimIntroLabel = (doc: Document = document): boolean => {
-	if (introState(doc)) return false;
+	if (introState(doc)) { return false; }
 	doc.documentElement.setAttribute(INTRO_ATTRIBUTE, "shown");
 	return true;
 };
@@ -22,7 +23,7 @@ export const claimIntroLabel = (doc: Document = document): boolean => {
 /** Marks the label as used for this page session and hides it everywhere. Nothing is stored. */
 export const dismissIntroLabel = (doc: Document = document): void => {
 	doc.documentElement.setAttribute(INTRO_ATTRIBUTE, "seen");
-	for (const node of doc.querySelectorAll<HTMLButtonElement>(".nw-icon-btn--labeled")) setIconButtonLabelVisible(node, false);
+	for (const node of doc.querySelectorAll<HTMLButtonElement>(".nw-icon-btn--labeled")) { setIconButtonLabelVisible(node, false); }
 };
 
 /**

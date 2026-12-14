@@ -20,13 +20,13 @@ export type Field = {
 
 const describedBy = (control: HTMLElement, ids: (string | undefined)[]) => {
 	const value = ids.filter(Boolean).join(" ");
-	if (value) control.setAttribute("aria-describedby", value);
-	else control.removeAttribute("aria-describedby");
+	if (value) { control.setAttribute("aria-describedby", value); }
+	else { control.removeAttribute("aria-describedby"); }
 };
 
 /** A labelled control: the label's `for` points at it, and the hint and error are linked with `aria-describedby`. */
 export const field = ({ label, control, hint, meta }: FieldOptions): Field => {
-	if (!control.id) control.id = uid("nw-control");
+	if (!control.id) { control.id = uid("nw-control"); }
 	const labelEl = el("label", { className: "nw-label", htmlFor: control.id }, [label]);
 	const hintEl = hint ? el("small", { className: "nw-hint", id: uid("nw-hint") }, [hint]) : undefined;
 	const errorEl = el("small", { className: "nw-field__error", id: uid("nw-error"), hidden: true });
@@ -39,13 +39,13 @@ export const field = ({ label, control, hint, meta }: FieldOptions): Field => {
 		el: root,
 		label: labelEl,
 		setHint: (text) => {
-			if (hintEl) hintEl.textContent = text;
+			if (hintEl) { hintEl.textContent = text; }
 		},
 		setError: (message) => {
 			errorEl.textContent = message ?? "";
 			errorEl.hidden = !message;
-			if (message) control.setAttribute("aria-invalid", "true");
-			else control.removeAttribute("aria-invalid");
+			if (message) { control.setAttribute("aria-invalid", "true"); }
+			else { control.removeAttribute("aria-invalid"); }
 			describedBy(control, [hintEl?.id, message ? errorEl.id : undefined]);
 		},
 	};
@@ -65,19 +65,21 @@ type InlineFieldOptions = {
 
 /** A labelled row of several controls. The label points at `labelFor`; the hint describes every input in the row. */
 export const inlineField = ({ label, labelFor, controls, hint }: InlineFieldOptions): Pick<Field, "el" | "label" | "setHint"> => {
-	if (!labelFor.id) labelFor.id = uid("nw-control");
+	if (!labelFor.id) { labelFor.id = uid("nw-control"); }
 	const labelEl = el("label", { className: "nw-label", htmlFor: labelFor.id }, [label]);
 	const hintEl = hint === undefined ? undefined : el("small", { className: "nw-hint", id: uid("nw-hint") }, [hint]);
 	if (hintEl) {
-		for (const control of controls)
-			if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)
+		for (const control of controls) {
+			if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement) {
 				control.setAttribute("aria-describedby", hintEl.id);
+			}
+		}
 	}
 	return {
 		el: el("div", { className: "nw-field" }, [labelEl, el("div", { className: "nw-field__row" }, [...controls]), ...(hintEl ? [hintEl] : [])]),
 		label: labelEl,
 		setHint: (text) => {
-			if (hintEl) hintEl.textContent = text;
+			if (hintEl) { hintEl.textContent = text; }
 		},
 	};
 };

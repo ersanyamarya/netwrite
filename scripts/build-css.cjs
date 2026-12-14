@@ -30,7 +30,7 @@ const cssIn = (dir) =>
 		.map((name) => path.join(dir, name));
 
 const write = (outFile, files) => {
-	if (files.length === 0) throw new Error(`No CSS partials for ${path.relative(root, outFile)}`);
+	if (files.length === 0) { throw new Error(`No CSS partials for ${path.relative(root, outFile)}`); }
 	fs.mkdirSync(dist, { recursive: true });
 	fs.writeFileSync(outFile, files.map((file) => fs.readFileSync(file, "utf8")).join(""));
 	console.log(`${path.relative(root, outFile)}  <- ${files.length} partial${files.length === 1 ? "" : "s"}`);
@@ -40,7 +40,7 @@ write(path.join(dist, "styles.css"), cssIn(stylesDir));
 
 const shared = SHARED_WITH_OPTIONS.map((name) => {
 	const file = path.join(stylesDir, name);
-	if (!fs.existsSync(file)) throw new Error(`build-css: shared partial missing: ${name}`);
+	if (!fs.existsSync(file)) { throw new Error(`build-css: shared partial missing: ${name}`); }
 	return file;
 });
 write(path.join(dist, "options.css"), [...shared, ...cssIn(path.join(stylesDir, "options"))]);

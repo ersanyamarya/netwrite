@@ -7,7 +7,6 @@ import { cleanSignerName, DOM } from "../../lib";
 export const readSignedInName = (root: ParentNode = document): string | undefined => {
 	for (const selector of DOM.SELECTORS.SIGNED_IN_NAME_IMAGES) {
 		const name = cleanSignerName(root.querySelector(selector)?.getAttribute("alt"));
-		if (name) return name;
+		if (name) { return name; }
 	}
-	return;
 };

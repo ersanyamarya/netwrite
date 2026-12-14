@@ -1,5 +1,6 @@
 import { cx, el } from "../dom";
-import { type IconName, icon } from "../icons";
+import type { IconName, } from "../icons";
+import { icon } from "../icons";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 export type ButtonSize = "md" | "sm";
@@ -21,8 +22,8 @@ export const button = ({ text, variant = "secondary", size = "md", type = "butto
 		...(iconName ? [icon(iconName, { size: 16 })] : []),
 		el("span", { className: "nw-btn__text" }, [text]),
 	]);
-	if (form) node.setAttribute("form", form);
-	if (onClick) node.addEventListener("click", onClick);
+	if (form) { node.setAttribute("form", form); }
+	if (onClick) { node.addEventListener("click", onClick); }
 	return node;
 };
 
@@ -32,7 +33,7 @@ export const button = ({ text, variant = "secondary", size = "md", type = "butto
  */
 export const setButtonBusy = (node: HTMLButtonElement, busy: boolean): void => {
 	if (busy) {
-		if (node.getAttribute("aria-busy") !== "true") node.dataset.nwWasDisabled = String(node.disabled);
+		if (node.getAttribute("aria-busy") !== "true") { node.dataset.nwWasDisabled = String(node.disabled); }
 		node.setAttribute("aria-busy", "true");
 		node.disabled = true;
 		return;
@@ -45,6 +46,6 @@ export const setButtonBusy = (node: HTMLButtonElement, busy: boolean): void => {
 /** Replaces a button's visible text, keeping its icon. */
 export const setButtonText = (node: HTMLButtonElement, text: string): void => {
 	const label = node.querySelector(".nw-btn__text");
-	if (label) label.textContent = text;
-	else node.textContent = text;
+	if (label) { label.textContent = text; }
+	else { node.textContent = text; }
 };

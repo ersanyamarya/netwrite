@@ -10,7 +10,7 @@ export type VoiceRuntimeMessage = { type: "voice-load" } | { type: "voice-save";
 export const MAX_VOICE_SAMPLES = 5;
 export const MAX_VOICE_SAMPLE_LENGTH = 600;
 /** Samples are written in one box, separated by a line holding only `---`. */
-const SAMPLE_SEPARATOR = /^\s*---\s*$/m;
+const SAMPLE_SEPARATOR = /^\s*---\s*$/mu;
 
 export const cleanSamples = (samples: readonly string[]): string[] =>
 	samples
@@ -35,5 +35,5 @@ export const loadVoiceSamples = async (): Promise<string[]> => {
 /** Only extension pages (the options page) may save; the worker rejects the same message from content scripts. */
 export const saveVoiceSamples = async (samples: readonly string[]): Promise<void> => {
 	const saved: unknown = await chrome.runtime.sendMessage({ type: "voice-save", samples: cleanSamples(samples) } satisfies VoiceRuntimeMessage);
-	if (saved !== true) throw new Error("Couldn't save your samples. Reload the extension and try again.");
+	if (saved !== true) { throw new Error("Couldn't save your samples. Reload the extension and try again."); }
 };

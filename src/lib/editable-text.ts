@@ -1,6 +1,6 @@
 const escapeHtml = (value: string): string =>
 	value.replace(
-		/[&<>"']/g,
+		/[&<>"']/gu,
 		(char) =>
 			({
 				"&": "&amp;",
@@ -19,7 +19,7 @@ export const setEditableText = (editableTextArea: Element, text: string) => {
 	target.removeAttribute("data-placeholder-rtl");
 	target.dispatchEvent(new InputEvent("input", { bubbles: true }));
 
-	const normalized = text.replace(/\r\n/g, "\n");
+	const normalized = text.replace(/\r\n/gu, "\n");
 	const selection = window.getSelection();
 	if (selection) {
 		const range = document.createRange();
@@ -68,20 +68,20 @@ const isPlainEnter = (event: KeyboardEvent): boolean => event.key === "Enter" &&
 
 /** The enabled send button in the editor's form, or null when there's no text or nothing to click. */
 const findEnabledSendButton = (editor: HTMLElement): HTMLButtonElement | null => {
-	if (!editor.textContent?.trim()) return null;
+	if (!editor.textContent?.trim()) { return null; }
 	const sendButton = editor.closest("form")?.querySelector<HTMLButtonElement>(SEND_BUTTON_SELECTOR) ?? null;
-	if (!sendButton || sendButton.hasAttribute("disabled") || sendButton.getAttribute("aria-disabled") === "true") return null;
+	if (!sendButton || sendButton.hasAttribute("disabled") || sendButton.getAttribute("aria-disabled") === "true") { return null; }
 	return sendButton;
 };
 
 export const ensureEnterToSend = (editableTextArea: HTMLElement) => {
-	if (editableTextArea.hasAttribute(ENTER_TO_SEND_ATTR)) return;
+	if (editableTextArea.hasAttribute(ENTER_TO_SEND_ATTR)) { return; }
 	editableTextArea.setAttribute(ENTER_TO_SEND_ATTR, "true");
 
 	editableTextArea.addEventListener("keydown", (event: KeyboardEvent) => {
-		if (!isPlainEnter(event)) return;
+		if (!isPlainEnter(event)) { return; }
 		const sendButton = findEnabledSendButton(event.currentTarget as HTMLElement);
-		if (!sendButton) return;
+		if (!sendButton) { return; }
 
 		event.preventDefault();
 		sendButton.click();

@@ -4,13 +4,13 @@ const { execFileSync } = require("node:child_process");
 const { readFileSync } = require("node:fs");
 
 const PATTERNS = [
-	["Context7 key", /ctx7sk-[0-9a-f-]{20,}/],
-	["Tavily key", /tvly-[A-Za-z0-9_-]{20,}/],
-	["OpenAI-style key", /sk-[A-Za-z0-9_-]{32,}/],
-	["Anthropic key", /sk-ant-[A-Za-z0-9_-]{20,}/],
-	["GitHub token", /gh[pousr]_[A-Za-z0-9]{36,}/],
-	["AWS access key", /AKIA[0-9A-Z]{16}/],
-	["Private key block", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+	["Context7 key", /ctx7sk-[0-9a-f-]{20,}/u],
+	["Tavily key", /tvly-[A-Za-z0-9_-]{20,}/u],
+	["OpenAI-style key", /sk-[A-Za-z0-9_-]{32,}/u],
+	["Anthropic key", /sk-ant-[A-Za-z0-9_-]{20,}/u],
+	["GitHub token", /gh[pousr]_[A-Za-z0-9]{36,}/u],
+	["AWS access key", /AKIA[0-9A-Z]{16}/u],
+	["Private key block", /-----BEGIN [A-Z ]*PRIVATE KEY-----/u],
 ];
 
 const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
@@ -24,7 +24,7 @@ for (const file of files) {
 		continue;
 	}
 	for (const [label, pattern] of PATTERNS) {
-		if (pattern.test(text)) hits.push(`${file}: ${label}`);
+		if (pattern.test(text)) { hits.push(`${file}: ${label}`); }
 	}
 }
 
