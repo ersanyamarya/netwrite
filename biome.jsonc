@@ -21,10 +21,6 @@
       "performance": {
         "noBarrelFile": "off"
       },
-      "nursery": {
-        "useMaxParams": "off",
-        "noIncrementDecrement": "off"
-      },
       "style": {
         "noMagicNumbers": "off",
         "useNamingConvention": "off",
