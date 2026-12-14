@@ -39,3 +39,6 @@ security-audit/
 
 # release zips (bun run package)
 release/
+
+# Impeccable design-tool workspace
+.impeccable
