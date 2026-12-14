@@ -34,9 +34,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 .playwright-mcp
 
-# graft's local graph cache — regenerable, not committed (run `graft build`).
-/graft/
-**/graft*.cjs
 
 security-audit/
 
