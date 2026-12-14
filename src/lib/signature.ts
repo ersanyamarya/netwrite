@@ -9,7 +9,7 @@ export type SignOffStyle = "regards" | "best";
 export const MAX_SIGNER_NAME_LENGTH = 80;
 
 const WHITESPACE = /\s+/gu;
-const SIGN_OFF_TOKEN = /\n*\{signoff:(regards|best)\}/gu;
+const SIGN_OFF_TOKEN = /\n*\{signoff:(?<style>regards|best)\}/gu;
 
 /** A name tidied for use in a sign-off: one line, single spaces, at most `MAX_SIGNER_NAME_LENGTH` characters. */
 export const cleanSignerName = (value: unknown): string =>
@@ -28,7 +28,8 @@ export const formatSignOff = (style: SignOffStyle, name?: string): string => {
 
 /** Replaces each sign-off token in `template`; with no name the token and the blank lines before it go. */
 export const applySignature = (template: string, name?: string): string =>
-	template.replace(SIGN_OFF_TOKEN, (_token, style: SignOffStyle) => {
+	template.replace(SIGN_OFF_TOKEN, (...args) => {
+		const { style } = args.at(-1) as { style: SignOffStyle };
 		const signOff = formatSignOff(style, name);
 		return signOff ? `\n\n${signOff}` : "";
 	});

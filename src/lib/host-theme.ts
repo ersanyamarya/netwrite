@@ -13,9 +13,9 @@ import type { ThemeName } from "../ui-kit/tokens";
 const THEME_ATTRIBUTE = "data-nw-theme";
 const OBSERVER_MARK = "data-nw-theme-observer";
 const DARK_LUMINANCE_MAX = 0.35;
-const RGB = /rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,/]+([\d.]+%?))?\s*\)/u;
-const DARK_CLASS = /(^|[\s-])dark($|[\s-])/u;
-const LIGHT_CLASS = /(^|[\s-])light($|[\s-])/u;
+const RGB = /rgba?\(\s*(?<r>\d+)[\s,]+(?<g>\d+)[\s,]+(?<b>\d+)(?:[\s,/]+(?<a>[\d.]+%?))?\s*\)/u;
+const DARK_CLASS = /(?:^|[\s-])dark(?:$|[\s-])/u;
+const LIGHT_CLASS = /(?:^|[\s-])light(?:$|[\s-])/u;
 
 const parseAlpha = (text: string | undefined): number => {
 	if (text === undefined) { return 1; }
@@ -26,7 +26,7 @@ const parseAlpha = (text: string | undefined): number => {
 export const parseRgb = (value: string): { r: number; g: number; b: number; a: number } | undefined => {
 	const match = RGB.exec(value);
 	if (!match) { return; }
-	return { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]), a: parseAlpha(match[4]) };
+	return { r: Number(match.groups?.r), g: Number(match.groups?.g), b: Number(match.groups?.b), a: parseAlpha(match.groups?.a) };
 };
 
 const toLinear = (channel: number): number => {

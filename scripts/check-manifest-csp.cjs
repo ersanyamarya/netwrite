@@ -6,7 +6,7 @@ const csp = manifest.content_security_policy?.extension_pages;
 const problems = [];
 
 if (csp) {
-	if (!/(^|;)\s*script-src\s+'self'(\s|;|$)/u.test(csp)) { problems.push("script-src must be 'self'"); }
+	if (!/(?:^|;)\s*script-src\s+'self'(?:\s|;|$)/u.test(csp)) { problems.push("script-src must be 'self'"); }
 	for (const banned of ["'unsafe-inline'", "'unsafe-eval'", "'wasm-unsafe-eval'", "http:", "*"]) {
 		if (csp.includes(banned)) { problems.push(`CSP must not contain ${banned}`); }
 	}

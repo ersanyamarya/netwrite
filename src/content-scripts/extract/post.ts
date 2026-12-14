@@ -133,7 +133,7 @@ export const extractPostDetails = (anchor: Element): { postText: string; comment
  * phrase ("Naqib Khan and 62 others reacted", "Jane Doe likes this"). There's no stable class,
  * aria-label, or data-* hook on it, so it has to be matched by its own text content.
  */
-const REACTION_COUNT_TEXT_PATTERN = /^\d[\d,.]*[km]?\+?\s*(reactions?|likes?)$|reacted$|likes this$/i;
+const REACTION_COUNT_TEXT_PATTERN = /^\d[\d,.]*[km]?\+?\s*(?:reactions?|likes?)$|reacted$|likes this$/iu;
 
 /**
  * Finds the top-level containers to scan for a reaction count: one per feed post.

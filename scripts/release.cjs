@@ -22,7 +22,7 @@ const dryRun = flags.has("--dry-run");
 
 const SEMVER = /^\d+\.\d+\.\d+$/u;
 const TODO_MARKER = "TODO: edit before releasing";
-const VERSION_FIELD = /("version":\s*")[^"]+(")/;
+const VERSION_FIELD = /(?<head>"version":\s*")[^"]+(?<tail>")/u;
 const GIT_SUFFIX = /\.git$/u;
 const SSH_PREFIX = /^git@github\.com:/u;
 
@@ -53,7 +53,7 @@ const lastTag = () => {
 
 // Conventional commit subjects -> changelog bullets. Chore, docs, style, test, build, and ci stay out.
 const SECTIONS = { feat: "Added", fix: "Fixed", refactor: "Changed", perf: "Changed" };
-const COMMIT = /^(?:[^\w\s]+\s*)?(\w+)(?:\([^)]*\))?!?:\s*(.+)$/u;
+const COMMIT = /^(?:[^\w\s]+\s*)?(?<type>\w+)(?:\([^)]*\))?!?:\s*(?<text>.+)$/u;
 
 const draftSection = (version) => {
 	const tag = lastTag();
@@ -64,9 +64,9 @@ const draftSection = (version) => {
 	const grouped = {};
 	for (const subject of subjects) {
 		const match = COMMIT.exec(subject);
-		const heading = match && SECTIONS[match[1]];
+		const heading = match && SECTIONS[match.groups.type];
 		if (!heading) { continue; }
-		const text = match[2].charAt(0).toUpperCase() + match[2].slice(1);
+		const text = match.groups.text.charAt(0).toUpperCase() + match.groups.text.slice(1);
 		grouped[heading] = grouped[heading] ?? [];
 		grouped[heading].push(`- ${text}`);
 	}
@@ -90,7 +90,7 @@ const prepare = () => {
 	console.log(`${current} -> ${next}\n\n${section}`);
 	if (dryRun) { return console.log("Dry run: nothing written."); }
 
-	fs.writeFileSync(manifestPath, readManifest().replace(VERSION_FIELD, `$1${next}$2`));
+	fs.writeFileSync(manifestPath, readManifest().replace(VERSION_FIELD, `$<head>${next}$<tail>`));
 	const firstSection = changelog.indexOf("\n## [");
 	const updated =
 		firstSection === -1 ? `${changelog.trimEnd()}\n\n${section}` : `${changelog.slice(0, firstSection + 1)}${section}${changelog.slice(firstSection + 1)}`;

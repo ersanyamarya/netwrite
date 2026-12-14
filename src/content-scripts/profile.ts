@@ -6,7 +6,7 @@ import { createConnectionNoteModal, createIdeaButton, createTextModal } from "..
 import { showNotice } from "../ui-kit";
 
 // Main profile page only (e.g. /in/jane-doe/), not sub-pages like /in/jane-doe/details/experience/.
-const PROFILE_PATH_PATTERN = /^\/in\/[^/]+\/?$/;
+const PROFILE_PATH_PATTERN = /^\/in\/[^/]+\/?$/u;
 
 // Visible <h2> text of each profile section. "Skills" renders as "Skills (50)", so matching is by prefix.
 const SECTION_HEADINGS = {
@@ -19,10 +19,10 @@ const SECTION_HEADINGS = {
 
 // Lines inside sections that are controls, counters, or post chrome rather than profile information.
 const NOISE_PATTERN =
-	/^(show all.*|show more|see more|…\s*more|show credential|endorse|follow|following|message|connect|more|•|·|contact info|(linkedin )?helped me get this job|\d+ endorsements?|\d[\d,]* (followers|reactions?|comments?|reposts?).*)$/i;
+	/^(show all.*|show more|see more|…\s*more|show credential|endorse|follow|following|message|connect|more|•|·|contact info|(?:linkedin )?helped me get this job|\d+ endorsements?|\d[\d,]* (?:followers|reactions?|comments?|reposts?).*)$/iu;
 
 // Pronoun lines ("She/Her") and connection-degree lines ("· 1st") in the top card.
-const TOP_CARD_META_PATTERN = /^(·|(she|he|they)\/\w+)/i;
+const TOP_CARD_META_PATTERN = /^(?:·|(?:she|he|they)\/\w+)/iu;
 
 // Notification count LinkedIn prefixes to the title, e.g. "(3) Jane Doe | LinkedIn".
 const TITLE_NOTIFICATION_PREFIX = /^\(\d+\)\s*/u;

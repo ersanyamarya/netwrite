@@ -4,10 +4,10 @@ import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "../..");
 const STYLES = join(ROOT, "src/styles");
-const CSS_CLASS = /\.(nw-[a-z0-9_-]+)/gu;
-const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
+const CSS_CLASS = /\.(?<name>nw-[a-z0-9_-]+)/gu;
+const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//gu;
 const DANGLING_SELECTOR = /[a-z0-9_-]\s*\n\s*\/\*/u;
-const BEM_PARTS = /^(.*?)(--|__)(.+)$/;
+const BEM_PARTS = /^(?<block>.*?)(?<separator>--|__)(?<rest>.+)$/u;
 
 const walk = (dir: string): string[] =>
 	readdirSync(dir).flatMap((entry) => {
@@ -16,7 +16,7 @@ const walk = (dir: string): string[] =>
 	});
 
 /** Every `.nw-*` class a stylesheet defines or uses in a selector. Comments are ignored. */
-const classesIn = (css: string): string[] => [...css.replace(BLOCK_COMMENT, "").matchAll(CSS_CLASS)].map((m) => m[1] as string);
+const classesIn = (css: string): string[] => [...css.replace(BLOCK_COMMENT, "").matchAll(CSS_CLASS)].map((m) => m.groups?.name as string);
 
 const cssClasses = [
 	...new Set(
@@ -38,7 +38,7 @@ const isReferenced = (name: string): boolean => {
 	if (sources.includes(name)) { return true; }
 	const parts = BEM_PARTS.exec(name);
 	if (!parts) { return false; }
-	const [, block, separator, rest] = parts;
+	const { block, separator, rest } = parts.groups as { block: string; rest: string; separator: string };
 	return sources.includes(`${block}${separator}\${`) || sources.includes(`}${separator}${rest}`);
 };
 

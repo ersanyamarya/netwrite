@@ -5,7 +5,7 @@ const pkg = require("../package.json");
 
 const lock = readFileSync("bun.lock", "utf8");
 
-const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/u;
+const EXACT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u;
 const bad = [];
 
 for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {

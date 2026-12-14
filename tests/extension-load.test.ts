@@ -2,8 +2,8 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const ERROR_WORD = /\berror\b/i;
-const SEMVER_LIKE = /^\d+(\.\d+){0,3}$/u;
+const ERROR_WORD = /\berror\b/iu;
+const SEMVER_LIKE = /^\d+(?:\.\d+){0,3}$/u;
 
 const ROOT = resolve(import.meta.dir, "..");
 const DIST = join(ROOT, "dist");
@@ -63,7 +63,7 @@ describe("dist/manifest.json", () => {
 
 	test("options.html loads scripts that exist", () => {
 		const html = readFileSync(join(DIST, "options.html"), "utf8");
-		const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((match) => match[1] as string);
+		const scripts = [...html.matchAll(/<script[^>]*\ssrc="(?<src>[^"]+)"/gu)].map((match) => match.groups?.src as string);
 		expect(scripts.length).toBeGreaterThan(0);
 		expect(scripts.filter((src) => !existsSync(join(DIST, src)))).toEqual([]);
 	});
@@ -75,7 +75,7 @@ describe("options page", () => {
 		expect(html).toContain('id="app"');
 		expect(html).toContain('href="options.css"');
 		expect(html).not.toContain("styles.css");
-		const stylesheets = [...html.matchAll(/<link[^>]*\shref="([^"]+)"/g)].map((match) => match[1] as string);
+		const stylesheets = [...html.matchAll(/<link[^>]*\shref="(?<href>[^"]+)"/gu)].map((match) => match.groups?.href as string);
 		expect(stylesheets.filter((href) => !existsSync(join(DIST, href)))).toEqual([]);
 	});
 

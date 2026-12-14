@@ -115,7 +115,7 @@ export const scale = {
 	fontFamily: '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif',
 } as const;
 
-const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/iu;
+const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iu;
 
 const channel = (value: number): number => {
 	const unit = value / 255;

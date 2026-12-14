@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 
 const SRC = resolve(import.meta.dir, "../../src");
 const CONSOLE_LOG = /console\.log\(/u;
-const WARN_WITH_TEXT = /console\.warn\([^)]*\b(postText|comments|messages|snapshot|senderName)\b/;
+const WARN_WITH_TEXT = /console\.warn\([^)]*\b(?:postText|comments|messages|snapshot|senderName)\b/u;
 
 const walk = (dir: string): string[] =>
 	readdirSync(dir).flatMap((entry) => {

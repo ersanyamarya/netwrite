@@ -3,11 +3,11 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
 const KIT = resolve(import.meta.dir, "../../src/ui-kit");
-const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
-const LINE_COMMENT = /\/\/.*$/gm;
+const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//gu;
+const LINE_COMMENT = /\/\/.*$/gmu;
 const CHROME_API = /\bchrome\./u;
 const TS_EXTENSION = /\.ts$/u;
-const IMPORT = /(?:import|export)\s[^"']*?from\s+["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
+const IMPORT = /(?:import|export)\s[^"']*?from\s+["'](?<from>[^"']+)["']|import\(\s*["'](?<dynamic>[^"']+)["']\s*\)/gu;
 
 const walk = (dir: string): string[] =>
 	readdirSync(dir).flatMap((entry) => {
@@ -18,7 +18,7 @@ const walk = (dir: string): string[] =>
 const kitFiles = walk(KIT).filter((file) => file.endsWith(".ts"));
 
 /** Specifiers imported by a file, with block comments removed first. */
-const importsOf = (source: string): string[] => [...source.replace(BLOCK_COMMENT, "").matchAll(IMPORT)].map((m) => m[1] ?? m[2] ?? "");
+const importsOf = (source: string): string[] => [...source.replace(BLOCK_COMMENT, "").matchAll(IMPORT)].map((m) => m.groups?.from ?? m.groups?.dynamic ?? "");
 
 describe("src/ui-kit boundary", () => {
 	test("there are kit files to check", () => {
