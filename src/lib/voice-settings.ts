@@ -35,5 +35,7 @@ export const loadVoiceSamples = async (): Promise<string[]> => {
 /** Only extension pages (the options page) may save; the worker rejects the same message from content scripts. */
 export const saveVoiceSamples = async (samples: readonly string[]): Promise<void> => {
 	const saved: unknown = await chrome.runtime.sendMessage({ type: "voice-save", samples: cleanSamples(samples) } satisfies VoiceRuntimeMessage);
-	if (saved !== true) { throw new Error("Couldn't save your samples. Reload the extension and try again."); }
+	if (saved !== true) {
+		throw new Error("Couldn't save your samples. Reload the extension and try again.");
+	}
 };

@@ -18,14 +18,18 @@ const DARK_CLASS = /(?:^|[\s-])dark(?:$|[\s-])/u;
 const LIGHT_CLASS = /(?:^|[\s-])light(?:$|[\s-])/u;
 
 const parseAlpha = (text: string | undefined): number => {
-	if (text === undefined) { return 1; }
+	if (text === undefined) {
+		return 1;
+	}
 	return text.endsWith("%") ? Number.parseFloat(text) / 100 : Number.parseFloat(text);
 };
 
 /** `rgb()` or `rgba()` text to channels 0-255 and alpha 0-1, or undefined for anything else. */
 export const parseRgb = (value: string): { r: number; g: number; b: number; a: number } | undefined => {
 	const match = RGB.exec(value);
-	if (!match) { return; }
+	if (!match) {
+		return;
+	}
 	return { r: Number(match.groups?.r), g: Number(match.groups?.g), b: Number(match.groups?.b), a: parseAlpha(match.groups?.a) };
 };
 
@@ -37,32 +41,46 @@ const toLinear = (channel: number): number => {
 /** True or false for an opaque-enough background colour, undefined when it can't tell (transparent, unparsable). */
 export const isDarkColor = (value: string): boolean | undefined => {
 	const rgb = parseRgb(value);
-	if (!rgb || rgb.a < 0.5) { return; }
+	if (!rgb || rgb.a < 0.5) {
+		return;
+	}
 	return 0.2126 * toLinear(rgb.r) + 0.7152 * toLinear(rgb.g) + 0.0722 * toLinear(rgb.b) < DARK_LUMINANCE_MAX;
 };
 
 const themeFromMarkers = (...elements: (Element | null)[]): ThemeName | undefined => {
 	for (const element of elements) {
-		if (!element) { continue; }
+		if (!element) {
+			continue;
+		}
 		const marker = `${element.getAttribute("class") ?? ""} ${element.getAttribute("data-theme") ?? ""}`;
-		if (DARK_CLASS.test(marker)) { return "dark"; }
-		if (LIGHT_CLASS.test(marker)) { return "light"; }
+		if (DARK_CLASS.test(marker)) {
+			return "dark";
+		}
+		if (LIGHT_CLASS.test(marker)) {
+			return "light";
+		}
 	}
 };
 
 /** The theme the host page is showing. */
 export const detectHostTheme = (doc: Document = document, win: Window = window): ThemeName => {
 	const marked = themeFromMarkers(doc.documentElement, doc.body);
-	if (marked) { return marked; }
+	if (marked) {
+		return marked;
+	}
 	if (doc.body) {
 		const dark = isDarkColor(win.getComputedStyle(doc.body).backgroundColor);
-		if (dark !== undefined) { return dark ? "dark" : "light"; }
+		if (dark !== undefined) {
+			return dark ? "dark" : "light";
+		}
 	}
 	return win.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
 const apply = (doc: Document, theme: ThemeName) => {
-	if (doc.documentElement.getAttribute(THEME_ATTRIBUTE) !== theme) { doc.documentElement.setAttribute(THEME_ATTRIBUTE, theme); }
+	if (doc.documentElement.getAttribute(THEME_ATTRIBUTE) !== theme) {
+		doc.documentElement.setAttribute(THEME_ATTRIBUTE, theme);
+	}
 };
 
 /**
@@ -82,7 +100,9 @@ export const startHostTheme = (doc: Document = document, win: Window = window): 
 	const observer = new MutationObserver(update);
 	const options = { attributes: true, attributeFilter: ["class", "style", "data-theme"] };
 	observer.observe(doc.documentElement, options);
-	if (doc.body) { observer.observe(doc.body, options); }
+	if (doc.body) {
+		observer.observe(doc.body, options);
+	}
 	const query = win.matchMedia?.("(prefers-color-scheme: dark)");
 	query?.addEventListener("change", update);
 

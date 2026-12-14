@@ -124,7 +124,9 @@ const channel = (value: number): number => {
 
 /** Relative luminance of a `#rgb` or `#rrggbb` colour (WCAG 2.x). */
 const luminance = (hex: string): number => {
-	if (!HEX.test(hex)) { throw new Error(`Not a hex colour: ${hex}`); }
+	if (!HEX.test(hex)) {
+		throw new Error(`Not a hex colour: ${hex}`);
+	}
 	const digits = hex.slice(1);
 	const full = digits.length === 3 ? [...digits].map((d) => d + d).join("") : digits;
 	const [r, g, b] = [0, 2, 4].map((i) => channel(Number.parseInt(full.slice(i, i + 2), 16)));
@@ -147,10 +149,18 @@ export const toCssVariables = (theme: ThemeName): Record<string, string> =>
 /** `--nw-*` custom properties for the theme-independent scales. */
 export const scaleToCssVariables = (): Record<string, string> => {
 	const out: Record<string, string> = {};
-	for (const [name, size] of Object.entries(scale.fontSize)) { out[`--nw-font-${name}`] = `${size}px`; }
-	for (const [name, size] of Object.entries(scale.space)) { out[`--nw-space-${name}`] = `${size}px`; }
-	for (const [name, size] of Object.entries(scale.radius)) { out[`--nw-radius-${name}`] = `${size}px`; }
-	for (const [name, layer] of Object.entries(scale.zIndex)) { out[`--nw-z-${name}`] = String(layer); }
+	for (const [name, size] of Object.entries(scale.fontSize)) {
+		out[`--nw-font-${name}`] = `${size}px`;
+	}
+	for (const [name, size] of Object.entries(scale.space)) {
+		out[`--nw-space-${name}`] = `${size}px`;
+	}
+	for (const [name, size] of Object.entries(scale.radius)) {
+		out[`--nw-radius-${name}`] = `${size}px`;
+	}
+	for (const [name, layer] of Object.entries(scale.zIndex)) {
+		out[`--nw-z-${name}`] = String(layer);
+	}
 	out["--nw-focus-width"] = `${scale.focus.width}px`;
 	out["--nw-focus-offset"] = `${scale.focus.offset}px`;
 	out["--nw-motion-fast"] = `${scale.motion.fast}ms`;

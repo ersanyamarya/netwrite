@@ -22,10 +22,18 @@ export const input = ({
 	spellcheck,
 }: InputOptions = {}): HTMLInputElement => {
 	const node = el("input", { type, value, placeholder, className: "nw-input", required: required ?? false });
-	if (name) { node.name = name; }
-	if (maxLength) { node.maxLength = maxLength; }
-	if (autocomplete) { node.autocomplete = autocomplete as AutoFill; }
-	if (spellcheck !== undefined) { node.spellcheck = spellcheck; }
+	if (name) {
+		node.name = name;
+	}
+	if (maxLength) {
+		node.maxLength = maxLength;
+	}
+	if (autocomplete) {
+		node.autocomplete = autocomplete as AutoFill;
+	}
+	if (spellcheck !== undefined) {
+		node.spellcheck = spellcheck;
+	}
 	return node;
 };
 
@@ -41,8 +49,12 @@ type TextAreaOptions = {
 
 export const textArea = ({ value = "", placeholder = "", readonly = false, rows, spellcheck, emphasis = false }: TextAreaOptions = {}): HTMLTextAreaElement => {
 	const node = el("textarea", { value, placeholder, readOnly: readonly, className: emphasis ? "nw-textarea nw-textarea--primary" : "nw-textarea" });
-	if (rows) { node.rows = rows; }
-	if (spellcheck !== undefined) { node.spellcheck = spellcheck; }
+	if (rows) {
+		node.rows = rows;
+	}
+	if (spellcheck !== undefined) {
+		node.spellcheck = spellcheck;
+	}
 	return node;
 };
 
@@ -58,8 +70,11 @@ export const charCounter = (target: HTMLTextAreaElement | HTMLInputElement, maxC
 		counter.textContent = over ? `${length - maxChars} over the ${maxChars} limit` : `${length} / ${maxChars}`;
 		counter.dataset.over = String(over);
 		target.dataset.over = String(over);
-		if (over) { target.setAttribute("aria-invalid", "true"); }
-		else { target.removeAttribute("aria-invalid"); }
+		if (over) {
+			target.setAttribute("aria-invalid", "true");
+		} else {
+			target.removeAttribute("aria-invalid");
+		}
 	};
 	target.addEventListener("input", sync);
 	sync();
@@ -83,6 +98,9 @@ export const setSelectOptions = (node: HTMLSelectElement, options: readonly (str
 	const previous = node.value;
 	const list = toOptions(options);
 	node.replaceChildren(...list.map((o) => el("option", { value: o.value, textContent: o.label })));
-	if (list.some((o) => o.value === previous)) { node.value = previous; }
-	else if (list.some((o) => o.value === fallback)) { node.value = fallback; }
+	if (list.some((o) => o.value === previous)) {
+		node.value = previous;
+	} else if (list.some((o) => o.value === fallback)) {
+		node.value = fallback;
+	}
 };

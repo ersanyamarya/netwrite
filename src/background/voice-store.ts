@@ -25,7 +25,9 @@ export const readVoiceSamples = async (): Promise<string[]> => {
 		await writeVoiceSamples(samples);
 		return samples;
 	}
-	if (typeof stored !== "string") { return []; }
+	if (typeof stored !== "string") {
+		return [];
+	}
 	try {
 		return cleanSamples(asStrings(JSON.parse(await decryptApiKey(stored))));
 	} catch {

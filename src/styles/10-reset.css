@@ -63,8 +63,8 @@
 	.nw-root.nw-root *::before,
 	.nw-root.nw-root *::after {
 		scroll-behavior: auto;
-		transition-duration: 0.001ms;
 		transition-delay: 0s;
+		transition-duration: 0.001ms;
 		animation-duration: 0.001ms;
 		animation-delay: 0s;
 		animation-iteration-count: 1;
@@ -104,8 +104,8 @@
 	.nw-switch[aria-checked="true"],
 	.nw-btn--primary {
 		color: HighlightText;
-		background: Highlight;
 		forced-color-adjust: none;
+		background: Highlight;
 	}
 
 	.nw-root :where(svg) {

@@ -6,11 +6,17 @@ const csp = manifest.content_security_policy?.extension_pages;
 const problems = [];
 
 if (csp) {
-	if (!/(?:^|;)\s*script-src\s+'self'(?:\s|;|$)/u.test(csp)) { problems.push("script-src must be 'self'"); }
-	for (const banned of ["'unsafe-inline'", "'unsafe-eval'", "'wasm-unsafe-eval'", "http:", "*"]) {
-		if (csp.includes(banned)) { problems.push(`CSP must not contain ${banned}`); }
+	if (!/(?:^|;)\s*script-src\s+'self'(?:\s|;|$)/u.test(csp)) {
+		problems.push("script-src must be 'self'");
 	}
-} else { problems.push("content_security_policy.extension_pages is missing"); }
+	for (const banned of ["'unsafe-inline'", "'unsafe-eval'", "'wasm-unsafe-eval'", "http:", "*"]) {
+		if (csp.includes(banned)) {
+			problems.push(`CSP must not contain ${banned}`);
+		}
+	}
+} else {
+	problems.push("content_security_policy.extension_pages is missing");
+}
 
 if (problems.length) {
 	console.error(`Manifest CSP check failed:\n  ${problems.join("\n  ")}`);

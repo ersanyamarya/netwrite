@@ -13,9 +13,7 @@ import {
 } from "../lib";
 import { startHostTheme } from "../lib/host-theme";
 import { buildLinkedInCommentPrompt, buildLinkedInRepostPrompt, buildMessagesPrompt } from "../prompt";
-import type {
-	QuickRepliesPanel,
-} from "../ui";
+import type { QuickRepliesPanel } from "../ui";
 import {
 	createIdeaButton,
 	createMessageReplyModal,
@@ -44,7 +42,9 @@ const COMMENT_MAX_CHARS = 1250;
 /** Median length in words of the visible comments, or undefined when there are too few to compare against. */
 const typicalWordCount = (comments: readonly string[]): number | undefined => {
 	const MIN_COMMENTS = 3;
-	if (comments.length < MIN_COMMENTS) { return; }
+	if (comments.length < MIN_COMMENTS) {
+		return;
+	}
 	const sorted = comments.map(countWords).sort((a, b) => a - b);
 	return sorted[Math.floor(sorted.length / 2)];
 };
@@ -73,7 +73,9 @@ observer.observe(document.body, { childList: true, subtree: true });
  */
 const attachButtonToCommentRow = (editableTextArea: Element, button: HTMLButtonElement) => {
 	const parent = editableTextArea.parentElement;
-	if (!parent) { return; }
+	if (!parent) {
+		return;
+	}
 
 	const actions = document.createElement("div");
 	actions.classList.add(UI.CLASSES.QUICK_ACTIONS);
@@ -200,7 +202,9 @@ const openRepostPromptModal = async (repostButton: Element) => {
  * Adds a "repost with your thoughts" idea button right after the post's reaction count.
  */
 const attachRepostIdeaButton = (anchor: Element) => {
-	if (!(anchor instanceof HTMLElement)) { return; }
+	if (!(anchor instanceof HTMLElement)) {
+		return;
+	}
 
 	const button = createIdeaButton(() => openRepostPromptModal(anchor), UI.TEXT.REPOST_IDEA_BUTTON);
 	const actions = document.createElement("div");

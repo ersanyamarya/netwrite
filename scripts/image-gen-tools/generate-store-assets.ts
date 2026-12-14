@@ -11,7 +11,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { Browser, Page } from "playwright-core";
-import { chromium, } from "playwright-core";
+import { chromium } from "playwright-core";
 import sharp from "sharp";
 
 const OUT_DIR = "store-assets";
@@ -107,7 +107,9 @@ async function main() {
 	await mkdir(OUT_DIR, { recursive: true });
 	const styles = await readFile("public/styles.css", "utf8");
 	const built = await Bun.build({ entrypoints: ["scripts/image-gen-tools/store-harness.ts"], target: "browser" });
-	if (!built.success) { throw new Error(`Harness build failed:\n${built.logs.join("\n")}`); }
+	if (!built.success) {
+		throw new Error(`Harness build failed:\n${built.logs.join("\n")}`);
+	}
 	const bundle = await built.outputs[0].text();
 	const logo = await logoDataUri();
 
@@ -130,13 +132,19 @@ async function main() {
 	await generateReply(page);
 	await page.evaluate(([title, sub]) => {
 		const heading = document.querySelector(".cap h1");
-		if (heading) { heading.textContent = title; }
+		if (heading) {
+			heading.textContent = title;
+		}
 		const subline = document.querySelector(".cap p");
-		if (subline) { subline.textContent = sub; }
+		if (subline) {
+			subline.textContent = sub;
+		}
 	}, CAPTIONS.answer);
 	await finish(await page.screenshot(), "screenshot-2-answer.png");
 	const box = await page.locator(".nw-modal__box").boundingBox();
-	if (!box) { throw new Error("Modal not found for the marquee crop"); }
+	if (!box) {
+		throw new Error("Modal not found for the marquee crop");
+	}
 	const modalPng = await page.screenshot({ clip: box });
 
 	// 3. Connection note

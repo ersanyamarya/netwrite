@@ -28,11 +28,15 @@ export const stepBar = ({ label, steps, current, onSelect }: StepBarOptions): St
 			...state.steps.map((step, index) => {
 				const node = el("button", { type: "button", className: "nw-steps__step" }, [`${index + 1}. ${step.label}`]);
 				const isCurrent = step.id === state.current;
-				if (isCurrent) { node.setAttribute("aria-current", "step"); }
+				if (isCurrent) {
+					node.setAttribute("aria-current", "step");
+				}
 				// The current step is not disabled, so it can still be reached by keyboard and announced.
 				node.setAttribute("aria-disabled", String(Boolean(step.disabled) && !isCurrent));
 				node.addEventListener("click", () => {
-					if (isCurrent || step.disabled) { return; }
+					if (isCurrent || step.disabled) {
+						return;
+					}
 					onSelect(step.id);
 				});
 				return el("li", {}, [node]);

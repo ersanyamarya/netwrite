@@ -4,7 +4,9 @@ import { button, dialogFooter, dialogForm, el, input, openDialog } from "../../s
 const closers: (() => void)[] = [];
 
 afterEach(() => {
-	for (const close of closers.splice(0)) { close(); }
+	for (const close of closers.splice(0)) {
+		close();
+	}
 	document.body.innerHTML = "";
 });
 
@@ -117,7 +119,11 @@ describe("focus", () => {
 describe("closing", () => {
 	test("Escape inside the dialog closes it, once, and calls onClose", () => {
 		let closes = 0;
-		const dialog = open({ onClose: () => { closes += 1; } });
+		const dialog = open({
+			onClose: () => {
+				closes += 1;
+			},
+		});
 		const event = press(document.activeElement as Element, "Escape");
 		expect(event.defaultPrevented).toBe(true);
 		expect(dialog.el.isConnected).toBe(false);
@@ -259,7 +265,9 @@ describe("confirmThen", () => {
 	test("runs the action at once when nothing is unsaved", () => {
 		const dialog = open({ isDirty: () => false });
 		let ran = 0;
-		dialog.confirmThen(() => { ran += 1; });
+		dialog.confirmThen(() => {
+			ran += 1;
+		});
 		expect(ran).toBe(1);
 		expect(dialog.el.isConnected).toBe(true);
 	});
@@ -269,13 +277,17 @@ describe("confirmThen", () => {
 		const buttons = () => [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-confirm button")];
 		let ran = 0;
 
-		dialog.confirmThen(() => { ran += 1; });
+		dialog.confirmThen(() => {
+			ran += 1;
+		});
 		expect(ran).toBe(0);
 		(buttons()[0] as HTMLButtonElement).click();
 		expect(ran).toBe(0);
 		expect(buttons()).toHaveLength(0);
 
-		dialog.confirmThen(() => { ran += 1; });
+		dialog.confirmThen(() => {
+			ran += 1;
+		});
 		(buttons()[1] as HTMLButtonElement).click();
 		expect(ran).toBe(1);
 		expect(dialog.el.isConnected).toBe(true);

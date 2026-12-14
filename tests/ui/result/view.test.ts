@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import type { AiStatus } from "../../../src/lib/ai-bridge";
 import type { GenerateHandlers } from "../../../src/ui/result/flow";
-import { createResultFlow, } from "../../../src/ui/result/flow";
+import { createResultFlow } from "../../../src/ui/result/flow";
 import { openResultView } from "../../../src/ui/result/view";
 
 const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -237,7 +237,11 @@ describe("generating", () => {
 describe("going back", () => {
 	test("with nothing edited, Back closes and reopens the form straight away", () => {
 		let reopened = 0;
-		const { find } = setup({ onBack: () => { reopened += 1; } });
+		const { find } = setup({
+			onBack: () => {
+				reopened += 1;
+			},
+		});
 		find("Back")?.click();
 		expect(reopened).toBe(1);
 		expect(document.querySelector('[role="dialog"]')).toBeNull();
@@ -245,7 +249,11 @@ describe("going back", () => {
 
 	test("with an edited prompt, Back asks in the dialog (not a browser prompt) and only Discard goes back", () => {
 		let reopened = 0;
-		const { dialog, find } = setup({ onBack: () => { reopened += 1; } });
+		const { dialog, find } = setup({
+			onBack: () => {
+				reopened += 1;
+			},
+		});
 		const text = dialog().querySelector("textarea") as HTMLTextAreaElement;
 		text.value = "edited";
 		text.dispatchEvent(new Event("input", { bubbles: true }));

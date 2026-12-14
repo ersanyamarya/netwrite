@@ -8,7 +8,7 @@ import { UI } from "../lib/constants";
 import { normalizeWhitespace } from "../lib/text";
 import { chip, el, link, openPopover } from "../ui-kit";
 import type { MessageReplyPreset } from "./message-reply-modal";
-import { applyMessageTemplate, MESSAGE_REPLY_PRESETS, } from "./message-reply-modal";
+import { applyMessageTemplate, MESSAGE_REPLY_PRESETS } from "./message-reply-modal";
 
 const PREFIX = "nw-quick-replies";
 const MAX_WIDTH = 440;
@@ -111,14 +111,18 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 	function peek(preset: MessageReplyPreset) {
 		// One flowing line: the template's blank lines would waste the clamped preview's space.
 		previewText.textContent = normalizeWhitespace(applyMessageTemplate(preset.template, recipientName, getSignerName()));
-		for (const c of chips) { c.node.classList.toggle("is-active", c.preset.id === preset.id); }
+		for (const c of chips) {
+			c.node.classList.toggle("is-active", c.preset.id === preset.id);
+		}
 	}
 
 	const open = () => {
 		recipientName = getRecipientName();
 		recipientLabel.textContent = recipientName ? `to ${recipientName}` : "";
 		const [first] = MESSAGE_REPLY_PRESETS;
-		if (first) { peek(first); }
+		if (first) {
+			peek(first);
+		}
 		popover.open();
 	};
 

@@ -6,7 +6,9 @@ import { createIdeaButton, createTextModal } from "../ui";
 const queryFirst = (selectors: readonly string[]): Element | null => {
 	for (const selector of selectors) {
 		const el = document.querySelector(selector);
-		if (el) { return el; }
+		if (el) {
+			return el;
+		}
 	}
 	return null;
 };
@@ -38,7 +40,9 @@ const getPreferenceText = (): string => {
 
 const getJobDescriptionBody = (): string => {
 	const element = queryFirst(DOM.SELECTORS.JOB_DESCRIPTION_BODY_SELECTORS);
-	if (element) { return ((element as HTMLElement).textContent ?? element.textContent ?? "").trim(); }
+	if (element) {
+		return ((element as HTMLElement).textContent ?? element.textContent ?? "").trim();
+	}
 
 	// Structural fallback: LinkedIn sometimes serves the job page with none of the classnames
 	// above (no stable hooks at all beyond the generic rich-text component's test id).
@@ -56,7 +60,9 @@ const getJobDescriptionBody = (): string => {
  */
 const parseTitleAndCompanyFromDocumentTitle = (): { title: string; company: string } => {
 	const parts = document.title.split(" | ").map(normalizeWhitespace);
-	if (parts.length < 3 || parts.at(-1) !== "LinkedIn") { return { title: "", company: "" }; }
+	if (parts.length < 3 || parts.at(-1) !== "LinkedIn") {
+		return { title: "", company: "" };
+	}
 
 	const company = parts.at(-2) ?? "";
 	const title = parts.slice(0, -2).join(" | ");
@@ -100,8 +106,12 @@ const findInsertionAnchor = (saveButton: HTMLElement): Element => {
 };
 
 const attachIdeaButton = (saveButton: Element) => {
-	if (!(saveButton instanceof HTMLElement)) { return; }
-	if (saveButton.hasAttribute(DOM.ATTR.DATA_JOB_IDEA)) { return; }
+	if (!(saveButton instanceof HTMLElement)) {
+		return;
+	}
+	if (saveButton.hasAttribute(DOM.ATTR.DATA_JOB_IDEA)) {
+		return;
+	}
 
 	saveButton.setAttribute(DOM.ATTR.DATA_JOB_IDEA, "true");
 	const ideaButton = createIdeaButton(showJobModal, "Details of this job", "idea", "Details");

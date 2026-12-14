@@ -35,9 +35,13 @@ const sources = [...walk(join(ROOT, "src")).filter((f) => f.endsWith(".ts")), ..
  * `nw-btn--${variant}` for `nw-btn--primary`, or `${PREFIX}__chip` for `nw-quick-replies__chip`.
  */
 const isReferenced = (name: string): boolean => {
-	if (sources.includes(name)) { return true; }
+	if (sources.includes(name)) {
+		return true;
+	}
 	const parts = BEM_PARTS.exec(name);
-	if (!parts) { return false; }
+	if (!parts) {
+		return false;
+	}
 	const { block, separator, rest } = parts.groups as { block: string; rest: string; separator: string };
 	return sources.includes(`${block}${separator}\${`) || sources.includes(`}${separator}${rest}`);
 };
@@ -49,8 +53,12 @@ describe("stylesheet syntax", () => {
 		for (const file of files) {
 			let depth = 0;
 			for (const char of readFileSync(file, "utf8").replace(BLOCK_COMMENT, "")) {
-				if (char === "{") { depth += 1; }
-				if (char === "}") { depth -= 1; }
+				if (char === "{") {
+					depth += 1;
+				}
+				if (char === "}") {
+					depth -= 1;
+				}
 				expect(depth).toBeGreaterThanOrEqual(0);
 			}
 			expect(depth).toBe(0);
@@ -58,7 +66,9 @@ describe("stylesheet syntax", () => {
 	});
 
 	test("no selector is left dangling before a comment", () => {
-		for (const file of files) { expect(readFileSync(file, "utf8")).not.toMatch(DANGLING_SELECTOR); }
+		for (const file of files) {
+			expect(readFileSync(file, "utf8")).not.toMatch(DANGLING_SELECTOR);
+		}
 	});
 });
 

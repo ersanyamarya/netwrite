@@ -2,7 +2,7 @@
 import { cleanSignerName } from "../lib/signature";
 import { loadSignerName, saveSignerName } from "../lib/signer-settings";
 import { button, el, field, input } from "../ui-kit";
-import type { Section, } from "./section";
+import type { Section } from "./section";
 import { card, sectionStatus } from "./section";
 
 export const createSignoffSection = (): Section => {

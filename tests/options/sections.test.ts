@@ -27,12 +27,16 @@ const installChrome = () => {
 		runtime: {
 			sendMessage: (message: Message) => {
 				messages.push(message);
-				if (message.type === "signer-load") { return Promise.resolve(store.signer ?? ""); }
+				if (message.type === "signer-load") {
+					return Promise.resolve(store.signer ?? "");
+				}
 				if (message.type === "signer-save") {
 					store.signer = message.name;
 					return Promise.resolve(true);
 				}
-				if (message.type === "voice-load") { return Promise.resolve(store.voice ?? []); }
+				if (message.type === "voice-load") {
+					return Promise.resolve(store.voice ?? []);
+				}
 				if (message.type === "voice-save") {
 					store.voice = message.samples;
 					return Promise.resolve(true);
@@ -63,7 +67,9 @@ const flush = async () => {
 
 beforeEach(() => {
 	saved = { providers: [] };
-	for (const key of Object.keys(store)) { delete store[key]; }
+	for (const key of Object.keys(store)) {
+		delete store[key];
+	}
 	messages.length = 0;
 	permissions.requested = [];
 	permissions.removed = [];
@@ -172,7 +178,9 @@ describe("providers section", () => {
 	test("every field has a label that points at it", async () => {
 		const root = await mount(createProvidersSection());
 		for (const label of root.querySelectorAll<HTMLLabelElement>("label")) {
-			if (label.htmlFor) { expect(root.querySelector(`#${label.htmlFor}`)).not.toBeNull(); }
+			if (label.htmlFor) {
+				expect(root.querySelector(`#${label.htmlFor}`)).not.toBeNull();
+			}
 		}
 		const url = root.querySelector('input[type="url"]') as HTMLInputElement;
 		expect(root.querySelector(`label[for="${url.id}"]`)?.textContent).toBe("Base URL");

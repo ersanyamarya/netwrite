@@ -76,7 +76,12 @@ describe("button", () => {
 
 	test("click handler runs", () => {
 		let clicks = 0;
-		button({ text: "x", onClick: () => { clicks += 1; } }).click();
+		button({
+			text: "x",
+			onClick: () => {
+				clicks += 1;
+			},
+		}).click();
 		expect(clicks).toBe(1);
 	});
 });
@@ -145,7 +150,9 @@ describe("stepBar", () => {
 	test("selecting another step reports it, but not the current or a disabled one", () => {
 		const picked: string[] = [];
 		const bar = stepBar({ label: "Steps", steps, current: "prompt", onSelect: (id) => picked.push(id) });
-		for (const node of bar.el.querySelectorAll("button")) { node.click(); }
+		for (const node of bar.el.querySelectorAll("button")) {
+			node.click();
+		}
 		expect(picked).toEqual(["inputs"]);
 	});
 

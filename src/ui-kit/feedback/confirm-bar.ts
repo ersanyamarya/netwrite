@@ -24,7 +24,9 @@ export const confirmBar = ({ message, confirmLabel = "Discard", cancelLabel = "K
 	]);
 	root.setAttribute("aria-label", message);
 	root.addEventListener("keydown", (event) => {
-		if (event.key !== "Escape") { return; }
+		if (event.key !== "Escape") {
+			return;
+		}
 		event.preventDefault();
 		event.stopPropagation();
 		onCancel();

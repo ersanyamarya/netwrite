@@ -76,7 +76,9 @@ export const createResultFlow = ({ originalPrompt, hasBack, startGeneration, bui
 	let previousAnswer = "";
 
 	const emit = (change: ResultChange = { kind: "state" }) => {
-		for (const listener of listeners) { listener(state, change); }
+		for (const listener of listeners) {
+			listener(state, change);
+		}
 	};
 	const update = (patch: Partial<ResultState>, change?: ResultChange) => {
 		state = { ...state, ...patch };
@@ -97,7 +99,9 @@ export const createResultFlow = ({ originalPrompt, hasBack, startGeneration, bui
 	};
 
 	const haltAndSettle = (message: string) => {
-		if (!state.busy) { return; }
+		if (!state.busy) {
+			return;
+		}
 		halt();
 		settle(message);
 	};
@@ -111,15 +115,21 @@ export const createResultFlow = ({ originalPrompt, hasBack, startGeneration, bui
 
 		stopRequest = startGeneration(request, {
 			onDelta: (text) => {
-				if (id !== run) { return; }
+				if (id !== run) {
+					return;
+				}
 				state = { ...state, answer: state.answer + text };
 				emit({ kind: "delta", text });
 			},
 			onDone: () => {
-				if (id === run) { settle("The server sent an empty answer."); }
+				if (id === run) {
+					settle("The server sent an empty answer.");
+				}
 			},
 			onError: (message) => {
-				if (id !== run) { return; }
+				if (id !== run) {
+					return;
+				}
 				settle("Failed", message);
 				onError?.(message);
 			},

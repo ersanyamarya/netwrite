@@ -36,7 +36,9 @@ export const checkboxList = ({ legend, items, hint, checked = true }: CheckboxLi
 	const header: Node[] = [count];
 	if (items.length > 1) {
 		const setAll = (value: boolean) => {
-			for (const b of boxes) { b.box.checked = value; }
+			for (const b of boxes) {
+				b.box.checked = value;
+			}
 			updateCount();
 		};
 		const selectAll = el("button", { type: "button", className: "nw-list__action" }, ["Select all"]);
@@ -47,7 +49,9 @@ export const checkboxList = ({ legend, items, hint, checked = true }: CheckboxLi
 	}
 
 	const content: Node[] = [el("legend", { className: "nw-list__header" }, header), ...boxes.map((b) => b.row)];
-	if (hint) { content.push(el("small", { className: "nw-hint" }, [hint])); }
+	if (hint) {
+		content.push(el("small", { className: "nw-hint" }, [hint]));
+	}
 	const root = el("fieldset", { className: "nw-list" }, content);
 	root.addEventListener("change", updateCount);
 	updateCount();

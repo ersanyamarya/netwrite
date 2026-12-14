@@ -80,7 +80,9 @@ const quoteIssues = (text: string): SlopIssue[] => (CURLY_QUOTE.test(text) ? [{ 
 
 const wordIssues = (text: string): SlopIssue[] => {
 	const words = new Set((text.match(BANNED_WORD_PATTERN) ?? []).map((word) => word.toLowerCase()));
-	if (!words.size) { return []; }
+	if (!words.size) {
+		return [];
+	}
 	return [{ label: `AI-flavoured ${words.size === 1 ? "word" : "words"}: ${[...words].join(", ")}`, fixable: false }];
 };
 

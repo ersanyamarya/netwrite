@@ -10,9 +10,13 @@ const bad = [];
 
 for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
 	for (const [name, version] of Object.entries(pkg[field] ?? {})) {
-		if (!EXACT.test(version)) { bad.push(`${field}.${name}: ${version}`); }
+		if (!EXACT.test(version)) {
+			bad.push(`${field}.${name}: ${version}`);
+		}
 		// `bun install --frozen-lockfile` can pass with a stale lock, so check the specifier too.
-		if (!lock.includes(`"${name}": "${version}"`)) { bad.push(`bun.lock is stale for ${name}@${version}; run bun install`); }
+		if (!lock.includes(`"${name}": "${version}"`)) {
+			bad.push(`bun.lock is stale for ${name}@${version}; run bun install`);
+		}
 	}
 }
 

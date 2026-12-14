@@ -17,7 +17,9 @@ const addListener = (element: HTMLElement, key: string, value: unknown): void =>
 
 // Hyphenated keys aren't real JS properties; they need setAttribute.
 const setHyphenated = (element: HTMLElement, key: string, value: unknown): void => {
-	if (typeof value === "string" || typeof value === "number") { element.setAttribute(key, String(value)); }
+	if (typeof value === "string" || typeof value === "number") {
+		element.setAttribute(key, String(value));
+	}
 };
 
 const setProperty = (element: HTMLElement, key: string, value: unknown): void => {
@@ -44,8 +46,12 @@ export const el = <K extends keyof HTMLElementTagNameMap>(
 	children: (Node | string)[] = []
 ): HTMLElementTagNameMap[K] => {
 	const element = document.createElement(tag);
-	for (const [key, value] of Object.entries(attrs)) { applyAttr(element, key, value); }
-	for (const child of children) { element.append(child); }
+	for (const [key, value] of Object.entries(attrs)) {
+		applyAttr(element, key, value);
+	}
+	for (const child of children) {
+		element.append(child);
+	}
 	return element;
 };
 

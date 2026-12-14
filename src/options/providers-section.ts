@@ -3,19 +3,8 @@
  * and edit them. Saving (or loading models) asks Chrome for access to that one server's origin.
  */
 import { describeAiError, listModels } from "../lib/ai-client";
-import type {
-	AiConnection,
-	AiProvider,
-	AiProviders,
-} from "../lib/ai-settings";
-import {
-	activeProvider,
-	hostOf,
-	loadProviders,
-	normalizeBaseUrl,
-	originPattern,
-	saveProviders,
-} from "../lib/ai-settings";
+import type { AiConnection, AiProvider, AiProviders } from "../lib/ai-settings";
+import { activeProvider, hostOf, loadProviders, normalizeBaseUrl, originPattern, saveProviders } from "../lib/ai-settings";
 import {
 	badge,
 	button,
@@ -31,7 +20,7 @@ import {
 	setSelectOptions,
 	uid,
 } from "../ui-kit";
-import type { Section, } from "./section";
+import type { Section } from "./section";
 import { card, sectionStatus } from "./section";
 
 const CUSTOM_MODEL = "__custom__";
@@ -119,7 +108,9 @@ export const createProvidersSection = (): Section => {
 	/** Must run before any other await in a click handler: Chrome only shows the prompt during a user gesture. */
 	const requestAccess = async (baseUrl: string): Promise<boolean> => {
 		const granted = await chrome.permissions.request({ origins: [originPattern(baseUrl)] });
-		if (!granted) { status.set(`Access to ${hostOf(baseUrl)} is needed to talk to it.`, "error"); }
+		if (!granted) {
+			status.set(`Access to ${hostOf(baseUrl)} is needed to talk to it.`, "error");
+		}
 		return granted;
 	};
 
@@ -174,7 +165,9 @@ export const createProvidersSection = (): Section => {
 
 	modelSelect.addEventListener("change", () => {
 		syncModelInputs();
-		if (modelSelect.value === CUSTOM_MODEL) { modelCustom.focus(); }
+		if (modelSelect.value === CUSTOM_MODEL) {
+			modelCustom.focus();
+		}
 	});
 
 	// --- Provider list ---
@@ -254,7 +247,9 @@ export const createProvidersSection = (): Section => {
 	/** Keeps the list for a saved provider right away, so it's still there when the page is reopened. */
 	const saveFoundModels = async (found: string[]) => {
 		const savedId = editingId;
-		if (!savedId) { return; }
+		if (!savedId) {
+			return;
+		}
 		await updateProviders((current) => ({ ...current, providers: current.providers.map((p) => (p.id === savedId ? { ...p, models: found } : p)) }));
 	};
 
@@ -275,20 +270,26 @@ export const createProvidersSection = (): Section => {
 	};
 
 	const loadModels = async (connection: AiConnection) => {
-		if (!(await requestAccess(connection.baseUrl))) { return; }
+		if (!(await requestAccess(connection.baseUrl))) {
+			return;
+		}
 		status.set("Loading models...");
 		await fetchModels(connection);
 	};
 
 	loadModelsBtn.addEventListener("click", () => {
 		const connection = readConnection();
-		if (connection) { withBusy(loadModelsBtn, () => loadModels(connection)); }
+		if (connection) {
+			withBusy(loadModelsBtn, () => loadModels(connection));
+		}
 	});
 
 	form.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const connection = readConnection();
-		if (!connection) { return; }
+		if (!connection) {
+			return;
+		}
 		const model = getModel();
 		if (!model) {
 			status.set("Choose or type a model.", "error");
@@ -297,7 +298,9 @@ export const createProvidersSection = (): Section => {
 		}
 
 		withBusy(saveBtn, async () => {
-			if (!(await requestAccess(connection.baseUrl))) { return; }
+			if (!(await requestAccess(connection.baseUrl))) {
+				return;
+			}
 			const provider: AiProvider = {
 				...connection,
 				model,
@@ -330,10 +333,11 @@ export const createProvidersSection = (): Section => {
 		});
 		// Give back access to the server unless another provider shares it.
 		const origin = originPattern(target.baseUrl);
-		if (!state.providers.some((p) => originPattern(p.baseUrl) === origin)) { await chrome.permissions.remove({ origins: [origin] }).catch(() => {
-			// Revoking is best effort.
-		});
-	}
+		if (!state.providers.some((p) => originPattern(p.baseUrl) === origin)) {
+			await chrome.permissions.remove({ origins: [origin] }).catch(() => {
+				// Revoking is best effort.
+			});
+		}
 
 		editProvider(activeProvider(state)?.id);
 		status.set(`Removed ${target.name}.`);
@@ -342,7 +346,9 @@ export const createProvidersSection = (): Section => {
 	// Removing deletes a saved token, so it asks first, inline, instead of a blocking browser prompt.
 	removeBtn.addEventListener("click", () => {
 		const target = state.providers.find((p) => p.id === editingId);
-		if (!target || confirmHost.firstChild) { return; }
+		if (!target || confirmHost.firstChild) {
+			return;
+		}
 		const bar = confirmBar({
 			message: `Remove ${target.name}? Its token is deleted from this browser.`,
 			confirmLabel: "Remove",

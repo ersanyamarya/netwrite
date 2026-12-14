@@ -18,7 +18,9 @@ export const describeLength = (text: string): string => `${countWords(text)} wor
 /** Length problems with `text`, as issues without a fix. */
 export const findLengthProblems = (text: string, { maxChars, typicalWords }: LengthLimits): CheckIssue[] => {
 	const problems: CheckIssue[] = [];
-	if (maxChars && text.length > maxChars) { problems.push({ label: `${text.length - maxChars} characters over the ${maxChars} limit` }); }
+	if (maxChars && text.length > maxChars) {
+		problems.push({ label: `${text.length - maxChars} characters over the ${maxChars} limit` });
+	}
 	if (typicalWords && countWords(text) > Math.max(MIN_WORDS_TO_WARN, typicalWords * LONGER_THAN_TYPICAL_FACTOR)) {
 		problems.push({ label: `Much longer than the other comments here (about ${typicalWords} words)` });
 	}
@@ -32,7 +34,9 @@ export const findLengthProblems = (text: string, { maxChars, typicalWords }: Len
 export const collectIssues = (text: string, limits: LengthLimits, applyFix: (fixed: string) => void): CheckIssue[] => {
 	let fixOffered = false;
 	const slop = findSlop(text).map((issue): CheckIssue => {
-		if (!issue.fixable || fixOffered) { return { label: issue.label }; }
+		if (!issue.fixable || fixOffered) {
+			return { label: issue.label };
+		}
 		fixOffered = true;
 		return { label: issue.label, fix: { text: "Fix punctuation", run: () => applyFix(fixPunctuation(text)) } };
 	});

@@ -68,9 +68,12 @@ export const generateReply = (prompt: string, { onDelta, onDone, onError }: Gene
 	}
 
 	port.onMessage.addListener((event: GenerateEvent) => {
-		if (finished) { return; }
-		if (event.type === "delta") { onDelta(event.text); }
-		else if (event.type === "done") {
+		if (finished) {
+			return;
+		}
+		if (event.type === "delta") {
+			onDelta(event.text);
+		} else if (event.type === "done") {
 			finish();
 			onDone();
 		} else {
@@ -79,7 +82,9 @@ export const generateReply = (prompt: string, { onDelta, onDone, onError }: Gene
 		}
 	});
 	port.onDisconnect.addListener(() => {
-		if (finished) { return; }
+		if (finished) {
+			return;
+		}
 		finished = true;
 		onError("The connection to the extension closed. Try again.");
 	});

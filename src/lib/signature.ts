@@ -21,8 +21,12 @@ export const cleanSignerName = (value: unknown): string =>
  */
 export const formatSignOff = (style: SignOffStyle, name?: string): string => {
 	const clean = cleanSignerName(name);
-	if (!clean) { return ""; }
-	if (style === "regards") { return `Regards,\n${clean}`; }
+	if (!clean) {
+		return "";
+	}
+	if (style === "regards") {
+		return `Regards,\n${clean}`;
+	}
 	return `Best, ${clean.split(" ")[0]}`;
 };
 

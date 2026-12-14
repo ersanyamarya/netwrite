@@ -11,7 +11,9 @@ type ChipOptions = {
 /** A small rounded button for quick actions (rewrite chips) or, with `pressed`, a toggle. */
 export const chip = ({ text, pressed, onClick, onToggle }: ChipOptions): HTMLButtonElement => {
 	const node = el("button", { type: "button", className: "nw-chip" }, [text]);
-	if (pressed !== undefined) { node.setAttribute("aria-pressed", String(pressed)); }
+	if (pressed !== undefined) {
+		node.setAttribute("aria-pressed", String(pressed));
+	}
 	node.addEventListener("click", (event) => {
 		if (node.hasAttribute("aria-pressed")) {
 			const next = node.getAttribute("aria-pressed") !== "true";

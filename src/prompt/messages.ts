@@ -1,4 +1,4 @@
-import type { MessagePromptOptions, Messages, } from "../lib";
+import type { MessagePromptOptions, Messages } from "../lib";
 import { normalizeWhitespace } from "../lib";
 import { asFencedBlock, buildExtraInstructionsBlock, buildToneBlock, joinSections } from "./prompt-utils";
 import { buildSystemBlock } from "./system-instructions";
@@ -27,8 +27,12 @@ const isSameName = (sender: string, name: string | undefined): name is string =>
 
 const resolveSenderLabel = (sender: string, options: MessagePromptOptions): string => {
 	const senderName = normalizeWhitespace(sender) || "Unknown";
-	if (isSameName(senderName, options.currentUserName)) { return "Me"; }
-	if (isSameName(senderName, options.recipientName)) { return options.recipientName; }
+	if (isSameName(senderName, options.currentUserName)) {
+		return "Me";
+	}
+	if (isSameName(senderName, options.recipientName)) {
+		return options.recipientName;
+	}
 	return senderName;
 };
 
@@ -41,7 +45,9 @@ const buildTaskBlock = (recipientName: string | undefined, senderName: string): 
 };
 
 const buildMessagesBlock = (messages: readonly { sender: string; text: string }[], options: MessagePromptOptions): string => {
-	if (messages.length === 0) { return joinSections(["## Conversation", "No earlier messages. Write an opening message."]); }
+	if (messages.length === 0) {
+		return joinSections(["## Conversation", "No earlier messages. Write an opening message."]);
+	}
 
 	const lines = messages.map((m) => `${resolveSenderLabel(m.sender, options)}: ${normalizeTextBlock(m.text)}`).join("\n\n");
 	return asFencedBlock("Conversation (oldest first)", lines);

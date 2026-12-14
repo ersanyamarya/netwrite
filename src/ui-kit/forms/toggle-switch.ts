@@ -21,7 +21,9 @@ export const toggleSwitch = ({ title, description, checked = false, onChange }: 
 	const knob = el("span", { className: "nw-switch__knob" });
 	const control = el("button", { type: "button", className: "nw-switch", role: "switch" }, [knob]);
 	control.setAttribute("aria-labelledby", titleEl.id);
-	if (descriptionEl) { control.setAttribute("aria-describedby", descriptionEl.id); }
+	if (descriptionEl) {
+		control.setAttribute("aria-describedby", descriptionEl.id);
+	}
 
 	const sync = () => control.setAttribute("aria-checked", String(on));
 	const setOn = (next: boolean) => {

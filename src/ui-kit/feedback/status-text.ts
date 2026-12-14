@@ -1,5 +1,5 @@
 import { el } from "../dom";
-import type { IconName, } from "../icons";
+import type { IconName } from "../icons";
 import { icon } from "../icons";
 
 export type StatusTone = "info" | "success" | "error";

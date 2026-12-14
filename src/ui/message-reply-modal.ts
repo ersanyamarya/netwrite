@@ -1,9 +1,7 @@
 import type { Formality, Intent, Length, Messages, Tone } from "../lib";
 import { ALLOWED_FORMALITIES, ALLOWED_INTENTS, ALLOWED_LENGTHS, ALLOWED_TONES, applySignature, normalizeWhitespace } from "../lib";
 import type { MessagePromptOptions } from "../prompt";
-import type {
-	SelectOption,
-} from "../ui-kit";
+import type { SelectOption } from "../ui-kit";
 import {
 	button,
 	dialogFooter,
@@ -85,7 +83,9 @@ const uniqueNames = (names: readonly string[]): readonly string[] => {
 	const seen = new Set<string>();
 	return names.filter((name) => {
 		const key = normalizeWhitespace(name);
-		if (!key || seen.has(key)) { return false; }
+		if (!key || seen.has(key)) {
+			return false;
+		}
 		seen.add(key);
 		return true;
 	});

@@ -15,7 +15,9 @@ export const destinationOf = (status: AiStatus | undefined): string | undefined 
 
 export const providerPicker = ({ status, setActive, onChanged, onFailed }: ProviderPickerOptions): Node | string => {
 	const providers = status?.providers ?? [];
-	if (providers.length < 2) { return `${status?.providerName} · ${status?.model}`; }
+	if (providers.length < 2) {
+		return `${status?.providerName} · ${status?.model}`;
+	}
 
 	const picker = select(
 		providers.map((p) => ({ value: p.id, label: `${p.name} · ${p.model}` })),

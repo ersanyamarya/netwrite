@@ -12,7 +12,9 @@ import { createVoiceSection } from "./voice-section";
 startPreferredTheme();
 
 const app = document.querySelector("#app");
-if (!app) { throw new Error("Netwrite options page: #app is missing."); }
+if (!app) {
+	throw new Error("Netwrite options page: #app is missing.");
+}
 
 const sections = [createProvidersSection(), createSignoffSection(), createVoiceSection()];
 
@@ -26,4 +28,6 @@ app.append(
 	...sections.map((section) => section.el)
 );
 
-for (const section of sections) { section.load(); }
+for (const section of sections) {
+	section.load();
+}

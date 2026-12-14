@@ -1,7 +1,7 @@
 /** "Your writing voice": up to five samples that are added to every prompt so generated text sounds like you. */
 import { formatVoiceSamples, loadVoiceSamples, MAX_VOICE_SAMPLE_LENGTH, MAX_VOICE_SAMPLES, parseVoiceSamples, saveVoiceSamples } from "../lib/voice-settings";
 import { button, confirmBar, el, field, textArea } from "../ui-kit";
-import type { Section, } from "./section";
+import type { Section } from "./section";
 import { card, sectionStatus } from "./section";
 
 export const createVoiceSection = (): Section => {
@@ -50,7 +50,9 @@ export const createVoiceSection = (): Section => {
 
 	// Clearing deletes saved text, so it asks first, inline, instead of a blocking browser prompt.
 	clear.addEventListener("click", () => {
-		if (confirmHost.firstChild) { return; }
+		if (confirmHost.firstChild) {
+			return;
+		}
 		const bar = confirmBar({
 			message: "Clear all your writing samples?",
 			confirmLabel: "Clear",

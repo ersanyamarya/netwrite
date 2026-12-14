@@ -106,18 +106,24 @@ export const openPopover = ({
 
 	const onPointerDown = (event: Event) => {
 		const target = event.target as Node;
-		if (!(panel.contains(target) || trigger.contains(target))) { close({ restoreFocus: false }); }
+		if (!(panel.contains(target) || trigger.contains(target))) {
+			close({ restoreFocus: false });
+		}
 	};
 	const onKeydown = (event: KeyboardEvent) => {
 		if (event.key === "Escape") {
-			if (!(panel.contains(event.target as Node) || trigger.contains(event.target as Node))) { return; }
+			if (!(panel.contains(event.target as Node) || trigger.contains(event.target as Node))) {
+				return;
+			}
 			event.preventDefault();
 			event.stopPropagation();
 			close();
 			return;
 		}
 		const step = MOVES[event.key];
-		if (!(step && panel.contains(event.target as Node))) { return; }
+		if (!(step && panel.contains(event.target as Node))) {
+			return;
+		}
 		const items = focusableIn(panel);
 		const index = items.indexOf(document.activeElement as HTMLElement);
 		const next = items[(index + step + items.length) % items.length];
@@ -128,7 +134,9 @@ export const openPopover = ({
 	};
 
 	function open() {
-		if (opened) { return; }
+		if (opened) {
+			return;
+		}
 		opened = true;
 		document.body.append(panel);
 		reposition();
@@ -142,7 +150,9 @@ export const openPopover = ({
 	}
 
 	function close({ restoreFocus: restore = true }: { restoreFocus?: boolean } = {}) {
-		if (!opened) { return; }
+		if (!opened) {
+			return;
+		}
 		opened = false;
 		panel.remove();
 		trigger.setAttribute("aria-expanded", "false");
@@ -150,7 +160,9 @@ export const openPopover = ({
 		document.removeEventListener("keydown", onKeydown, true);
 		window.removeEventListener("resize", reposition);
 		window.removeEventListener("scroll", reposition, true);
-		if (restore) { restoreFocus(trigger); }
+		if (restore) {
+			restoreFocus(trigger);
+		}
 		onClose?.();
 	}
 

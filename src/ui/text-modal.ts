@@ -40,5 +40,7 @@ export const createTextModal = (
 	});
 	openResultView({ flow, title, subtitle, generate, onBack, onInsert, maxChars, typicalWords });
 
-	if (generate) { getAiStatus().then((status) => flow.setAiStatus(status)); }
+	if (generate) {
+		getAiStatus().then((status) => flow.setAiStatus(status));
+	}
 };

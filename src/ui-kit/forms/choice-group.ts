@@ -27,7 +27,9 @@ export const splitVisible = <T extends string>(
 	visibleCount: number | undefined,
 	selected: T
 ): { visible: Choice<T>[]; more: Choice<T>[] } => {
-	if (visibleCount === undefined || options.length <= visibleCount) { return { visible: [...options], more: [] }; }
+	if (visibleCount === undefined || options.length <= visibleCount) {
+		return { visible: [...options], more: [] };
+	}
 	const first = options.slice(0, visibleCount);
 	const chosen = options.find((o) => o.value === selected);
 	const keep = chosen && !first.includes(chosen) ? [...first.slice(0, visibleCount - 1), chosen] : first;
@@ -80,25 +82,33 @@ const buildGroup = <T extends string>(
 	const getValue = (): T => ([...inputs].find(([, node]) => node.checked)?.[0] as T | undefined) ?? value;
 	const select = (next: T, focus: boolean) => {
 		const node = inputs.get(next);
-		if (!node || node.checked) { return; }
+		if (!node || node.checked) {
+			return;
+		}
 		if (!track.contains(labels.get(next) as Node)) {
 			track.append(...extras);
 			moreButton.remove();
 		}
 		node.checked = true;
-		if (focus) { node.focus(); }
+		if (focus) {
+			node.focus();
+		}
 		node.dispatchEvent(new Event("change", { bubbles: true }));
 	};
 
 	// Arrow keys move the choice and the focus together, wrapping at the ends.
 	root.addEventListener("keydown", (event) => {
 		const step = ARROWS[event.key];
-		if (!(step && event.target instanceof HTMLInputElement) || event.target.name !== name) { return; }
+		if (!(step && event.target instanceof HTMLInputElement) || event.target.name !== name) {
+			return;
+		}
 		event.preventDefault();
 		const order = [...track.querySelectorAll<HTMLInputElement>("input")];
 		const index = order.indexOf(event.target);
 		const next = order[(index + step + order.length) % order.length];
-		if (next) { select(next.value as T, true); }
+		if (next) {
+			select(next.value as T, true);
+		}
 	});
 
 	return { el: root, getValue, setValue: (next) => select(next, false) };

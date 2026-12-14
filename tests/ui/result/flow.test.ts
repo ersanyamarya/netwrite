@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { GenerateHandlers } from "../../../src/ui/result/flow";
-import { createResultFlow, } from "../../../src/ui/result/flow";
+import { createResultFlow } from "../../../src/ui/result/flow";
 
 /** A fake generation backend the test drives by hand. */
 const setup = (options: { hasBack?: boolean; originalPrompt?: string } = {}) => {
@@ -176,7 +176,9 @@ describe("failing, stopping, leaving", () => {
 	test("dispose aborts the request and silences listeners", () => {
 		const { flow, last } = setup();
 		let heard = 0;
-		flow.subscribe(() => { heard += 1; });
+		flow.subscribe(() => {
+			heard += 1;
+		});
 		flow.generate();
 		const before = heard;
 		flow.dispose();

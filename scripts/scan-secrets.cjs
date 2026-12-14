@@ -24,7 +24,9 @@ for (const file of files) {
 		continue;
 	}
 	for (const [label, pattern] of PATTERNS) {
-		if (pattern.test(text)) { hits.push(`${file}: ${label}`); }
+		if (pattern.test(text)) {
+			hits.push(`${file}: ${label}`);
+		}
 	}
 }
 
