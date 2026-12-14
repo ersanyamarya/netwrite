@@ -64,7 +64,14 @@ describe("providerPicker", () => {
 
 	test("when the extension doesn't answer it puts the choice back and reports the failure", async () => {
 		let failed = 0;
-		const picker = providerPicker({ status, setActive: async () => undefined, onChanged: () => undefined, onFailed: () => { failed += 1; } }) as HTMLSelectElement;
+		const picker = providerPicker({
+			status,
+			setActive: async () => undefined,
+			onChanged: () => undefined,
+			onFailed: () => {
+				failed += 1;
+			},
+		}) as HTMLSelectElement;
 		picker.value = "b";
 		picker.dispatchEvent(new Event("change"));
 		await new Promise((resolve) => setTimeout(resolve, 0));

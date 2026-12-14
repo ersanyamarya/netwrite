@@ -27,14 +27,18 @@ const stubChrome = () => {
 			onDisconnect: { addListener: () => undefined },
 			postMessage: () => {
 				const words = reply.split(AFTER_WHITESPACE);
-				for (const [i, text] of words.entries()) { setTimeout(() => emit(listeners, { type: "delta", text }), i); }
+				for (const [i, text] of words.entries()) {
+					setTimeout(() => emit(listeners, { type: "delta", text }), i);
+				}
 				setTimeout(() => emit(listeners, { type: "done" }), words.length + 1);
 			},
 			disconnect: () => undefined,
 		};
 	};
 	const emit = (listeners: ((event: unknown) => void)[], event: unknown) => {
-		for (const fn of listeners) { fn(event); }
+		for (const fn of listeners) {
+			fn(event);
+		}
 	};
 	Object.assign(globalThis, {
 		chrome: {

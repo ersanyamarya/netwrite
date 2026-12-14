@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ThemeName, } from "../../src/ui-kit/tokens";
+import type { ThemeName } from "../../src/ui-kit/tokens";
 import { colors, contrastRatio, scale, scaleToCssVariables, toCssVariables } from "../../src/ui-kit/tokens";
 
 const THEMES: ThemeName[] = ["light", "dark"];
@@ -67,19 +67,25 @@ describe("scales", () => {
 	});
 
 	test("spacing is a 4px scale", () => {
-		for (const size of Object.values(scale.space)) { expect(size % 4).toBe(0); }
+		for (const size of Object.values(scale.space)) {
+			expect(size % 4).toBe(0);
+		}
 	});
 });
 
 /** Reads `property: value;` pairs from the first CSS block that opens with `selector {`. */
 const readBlock = (css: string, selector: string): Record<string, string> => {
 	const start = css.indexOf(`${selector} {`);
-	if (start === -1) { throw new Error(`No block for ${selector}`); }
+	if (start === -1) {
+		throw new Error(`No block for ${selector}`);
+	}
 	const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
 	const out: Record<string, string> = {};
 	for (const declaration of body.split(";")) {
 		const [name, ...value] = declaration.split(":");
-		if (name?.trim().startsWith("--")) { out[name.trim()] = value.join(":").trim(); }
+		if (name?.trim().startsWith("--")) {
+			out[name.trim()] = value.join(":").trim();
+		}
 	}
 	return out;
 };

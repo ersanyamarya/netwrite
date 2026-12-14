@@ -152,12 +152,6 @@
 	justify-content: space-between;
 }
 
-.nw-modal__footer-row .nw-btn {
-	min-height: 40px;
-	font-weight: 600;
-	border-radius: var(--nw-radius-full);
-}
-
 /* --------------------------------------------------------------------------
    Checkbox (the size and reset that survive LinkedIn's own checkbox styles)
    -------------------------------------------------------------------------- */
@@ -171,10 +165,15 @@
 	margin: 0;
 	vertical-align: middle;
 	appearance: auto;
-	accent-color: var(--nw-link);
 	background: transparent;
 	border: 0;
 	opacity: 1;
+}
+
+@supports (accent-color: auto) {
+	.nw-root input.nw-checkbox {
+		accent-color: var(--nw-link);
+	}
 }
 
 .nw-root .nw-list__item input.nw-checkbox {
@@ -216,6 +215,12 @@
 .nw-btn:focus-visible {
 	outline: var(--nw-focus-width) solid var(--nw-focus);
 	outline-offset: var(--nw-focus-offset);
+}
+
+.nw-modal__footer-row .nw-btn {
+	min-height: 40px;
+	font-weight: 600;
+	border-radius: var(--nw-radius-full);
 }
 
 .nw-btn--primary {

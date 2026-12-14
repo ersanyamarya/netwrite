@@ -169,17 +169,22 @@
 		box-shadow 0.15s ease;
 }
 
+.nw-textarea {
+	min-height: 90px;
+}
+
+@supports (resize: vertical) {
+	.nw-textarea {
+		resize: vertical;
+	}
+}
+
 .nw-input:focus,
 .nw-textarea:focus,
 .nw-select:focus {
 	outline: var(--nw-focus-width) solid var(--nw-focus);
 	outline-offset: 0;
 	border-color: var(--nw-focus);
-}
-
-.nw-textarea {
-	min-height: 90px;
-	resize: vertical;
 }
 
 .nw-textarea[readonly] {

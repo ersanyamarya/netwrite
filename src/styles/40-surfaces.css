@@ -108,7 +108,7 @@
 	height: min(400px, 50vh);
 	padding: var(--nw-space-4) var(--nw-space-4);
 	overflow-y: auto;
-	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-family: SFMono-Regular, Menlo, monospace;
 	font-size: var(--nw-font-sm);
 	line-height: var(--nw-line-height);
 	color: var(--nw-text);
@@ -119,11 +119,22 @@
 	border-radius: var(--nw-radius-md);
 }
 
+@supports (font-family: ui-monospace) {
+	.nw-prompt-panel {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+}
+
 textarea.nw-prompt-panel {
 	display: block;
 	width: 100%;
 	margin: 0;
-	resize: vertical;
+}
+
+@supports (resize: vertical) {
+	textarea.nw-prompt-panel {
+		resize: vertical;
+	}
 }
 
 textarea.nw-prompt-panel:not([readonly]):focus {
@@ -136,6 +147,16 @@ textarea.nw-prompt-panel:not([readonly]):focus {
 	display: inline-flex;
 	gap: var(--nw-space-3);
 	align-items: baseline;
+}
+
+.nw-link {
+	padding: 0;
+	font: inherit;
+	color: var(--nw-link);
+	text-decoration: underline;
+	cursor: pointer;
+	background: none;
+	border: none;
 }
 
 .nw-field__meta .nw-link {
@@ -188,16 +209,6 @@ textarea.nw-prompt-panel:not([readonly]):focus {
 	background: var(--nw-bg);
 }
 
-.nw-link {
-	padding: 0;
-	font: inherit;
-	color: var(--nw-link);
-	text-decoration: underline;
-	cursor: pointer;
-	background: none;
-	border: none;
-}
-
 .nw-link:hover {
 	color: var(--nw-primary-hover);
 }
@@ -220,15 +231,15 @@ textarea.nw-prompt-panel:not([readonly]):focus {
 	border-radius: var(--nw-radius-full);
 }
 
-.nw-chip:hover:not(:disabled) {
-	background: var(--nw-primary-tint);
-	border-color: var(--nw-link);
-}
-
 .nw-chip:disabled {
 	color: var(--nw-text-muted);
 	cursor: default;
 	opacity: 0.6;
+}
+
+.nw-chip:hover:not(:disabled) {
+	background: var(--nw-primary-tint);
+	border-color: var(--nw-link);
 }
 
 .nw-checks {

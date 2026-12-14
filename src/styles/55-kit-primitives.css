@@ -59,11 +59,6 @@
 		color var(--nw-motion-fast) ease;
 }
 
-.nw-icon-btn:hover:not(:disabled) {
-	color: var(--nw-link);
-	background: var(--nw-primary-tint);
-}
-
 .nw-icon-btn:focus-visible {
 	outline: var(--nw-focus-width) solid var(--nw-focus);
 	outline-offset: var(--nw-focus-offset);
@@ -72,6 +67,11 @@
 .nw-icon-btn:disabled {
 	cursor: default;
 	opacity: 0.6;
+}
+
+.nw-icon-btn:hover:not(:disabled) {
+	color: var(--nw-link);
+	background: var(--nw-primary-tint);
 }
 
 .nw-icon-btn svg {

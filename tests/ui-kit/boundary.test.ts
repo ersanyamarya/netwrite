@@ -30,7 +30,9 @@ describe("src/ui-kit boundary", () => {
 		for (const file of kitFiles) {
 			for (const specifier of importsOf(readFileSync(file, "utf8"))) {
 				const inside = specifier.startsWith(".") && resolve(file, "..", specifier).startsWith(KIT);
-				if (!inside) { outside.push(`${relative(KIT, file)} imports "${specifier}"`); }
+				if (!inside) {
+					outside.push(`${relative(KIT, file)} imports "${specifier}"`);
+				}
 			}
 		}
 		expect(outside).toEqual([]);
@@ -40,8 +42,12 @@ describe("src/ui-kit boundary", () => {
 		const offenders: string[] = [];
 		for (const file of kitFiles) {
 			const code = readFileSync(file, "utf8").replace(BLOCK_COMMENT, "").replace(LINE_COMMENT, "");
-			if (CHROME_API.test(code)) { offenders.push(`${relative(KIT, file)} uses chrome.*`); }
-			if (code.includes("innerHTML")) { offenders.push(`${relative(KIT, file)} uses innerHTML`); }
+			if (CHROME_API.test(code)) {
+				offenders.push(`${relative(KIT, file)} uses chrome.*`);
+			}
+			if (code.includes("innerHTML")) {
+				offenders.push(`${relative(KIT, file)} uses innerHTML`);
+			}
 		}
 		expect(offenders).toEqual([]);
 	});

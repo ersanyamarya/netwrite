@@ -92,13 +92,12 @@ body {
 	width: 16px;
 	height: 16px;
 	margin: 0;
-	accent-color: var(--nw-link);
 }
 
-.nw-provider__radio:focus-visible,
-.nw-provider__body:focus-visible {
-	outline: var(--nw-focus-width) solid var(--nw-focus);
-	outline-offset: var(--nw-focus-offset);
+@supports (accent-color: auto) {
+	.nw-provider__radio {
+		accent-color: var(--nw-link);
+	}
 }
 
 .nw-provider__body {
@@ -114,6 +113,12 @@ body {
 	cursor: pointer;
 	background: none;
 	border: none;
+}
+
+.nw-provider__radio:focus-visible,
+.nw-provider__body:focus-visible {
+	outline: var(--nw-focus-width) solid var(--nw-focus);
+	outline-offset: var(--nw-focus-offset);
 }
 
 .nw-provider__name {
