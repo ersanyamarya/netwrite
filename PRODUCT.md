@@ -40,7 +40,7 @@ Private, bring-your-own-AI writing help. There is no Netwrite server, no account
 ## Brand Commitments
 
 - Name: Netwrite (renamed from LinkedIn Assist in 0.2.0). Netwrite is an independent project, not affiliated with or endorsed by LinkedIn; the UI and listing must not imply otherwise.
-- Existing assets: the logo at `public/logo.svg` and the store images in `store-assets/`.
+- Existing assets: the mark at `docs/brand/mark.svg` and the store images in `store-assets/`.
 - The user has chosen a distinct Netwrite identity over blending into LinkedIn's look. The specific visual direction is not yet decided.
 
 ## Evidence on Hand

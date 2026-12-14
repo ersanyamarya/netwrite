@@ -1,0 +1,6 @@
+<svg viewBox="12 14 104 104" xmlns="http://www.w3.org/2000/svg">
+	<title>Netwrite mark: a speech bubble with a lightbulb</title>
+	<path d="M24 16h80a12 12 0 0 1 12 12v56a12 12 0 0 1-12 12H72l-22 20v-20H24a12 12 0 0 1-12-12V28a12 12 0 0 1 12-12z" fill="#000000" />
+	<path d="M64 34a20 20 0 0 0-12 36v6h24v-6a20 20 0 0 0-12-36z" fill="#FF0000" />
+	<rect fill="#FF0000" height="5" rx="2.5" width="20" x="54" y="80" />
+</svg>

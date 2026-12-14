@@ -80,7 +80,7 @@ const generateReply = async (page: Page) => {
 	await page.waitForTimeout(250);
 };
 
-const logoDataUri = async () => `data:image/svg+xml;base64,${(await readFile("public/logo.svg")).toString("base64")}`;
+const logoDataUri = async () => `data:image/svg+xml;base64,${(await readFile("docs/brand/logo.svg")).toString("base64")}`;
 
 const badge = (logo: string, size: number) =>
 	`<div style="width:${size}px;height:${size}px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none"><img src="${logo}" width="${size * 0.68}" height="${size * 0.68}"></div>`;

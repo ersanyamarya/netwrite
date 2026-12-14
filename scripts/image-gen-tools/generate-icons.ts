@@ -2,7 +2,8 @@ import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const SOURCE = "public/logo.svg";
+// The brand tool draws docs/brand/logo.svg from docs/brand/mark.svg (bun run brand); run that first.
+const SOURCE = "docs/brand/logo.svg";
 const OUT_DIR = "public/icons";
 
 // Chrome extensions need PNG icons; SVG is not accepted.

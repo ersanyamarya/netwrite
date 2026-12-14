@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="public/logo.svg" alt="Netwrite logo" width="96" height="96">
+	<img src="docs/brand/logo.svg" alt="Netwrite logo" width="96" height="96">
 </p>
 
 <h1 align="center">Netwrite</h1>
@@ -114,7 +114,8 @@ Load `dist/` through **Load unpacked** as above. `bun run dev` rebuilds on every
 | `bun run package` | Builds and zips into `release/` |
 | `bun run release:prepare` | Bumps the version and drafts the changelog (see Releasing) |
 | `bun run release` | Checks, tags, and pushes a release (see Releasing) |
-| `bun run icons` | Regenerates the PNG icons from `public/logo.svg` |
+| `bun run brand` | Draws the logo, lockup and wordmark in `docs/brand/` from `docs/brand/mark.svg` (the one hand-made logo file) |
+| `bun run icons` | Regenerates the PNG icons in `public/icons/` from `docs/brand/logo.svg` (run `bun run brand` first) |
 | `bun run store-assets` | Regenerates the screenshots and promo images in `store-assets/` |
 
 ### Project structure
@@ -133,7 +134,7 @@ src/
 ├── styles/            # Ordered CSS partials, built into the extension's stylesheets
 └── crypto-key.ts      # AES-GCM encryption for the API token and samples
 
-public/                # manifest.json, options.html (a shell), logo.svg, icons/
+public/                # manifest.json, options.html (a shell), icons/
 scripts/               # Packaging, security checks, image generators
 store-assets/          # Screenshots and promo images
 tests/                 # Checks on the built extension
