@@ -6,15 +6,15 @@ The audit output lives in `security-audit/run-1/` (gitignored, local only). Star
 
 ## What changed
 
-| Area | Change | Where |
-|------|--------|-------|
-| API key at rest | Encrypted with AES-GCM (Web Crypto). The key is non-extractable and stored in the extension's IndexedDB. Keys saved as plain text are re-saved encrypted on the next load. | `src/crypto-key.ts`, `src/lib/ai-settings.ts` |
-| Voice samples | Content scripts no longer read `chrome.storage`. They ask the background worker over `voice-load` / `voice-save`. Only extension pages may save. Samples are stored encrypted. | `src/lib/voice-settings.ts`, `src/background/voice-store.ts`, `src/background/service-worker.ts` |
-| Base URL | `normalizeBaseUrl` rejects URLs with a username or password. | `src/lib/ai-settings.ts` |
-| CSP | Explicit `script-src 'self'; object-src 'self'` for extension pages. | `public/manifest.json` |
-| Dependencies | Exact versions only (no `^`, `~` or `latest`); `bun.lock` regenerated. | `package.json`, `bun.lock` |
-| Dev credentials | `.mcp.json` reads `${CONTEXT7_API_KEY}` and `${TAVILY_API_KEY}`. Real values go in `.env.local` (gitignored). | `.mcp.json` |
-| Build output | `--root .` stops Bun writing to `dist/_.._/`, which broke every path in the manifest. | `package.json` |
+| Area            | Change                                                                                                                                                                         | Where                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| API key at rest | Encrypted with AES-GCM (Web Crypto). The key is non-extractable and stored in the extension's IndexedDB. Keys saved as plain text are re-saved encrypted on the next load.     | `src/crypto-key.ts`, `src/lib/ai-settings.ts`                                                    |
+| Voice samples   | Content scripts no longer read `chrome.storage`. They ask the background worker over `voice-load` / `voice-save`. Only extension pages may save. Samples are stored encrypted. | `src/lib/voice-settings.ts`, `src/background/voice-store.ts`, `src/background/service-worker.ts` |
+| Base URL        | `normalizeBaseUrl` rejects URLs with a username or password.                                                                                                                   | `src/lib/ai-settings.ts`                                                                         |
+| CSP             | Explicit `script-src 'self'; object-src 'self'` for extension pages.                                                                                                           | `public/manifest.json`                                                                           |
+| Dependencies    | Exact versions only (no `^`, `~` or `latest`); `bun.lock` regenerated.                                                                                                         | `package.json`, `bun.lock`                                                                       |
+| Dev credentials | `.mcp.json` reads `${CONTEXT7_API_KEY}` and `${TAVILY_API_KEY}`. Real values go in `.env.local` (gitignored).                                                                  | `.mcp.json`                                                                                      |
+| Build output    | `--root .` stops Bun writing to `dist/_.._/`, which broke every path in the manifest.                                                                                          | `package.json`                                                                                   |
 
 ## Checklist
 
@@ -59,12 +59,12 @@ bunx tsc --noEmit    # type check
 
 `bun run security` runs these four, which you can also run on their own:
 
-| Script | Fails when |
-|--------|-----------|
+| Script                  | Fails when                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------- |
 | `bun run validate-lock` | a dependency uses a mutable version, or `bun.lock` doesn't match `package.json` |
-| `bun run verify-lock` | `bun install --frozen-lockfile` fails |
-| `bun run check-csp` | the manifest has no strict `extension_pages` CSP |
-| `bun run scan-secrets` | a tracked file contains something that looks like an API key |
+| `bun run verify-lock`   | `bun install --frozen-lockfile` fails                                           |
+| `bun run check-csp`     | the manifest has no strict `extension_pages` CSP                                |
+| `bun run scan-secrets`  | a tracked file contains something that looks like an API key                    |
 
 ## Run the regression test
 

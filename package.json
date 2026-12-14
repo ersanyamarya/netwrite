@@ -1,39 +1,43 @@
 {
   "name": "netwrite",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
-  "license": "MIT",
-  "author": "Sanyam Arya",
+  "homepage": "https://github.com/ersanyamarya/netwrite#readme",
+  "bugs": {
+    "url": "https://github.com/ersanyamarya/netwrite/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ersanyamarya/netwrite.git"
   },
-  "bugs": {
-    "url": "https://github.com/ersanyamarya/netwrite/issues"
-  },
-  "homepage": "https://github.com/ersanyamarya/netwrite#readme",
+  "license": "MIT",
+  "author": "Sanyam Arya",
+  "type": "module",
+  "module": "index.ts",
   "scripts": {
-    "clean": "rm -rf dist",
-    "package": "bun run build && node scripts/package-extension.cjs",
-    "release:prepare": "node scripts/release.cjs prepare",
-    "release": "node scripts/release.cjs",
-    "copy": "cp -r public/** dist/",
+    "brand": "node tools/image-gen-tools/brand.ts",
     "build": "bun run clean && mkdir dist && bun run copy && bun run build:css && bun build --target browser --format iife --root . src/content-scripts/editable-text-area.ts src/content-scripts/profile.ts src/content-scripts/job-description.ts src/background/service-worker.ts src/options/options.ts --outdir dist",
+    "build:css": "node scripts/build-css.cjs",
+    "check-csp": "node scripts/check-manifest-csp.cjs",
+    "clean": "rm -rf dist",
+    "copy": "cp -r public/** dist/",
     "copy:watch": "chokidar \"public/**\" -c \"bun run copy\"",
+    "css:watch": "chokidar \"src/styles/**\" -c \"bun run build:css\"",
     "dev": "concurrently \"bun run build --watch\" \"bun run copy:watch\" \"bun run css:watch\"",
     "format": "ultracite fix",
-    "typecheck": "tsc --noEmit",
     "icons": "bun scripts/image-gen-tools/generate-icons.ts",
-    "store-assets": "bun scripts/image-gen-tools/generate-store-assets.ts",
-    "validate-lock": "node scripts/validate-lock.cjs",
-    "verify-lock": "node scripts/verify-lock.cjs",
-    "check-csp": "node scripts/check-manifest-csp.cjs",
+    "package": "bun run build && node scripts/package-extension.cjs",
+    "release": "node scripts/release.cjs",
+    "release:prepare": "node scripts/release.cjs prepare",
     "scan-secrets": "node scripts/scan-secrets.cjs",
     "security": "bun run validate-lock && bun run verify-lock && bun run check-csp && bun run scan-secrets",
-    "build:css": "node scripts/build-css.cjs",
-    "css:watch": "chokidar \"src/styles/**\" -c \"bun run build:css\"",
-    "brand": "node tools/image-gen-tools/brand.ts"
+    "store-assets": "bun scripts/image-gen-tools/generate-store-assets.ts",
+    "typecheck": "tsc --noEmit",
+    "validate-lock": "node scripts/validate-lock.cjs",
+    "verify-lock": "node scripts/verify-lock.cjs"
+  },
+  "dependencies": {
+    "openai": "7.74.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
@@ -48,9 +52,5 @@
     "sharp": "0.35.6",
     "typescript": "5.9.3",
     "ultracite": "8.3.2"
-  },
-  "dependencies": {
-    "openai": "7.74.0",
-    "zod": "4.6.7"
   }
 }

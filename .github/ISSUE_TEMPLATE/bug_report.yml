@@ -1,6 +1,6 @@
 name: Bug report
 description: Something doesn't work, or stopped working after a LinkedIn change
-labels: ["bug"]
+labels: [ "bug" ]
 body:
   - type: markdown
     attributes:

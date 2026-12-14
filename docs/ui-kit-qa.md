@@ -6,13 +6,13 @@ The refactor in [`ui-kit-plan.md`](ui-kit-plan.md) was built and tested without 
 
 Run from the repository root. All of these pass at the end of Phase 13.
 
-| Command | Proves |
-|---|---|
-| `bun run build` | Five bundles only (`dist/src/{background,content-scripts,options}/…`), `dist/styles.css` and `dist/options.css` built from partials |
-| `bun test` | 240+ tests: kit components, dialog and popover behaviour, result flow and view, the four form dialogs, options sections, token contrast and CSS mirror, dead-CSS and CSS-syntax checks, no private text in the console, the built extension |
-| `bun run typecheck` | `tsc --noEmit` over `src/` and `tests/` |
-| `bunx biome check .` | Lint and format |
-| `bun run security` | Lockfile, manifest CSP, secret scan |
+| Command              | Proves                                                                                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run build`      | Five bundles only (`dist/src/{background,content-scripts,options}/…`), `dist/styles.css` and `dist/options.css` built from partials                                                                                                         |
+| `bun test`           | 240+ tests: kit components, dialog and popover behaviour, result flow and view, the four form dialogs, options sections, token contrast and CSS mirror, dead-CSS and CSS-syntax checks, no private text in the console, the built extension |
+| `bun run typecheck`  | `tsc --noEmit` over `src/` and `tests/`                                                                                                                                                                                                     |
+| `bunx biome check .` | Lint and format                                                                                                                                                                                                                             |
+| `bun run security`   | Lockfile, manifest CSP, secret scan                                                                                                                                                                                                         |
 
 What these cannot show, and the checklist below covers: that LinkedIn's real markup is still read correctly, that the dark theme is detected on a live page, that the signed-in name can be read, and how it all looks and feels.
 
@@ -22,42 +22,42 @@ Source: `.impeccable/critique/2026-12-12T14-16-28Z__src-ui.md` (23/40) and the t
 
 ### Priority issues
 
-| Finding | Status | Where | How it is checked |
-|---|---|---|---|
-| **P0** Presets signed with the author's name | **Fixed** | `src/ui/message-reply-modal.ts:46-47` (tokens), `src/lib/signature.ts:22,30`, name from options or the signed-in LinkedIn user | `tests/lib/signature.test.ts`, `tests/ui/message-reply-modal.test.ts`, `tests/ui/quick-replies-panel.test.ts` (no name gives no signature and never "Sanyam"). The signed-in-name selector is unverified live: manual step B-4 |
-| **P0** Modals had no dialog semantics, focus trap or focus return | **Fixed** | `src/ui-kit/overlay/dialog.ts:57-77`, `src/ui-kit/overlay/focus.ts:33` | `tests/ui-kit/dialog.test.ts` (role, aria-modal, labelledby and describedby, Tab wrap both ways, focus return, Escape only from inside, discard bar, single dialog) |
-| **P1** Too many choices at once | **Partly fixed** | Tones 4 + "More tones" (`src/ui/compose-fields.ts:13`), presets 4 + "More" (`src/ui/quick-replies-panel.ts:18`, `src/ui/message-reply-modal.ts:196`), message formality, call-to-action and extras behind "More options" | `tests/ui/compose-dialogs.test.ts`, `tests/ui/message-reply-modal.test.ts`. Every decision now shows at most four options. The comment form still shows all its blocks at once: deferred with the "Generate first" flow decision |
-| **P1** Token drift (8 font sizes, 10 radii, ~15 colours, `!important`) | **Fixed** | `src/ui-kit/tokens.ts`, `src/styles/00-tokens.css`, `src/styles/10-reset.css` | `tests/ui-kit/tokens.test.ts` (CSS mirrors tokens), `rg "#[0-9a-f]{3,6}" src/styles` matches only the tokens file, `rg "!important" src/styles` is empty |
-| **P1** Input borders at 1.54:1 | **Fixed** | `src/ui-kit/tokens.ts:61` (light `#77839f`), `:84` (dark) | `tests/ui-kit/tokens.test.ts`: borders, icons and focus ring are at least 3:1 on paper and muted surfaces in both themes |
-| **P1** No dark mode | **Fixed in code, unverified live** | `src/lib/host-theme.ts:55`, dark tokens `src/ui-kit/tokens.ts:77` | `tests/lib/host-theme.test.ts` (marker class, body background, fallback). The LinkedIn selector is a best guess: manual step A-1 |
-| **P1** Job button shows raw JSON | **Deferred** | `src/content-scripts/job-description.ts:82` | Out of scope in the plan. The window is now a read-only text area in the kit dialog with Copy. Follow-up F-1 |
-| **P1** Lime border on post text | **Fixed** | Rule and class removed | `rg "99cc00" src public` is empty |
+| Finding                                                                | Status                             | Where                                                                                                                                                                                                                    | How it is checked                                                                                                                                                                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P0** Presets signed with the author's name                           | **Fixed**                          | `src/ui/message-reply-modal.ts:46-47` (tokens), `src/lib/signature.ts:22,30`, name from options or the signed-in LinkedIn user                                                                                           | `tests/lib/signature.test.ts`, `tests/ui/message-reply-modal.test.ts`, `tests/ui/quick-replies-panel.test.ts` (no name gives no signature and never "Sanyam"). The signed-in-name selector is unverified live: manual step B-4   |
+| **P0** Modals had no dialog semantics, focus trap or focus return      | **Fixed**                          | `src/ui-kit/overlay/dialog.ts:57-77`, `src/ui-kit/overlay/focus.ts:33`                                                                                                                                                   | `tests/ui-kit/dialog.test.ts` (role, aria-modal, labelledby and describedby, Tab wrap both ways, focus return, Escape only from inside, discard bar, single dialog)                                                              |
+| **P1** Too many choices at once                                        | **Partly fixed**                   | Tones 4 + "More tones" (`src/ui/compose-fields.ts:13`), presets 4 + "More" (`src/ui/quick-replies-panel.ts:18`, `src/ui/message-reply-modal.ts:196`), message formality, call-to-action and extras behind "More options" | `tests/ui/compose-dialogs.test.ts`, `tests/ui/message-reply-modal.test.ts`. Every decision now shows at most four options. The comment form still shows all its blocks at once: deferred with the "Generate first" flow decision |
+| **P1** Token drift (8 font sizes, 10 radii, ~15 colours, `!important`) | **Fixed**                          | `src/ui-kit/tokens.ts`, `src/styles/00-tokens.css`, `src/styles/10-reset.css`                                                                                                                                            | `tests/ui-kit/tokens.test.ts` (CSS mirrors tokens), `rg "#[0-9a-f]{3,6}" src/styles` matches only the tokens file, `rg "!important" src/styles` is empty                                                                         |
+| **P1** Input borders at 1.54:1                                         | **Fixed**                          | `src/ui-kit/tokens.ts:61` (light `#77839f`), `:84` (dark)                                                                                                                                                                | `tests/ui-kit/tokens.test.ts`: borders, icons and focus ring are at least 3:1 on paper and muted surfaces in both themes                                                                                                         |
+| **P1** No dark mode                                                    | **Fixed in code, unverified live** | `src/lib/host-theme.ts:55`, dark tokens `src/ui-kit/tokens.ts:77`                                                                                                                                                        | `tests/lib/host-theme.test.ts` (marker class, body background, fallback). The LinkedIn selector is a best guess: manual step A-1                                                                                                 |
+| **P1** Job button shows raw JSON                                       | **Deferred**                       | `src/content-scripts/job-description.ts:82`                                                                                                                                                                              | Out of scope in the plan. The window is now a read-only text area in the kit dialog with Copy. Follow-up F-1                                                                                                                     |
+| **P1** Lime border on post text                                        | **Fixed**                          | Rule and class removed                                                                                                                                                                                                   | `rg "99cc00" src public` is empty                                                                                                                                                                                                |
 
 ### Other findings
 
-| Finding | Status | Where or why |
-|---|---|---|
-| Private text printed to the console | **Fixed** (found while writing this file) | `src/content-scripts/editable-text-area.ts`, `profile.ts`. `tests/content-scripts/no-private-logging.test.ts` fails on any `console.log` or a warning that carries post, message or profile text |
-| `window.confirm` in modals and options | **Fixed** | `rg "window.confirm" src` is empty. Dialog discard bar and `confirmBar` (`src/ui-kit/feedback/confirm-bar.ts`) |
-| Edits lost on Escape or backdrop click | **Fixed** | `isDirty` on the form dialogs; a press that starts inside and ends on the backdrop no longer closes |
-| Two dialogs stacking on a double click | **Fixed** | `src/ui-kit/overlay/dialog.ts` returns the mounted dialog |
-| Escape on LinkedIn's own popups closed Netwrite | **Fixed** | Escape is handled on the dialog element only |
-| Focus yanked out of the prompt box when the provider status arrived | **Fixed** | `src/ui/result/view.ts` `keepFocus`; `tests/ui/result/view.test.ts` |
-| Streaming had no live region | **Fixed** | `src/ui/result/view.ts:72,220` (`aria-live="polite"`, `aria-busy`) |
-| Copy failure was silent | **Fixed** | Status line says "Couldn't copy…" |
-| Errors vanished after 6 seconds, even for keyboard users | **Fixed** | `src/ui-kit/feedback/notice.ts:34` (errors persist; pause on hover and focus) |
-| Labels not tied to inputs | **Fixed** | `src/ui-kit/forms/field.ts`; tests assert every `label[for]` resolves |
-| Fact-check switch claimed the AI "checks the topic online" | **Fixed** | Now "Asks the AI to double-check claims…" |
-| Footer hint "Opens the prompt, ready to copy" with a provider set | **Fixed** | "You can edit the prompt before you use it." |
-| Disabled "(none)" select in one-person threads | **Fixed** | Only "Replying to" is shown |
-| "Qualify lead" jargon | **Fixed** | Shown as "Check if it's a fit" |
-| Idea button unlabelled, label promised generation | **Partly fixed** | First button on a page shows "Draft" (`src/ui/idea-button.ts:16`); labels no longer promise generation. Hover title remains the only help afterwards |
-| Rewrite overwrote the previous answer | **Partly fixed** | A failed or stopped rewrite keeps the earlier answer (`src/ui/result/flow.ts:70`); there is still no version history. F-2 |
-| No onboarding, options page opens with "Optional." | **Deferred** | F-3 |
-| Three unthrottled `MutationObserver`s scanning the whole page | **Deferred** | Not in scope. F-4 |
-| Connection note asks the plan (200 or 300) every time | **Deferred** | F-5 |
-| Profile read scrolls the page with only a disabled button as feedback | **Deferred** | F-6 |
-| "Generate" as the primary path over copy-prompt | **Deferred by decision** | Decided after the library |
+| Finding                                                               | Status                                    | Where or why                                                                                                                                                                                     |
+| --------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Private text printed to the console                                   | **Fixed** (found while writing this file) | `src/content-scripts/editable-text-area.ts`, `profile.ts`. `tests/content-scripts/no-private-logging.test.ts` fails on any `console.log` or a warning that carries post, message or profile text |
+| `window.confirm` in modals and options                                | **Fixed**                                 | `rg "window.confirm" src` is empty. Dialog discard bar and `confirmBar` (`src/ui-kit/feedback/confirm-bar.ts`)                                                                                   |
+| Edits lost on Escape or backdrop click                                | **Fixed**                                 | `isDirty` on the form dialogs; a press that starts inside and ends on the backdrop no longer closes                                                                                              |
+| Two dialogs stacking on a double click                                | **Fixed**                                 | `src/ui-kit/overlay/dialog.ts` returns the mounted dialog                                                                                                                                        |
+| Escape on LinkedIn's own popups closed Netwrite                       | **Fixed**                                 | Escape is handled on the dialog element only                                                                                                                                                     |
+| Focus yanked out of the prompt box when the provider status arrived   | **Fixed**                                 | `src/ui/result/view.ts` `keepFocus`; `tests/ui/result/view.test.ts`                                                                                                                              |
+| Streaming had no live region                                          | **Fixed**                                 | `src/ui/result/view.ts:72,220` (`aria-live="polite"`, `aria-busy`)                                                                                                                               |
+| Copy failure was silent                                               | **Fixed**                                 | Status line says "Couldn't copy…"                                                                                                                                                                |
+| Errors vanished after 6 seconds, even for keyboard users              | **Fixed**                                 | `src/ui-kit/feedback/notice.ts:34` (errors persist; pause on hover and focus)                                                                                                                    |
+| Labels not tied to inputs                                             | **Fixed**                                 | `src/ui-kit/forms/field.ts`; tests assert every `label[for]` resolves                                                                                                                            |
+| Fact-check switch claimed the AI "checks the topic online"            | **Fixed**                                 | Now "Asks the AI to double-check claims…"                                                                                                                                                        |
+| Footer hint "Opens the prompt, ready to copy" with a provider set     | **Fixed**                                 | "You can edit the prompt before you use it."                                                                                                                                                     |
+| Disabled "(none)" select in one-person threads                        | **Fixed**                                 | Only "Replying to" is shown                                                                                                                                                                      |
+| "Qualify lead" jargon                                                 | **Fixed**                                 | Shown as "Check if it's a fit"                                                                                                                                                                   |
+| Idea button unlabelled, label promised generation                     | **Partly fixed**                          | First button on a page shows "Draft" (`src/ui/idea-button.ts:16`); labels no longer promise generation. Hover title remains the only help afterwards                                             |
+| Rewrite overwrote the previous answer                                 | **Partly fixed**                          | A failed or stopped rewrite keeps the earlier answer (`src/ui/result/flow.ts:70`); there is still no version history. F-2                                                                        |
+| No onboarding, options page opens with "Optional."                    | **Deferred**                              | F-3                                                                                                                                                                                              |
+| Three unthrottled `MutationObserver`s scanning the whole page         | **Deferred**                              | Not in scope. F-4                                                                                                                                                                                |
+| Connection note asks the plan (200 or 300) every time                 | **Deferred**                              | F-5                                                                                                                                                                                              |
+| Profile read scrolls the page with only a disabled button as feedback | **Deferred**                              | F-6                                                                                                                                                                                              |
+| "Generate" as the primary path over copy-prompt                       | **Deferred by decision**                  | Decided after the library                                                                                                                                                                        |
 
 ## 3. Manual QA on linkedin.com
 
@@ -141,13 +141,13 @@ These are best guesses, flagged in the plan's decisions log. Each fails safe (no
 
 ## 6. Follow-ups
 
-| # | Follow-up |
-|---|---|
-| F-1 | Format the job details instead of showing raw JSON |
-| F-2 | Keep a history of rewrites so a bad one can be undone |
-| F-3 | First-run explanation, and a clearer opening on the options page |
-| F-4 | Throttle the page observers and scan only added nodes |
-| F-5 | Remember the connection-note limit (200 or 300) |
-| F-6 | Show a visible "Reading profile…" state while the page scrolls |
-| F-7 | If the dark theme is not detected, record LinkedIn's marker and add it to `src/lib/host-theme.ts` |
+| #   | Follow-up                                                                                                 |
+| --- | --------------------------------------------------------------------------------------------------------- |
+| F-1 | Format the job details instead of showing raw JSON                                                        |
+| F-2 | Keep a history of rewrites so a bad one can be undone                                                     |
+| F-3 | First-run explanation, and a clearer opening on the options page                                          |
+| F-4 | Throttle the page observers and scan only added nodes                                                     |
+| F-5 | Remember the connection-note limit (200 or 300)                                                           |
+| F-6 | Show a visible "Reading profile…" state while the page scrolls                                            |
+| F-7 | If the dark theme is not detected, record LinkedIn's marker and add it to `src/lib/host-theme.ts`         |
 | F-8 | Decide the "Generate first" flow now that the kit exists; fold the comment form's blocks behind "Options" |

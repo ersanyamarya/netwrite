@@ -5,6 +5,9 @@
     "includes": [
       // The gentlemans-stack brand tool, synced as is (node scripts/sync-from-stack.mjs --check shows drift), formatted by the stack's own settings.
       "!tools/image-gen-tools",
+      "!scripts/sync-from-stack.mjs",
+      "!scripts/lib/help.mjs",
+      "!stack-sync.lock.json",
       // `bun run brand --check` compares the exact text of the files it draws from docs/brand/mark.svg.
       "!docs/brand/lockup.svg",
       "!docs/brand/logo.svg",

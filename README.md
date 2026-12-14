@@ -11,7 +11,9 @@
 
 <p align="center">
 	<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4338ca.svg"></a>
-	<a href="https://github.com/ersanyamarya/netwrite/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ersanyamarya/netwrite/actions/workflows/ci.yml/badge.svg"></a>
+	<a href="https://github.com/ersanyamarya/netwrite/actions/workflows/ci.yml"
+		><img alt="CI" src="https://github.com/ersanyamarya/netwrite/actions/workflows/ci.yml/badge.svg"></a
+	>
 </p>
 
 <table>
@@ -104,19 +106,19 @@ bun run dev
 
 Load `dist/` through **Load unpacked** as above. `bun run dev` rebuilds on every change, so reload the extension and refresh LinkedIn after an edit.
 
-| Command | What it does |
-|---|---|
-| `bun run build` | Clean build into `dist/` |
-| `bun test` | Unit tests, plus checks on the built extension (build first) |
-| `bun run typecheck` | Type-checks `src/` and `tests/` |
-| `bun run format` | Fixes style with Ultracite (Biome) |
-| `bun run security` | Lockfile, manifest CSP, and secret checks |
-| `bun run package` | Builds and zips into `release/` |
-| `bun run release:prepare` | Bumps the version and drafts the changelog (see Releasing) |
-| `bun run release` | Checks, tags, and pushes a release (see Releasing) |
-| `bun run brand` | Draws the logo, lockup and wordmark in `docs/brand/` from `docs/brand/mark.svg` (the one hand-made logo file) |
-| `bun run icons` | Regenerates the PNG icons in `public/icons/` from `docs/brand/logo.svg` (run `bun run brand` first) |
-| `bun run store-assets` | Regenerates the screenshots and promo images in `store-assets/` |
+| Command                   | What it does                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `bun run build`           | Clean build into `dist/`                                                                                      |
+| `bun test`                | Unit tests, plus checks on the built extension (build first)                                                  |
+| `bun run typecheck`       | Type-checks `src/` and `tests/`                                                                               |
+| `bun run format`          | Fixes style with Ultracite (Biome)                                                                            |
+| `bun run security`        | Lockfile, manifest CSP, and secret checks                                                                     |
+| `bun run package`         | Builds and zips into `release/`                                                                               |
+| `bun run release:prepare` | Bumps the version and drafts the changelog (see Releasing)                                                    |
+| `bun run release`         | Checks, tags, and pushes a release (see Releasing)                                                            |
+| `bun run brand`           | Draws the logo, lockup and wordmark in `docs/brand/` from `docs/brand/mark.svg` (the one hand-made logo file) |
+| `bun run icons`           | Regenerates the PNG icons in `public/icons/` from `docs/brand/logo.svg` (run `bun run brand` first)           |
+| `bun run store-assets`    | Regenerates the screenshots and promo images in `store-assets/`                                               |
 
 ### Project structure
 
