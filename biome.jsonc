@@ -24,36 +24,13 @@
   },
   "linter": {
     "rules": {
-      "suspicious": {
-        "noEmptyBlockStatements": "off",
-        "noAlert": "off"
-      },
-      "performance": {
-        "noBarrelFile": "off"
-      },
       "style": {
-        "noMagicNumbers": "off",
-        "useNamingConvention": "off",
-        "useBlockStatements": "off",
+        // Object shapes are `type`, not `interface` (the same retune the gentlemans-stack shared config makes).
         "useConsistentTypeDefinitions": {
-          "level": "warn",
-          "options": {
-            "style": "type"
-          }
+          "level": "error",
+          "options": { "style": "type" }
         }
       }
     }
-  },
-  "assist": {
-    "actions": {
-      "source": {
-        "useSortedKeys": "off",
-        "useSortedAttributes": "on",
-        "organizeImports": "on",
-        "useSortedProperties": "on"
-      },
-      "recommended": true
-    },
-    "enabled": true
   }
 }
