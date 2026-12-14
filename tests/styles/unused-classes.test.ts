@@ -49,8 +49,8 @@ describe("stylesheet syntax", () => {
 		for (const file of files) {
 			let depth = 0;
 			for (const char of readFileSync(file, "utf8").replace(BLOCK_COMMENT, "")) {
-				if (char === "{") { depth++; }
-				if (char === "}") { depth--; }
+				if (char === "{") { depth += 1; }
+				if (char === "}") { depth -= 1; }
 				expect(depth).toBeGreaterThanOrEqual(0);
 			}
 			expect(depth).toBe(0);

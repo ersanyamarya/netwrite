@@ -55,7 +55,10 @@ const installChrome = () => {
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 const flush = async () => {
-	for (let i = 0; i < 5; i++) { await tick(); }
+	for (let i = 0; i < 5; i += 1) {
+		// biome-ignore lint/performance/noAwaitInLoops: the ticks must run one after another to let pending work settle.
+		await tick();
+	}
 };
 
 beforeEach(() => {

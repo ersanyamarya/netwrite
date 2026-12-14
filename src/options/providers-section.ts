@@ -330,7 +330,10 @@ export const createProvidersSection = (): Section => {
 		});
 		// Give back access to the server unless another provider shares it.
 		const origin = originPattern(target.baseUrl);
-		if (!state.providers.some((p) => originPattern(p.baseUrl) === origin)) { await chrome.permissions.remove({ origins: [origin] }).catch(() => {}); }
+		if (!state.providers.some((p) => originPattern(p.baseUrl) === origin)) { await chrome.permissions.remove({ origins: [origin] }).catch(() => {
+			// Revoking is best effort.
+		});
+	}
 
 		editProvider(activeProvider(state)?.id);
 		status.set(`Removed ${target.name}.`);

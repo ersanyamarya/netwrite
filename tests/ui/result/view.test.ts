@@ -56,7 +56,7 @@ describe("without a provider", () => {
 	test("is a labelled dialog: the prompt, counts, Copy as the one primary button, and a liner that says nothing leaves", () => {
 		const { dialog, find } = setup();
 		const box = dialog();
-		expect(document.getElementById(box.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Your prompt is ready");
+		expect(document.querySelector(`[id="${box.getAttribute("aria-labelledby") ?? ""}"]`)?.textContent).toBe("Your prompt is ready");
 		expect(box.querySelector<HTMLTextAreaElement>("textarea")?.value).toBe("THE PROMPT");
 		expect(box.textContent).toContain("2 words · 10 characters");
 		expect(find("Copy prompt")?.classList.contains("nw-btn--primary")).toBe(true);
@@ -237,7 +237,7 @@ describe("generating", () => {
 describe("going back", () => {
 	test("with nothing edited, Back closes and reopens the form straight away", () => {
 		let reopened = 0;
-		const { find } = setup({ onBack: () => reopened++ });
+		const { find } = setup({ onBack: () => { reopened += 1; } });
 		find("Back")?.click();
 		expect(reopened).toBe(1);
 		expect(document.querySelector('[role="dialog"]')).toBeNull();
@@ -245,7 +245,7 @@ describe("going back", () => {
 
 	test("with an edited prompt, Back asks in the dialog (not a browser prompt) and only Discard goes back", () => {
 		let reopened = 0;
-		const { dialog, find } = setup({ onBack: () => reopened++ });
+		const { dialog, find } = setup({ onBack: () => { reopened += 1; } });
 		const text = dialog().querySelector("textarea") as HTMLTextAreaElement;
 		text.value = "edited";
 		text.dispatchEvent(new Event("input", { bubbles: true }));

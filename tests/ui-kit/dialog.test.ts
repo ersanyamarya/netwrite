@@ -31,8 +31,8 @@ describe("semantics", () => {
 		const dialog = open();
 		expect(dialog.box.getAttribute("role")).toBe("dialog");
 		expect(dialog.box.getAttribute("aria-modal")).toBe("true");
-		expect(document.getElementById(dialog.box.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Reply");
-		expect(document.getElementById(dialog.box.getAttribute("aria-describedby") ?? "")?.textContent).toBe("Write a reply");
+		expect(document.querySelector(`[id="${dialog.box.getAttribute("aria-labelledby") ?? ""}"]`)?.textContent).toBe("Reply");
+		expect(document.querySelector(`[id="${dialog.box.getAttribute("aria-describedby") ?? ""}"]`)?.textContent).toBe("Write a reply");
 	});
 
 	test("the backdrop carries nw-root so the tokens and reset apply", () => {
@@ -117,7 +117,7 @@ describe("focus", () => {
 describe("closing", () => {
 	test("Escape inside the dialog closes it, once, and calls onClose", () => {
 		let closes = 0;
-		const dialog = open({ onClose: () => closes++ });
+		const dialog = open({ onClose: () => { closes += 1; } });
 		const event = press(document.activeElement as Element, "Escape");
 		expect(event.defaultPrevented).toBe(true);
 		expect(dialog.el.isConnected).toBe(false);
@@ -238,7 +238,7 @@ describe("dialogForm and dialogFooter", () => {
 		let submitted = 0;
 		const form = dialogForm([input()], (event) => {
 			event.preventDefault();
-			submitted++;
+			submitted += 1;
 		});
 		const submit = button({ text: "Send", type: "submit", form: form.id });
 		expect(submit.getAttribute("form")).toBe(form.id);
@@ -259,7 +259,7 @@ describe("confirmThen", () => {
 	test("runs the action at once when nothing is unsaved", () => {
 		const dialog = open({ isDirty: () => false });
 		let ran = 0;
-		dialog.confirmThen(() => ran++);
+		dialog.confirmThen(() => { ran += 1; });
 		expect(ran).toBe(1);
 		expect(dialog.el.isConnected).toBe(true);
 	});
@@ -269,13 +269,13 @@ describe("confirmThen", () => {
 		const buttons = () => [...dialog.box.querySelectorAll<HTMLButtonElement>(".nw-confirm button")];
 		let ran = 0;
 
-		dialog.confirmThen(() => ran++);
+		dialog.confirmThen(() => { ran += 1; });
 		expect(ran).toBe(0);
 		(buttons()[0] as HTMLButtonElement).click();
 		expect(ran).toBe(0);
 		expect(buttons()).toHaveLength(0);
 
-		dialog.confirmThen(() => ran++);
+		dialog.confirmThen(() => { ran += 1; });
 		(buttons()[1] as HTMLButtonElement).click();
 		expect(ran).toBe(1);
 		expect(dialog.el.isConnected).toBe(true);

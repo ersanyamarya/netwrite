@@ -33,7 +33,7 @@ export const firstFieldIn = (root: HTMLElement): HTMLElement | undefined =>
 export const trapTab = (event: KeyboardEvent, root: HTMLElement): boolean => {
 	if (event.key !== "Tab") { return false; }
 	const items = focusableIn(root);
-	const first = items[0];
+	const [first] = items;
 	const last = items.at(-1);
 	if (!(first && last)) {
 		event.preventDefault();

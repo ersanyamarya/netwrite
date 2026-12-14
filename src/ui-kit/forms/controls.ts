@@ -53,7 +53,7 @@ export const textArea = ({ value = "", placeholder = "", readonly = false, rows,
 export const charCounter = (target: HTMLTextAreaElement | HTMLInputElement, maxChars: number): HTMLElement => {
 	const counter = el("small", { className: "nw-counter" });
 	const sync = () => {
-		const length = target.value.length;
+		const { length } = target.value;
 		const over = length > maxChars;
 		counter.textContent = over ? `${length - maxChars} over the ${maxChars} limit` : `${length} / ${maxChars}`;
 		counter.dataset.over = String(over);

@@ -176,7 +176,7 @@ describe("failing, stopping, leaving", () => {
 	test("dispose aborts the request and silences listeners", () => {
 		const { flow, last } = setup();
 		let heard = 0;
-		flow.subscribe(() => heard++);
+		flow.subscribe(() => { heard += 1; });
 		flow.generate();
 		const before = heard;
 		flow.dispose();

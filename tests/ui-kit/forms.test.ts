@@ -26,7 +26,7 @@ describe("field", () => {
 		const f = field({ label: "Name", control, hint: "As on your profile" });
 		document.body.append(f.el);
 		expect(f.label.htmlFor).toBe(control.id);
-		expect(document.getElementById(f.label.htmlFor)).toBe(control);
+		expect(document.querySelector(`[id="${f.label.htmlFor}"]`)).toBe(control);
 	});
 
 	test("the hint is linked with aria-describedby", () => {
@@ -34,7 +34,7 @@ describe("field", () => {
 		const f = field({ label: "Take", control, hint: "One sentence is enough" });
 		document.body.append(f.el);
 		const hintId = control.getAttribute("aria-describedby") ?? "";
-		expect(document.getElementById(hintId)?.textContent).toBe("One sentence is enough");
+		expect(document.querySelector(`[id="${hintId}"]`)?.textContent).toBe("One sentence is enough");
 	});
 
 	test("an error sets aria-invalid, joins the description, and clears again", () => {
@@ -45,7 +45,7 @@ describe("field", () => {
 		expect(control.getAttribute("aria-invalid")).toBe("true");
 		const ids = (control.getAttribute("aria-describedby") ?? "").split(" ");
 		expect(ids).toHaveLength(2);
-		expect(ids.map((id) => document.getElementById(id)?.textContent)).toContain("Enter a valid URL");
+		expect(ids.map((id) => document.querySelector(`[id="${id}"]`)?.textContent)).toContain("Enter a valid URL");
 		f.setError();
 		expect(control.hasAttribute("aria-invalid")).toBe(false);
 		expect(control.getAttribute("aria-describedby")?.split(" ")).toHaveLength(1);
@@ -173,8 +173,8 @@ describe("toggleSwitch", () => {
 		const toggle = toggleSwitch({ title: "Include a call to action", description: "Ends with a next step" });
 		document.body.append(toggle.el);
 		const control = toggle.el.querySelector("[role=switch]") as HTMLButtonElement;
-		expect(document.getElementById(control.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Include a call to action");
-		expect(document.getElementById(control.getAttribute("aria-describedby") ?? "")?.textContent).toBe("Ends with a next step");
+		expect(document.querySelector(`[id="${control.getAttribute("aria-labelledby") ?? ""}"]`)?.textContent).toBe("Include a call to action");
+		expect(document.querySelector(`[id="${control.getAttribute("aria-describedby") ?? ""}"]`)?.textContent).toBe("Ends with a next step");
 		expect(control.getAttribute("aria-checked")).toBe("false");
 	});
 

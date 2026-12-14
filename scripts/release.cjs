@@ -48,6 +48,7 @@ const lastTag = () => {
 	try {
 		return execFileSync("git", ["describe", "--tags", "--abbrev=0"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 	} catch {
+		// No tag yet (or no git): the changelog starts from the first commit.
 	}
 };
 

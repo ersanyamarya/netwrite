@@ -19,7 +19,7 @@ const setup = (signerName = "Ada Lovelace") => {
 		getSignerName: () => signerName,
 		onInsert: (text) => inserted.push(text),
 		onMoreOptions: () => {
-			moreOptions++;
+			moreOptions += 1;
 		},
 	});
 	return { editor, button, panel, inserted, moreOptions: () => moreOptions };
@@ -42,7 +42,7 @@ describe("quick replies panel", () => {
 		panel.toggle();
 		const visible = () => popover()?.querySelectorAll(".nw-quick-replies__chip").length;
 		expect(visible()).toBe(4);
-		(popover()?.querySelector(".nw-quick-replies__show-more") as HTMLButtonElement).click();
+		((popover() as HTMLElement).querySelector(".nw-quick-replies__show-more") as HTMLButtonElement).click();
 		expect(visible()).toBe(6);
 		expect(popover()?.querySelector(".nw-quick-replies__show-more")).toBeNull();
 	});
@@ -50,7 +50,7 @@ describe("quick replies panel", () => {
 	test("choosing a preset inserts it for the recipient, signed with the saved name, and closes", () => {
 		const { panel, inserted } = setup();
 		panel.toggle();
-		(popover()?.querySelector(".nw-quick-replies__chip") as HTMLButtonElement).click();
+		((popover() as HTMLElement).querySelector(".nw-quick-replies__chip") as HTMLButtonElement).click();
 		expect(inserted).toHaveLength(1);
 		expect(inserted[0]).toStartWith("Hi Grace,");
 		expect(inserted[0]).toEndWith("Regards,\nAda Lovelace");
@@ -60,7 +60,7 @@ describe("quick replies panel", () => {
 	test("with no known name the preset has no signature and never another person's name", () => {
 		const { panel, inserted } = setup("");
 		panel.toggle();
-		(popover()?.querySelector(".nw-quick-replies__chip") as HTMLButtonElement).click();
+		((popover() as HTMLElement).querySelector(".nw-quick-replies__chip") as HTMLButtonElement).click();
 		expect(inserted[0]).not.toContain("Regards");
 		expect(inserted[0]).not.toContain("Sanyam");
 		expect(inserted[0]?.endsWith("changes.")).toBe(true);
@@ -78,7 +78,7 @@ describe("quick replies panel", () => {
 	test("More options closes the panel and hands over", () => {
 		const { panel, moreOptions } = setup();
 		panel.toggle();
-		(popover()?.querySelector(".nw-quick-replies__more") as HTMLButtonElement).click();
+		((popover() as HTMLElement).querySelector(".nw-quick-replies__more") as HTMLButtonElement).click();
 		expect(moreOptions()).toBe(1);
 		expect(popover()).toBeNull();
 	});

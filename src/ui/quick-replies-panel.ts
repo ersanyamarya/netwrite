@@ -117,7 +117,7 @@ export const createQuickRepliesPanel = (args: QuickRepliesPanelArgs): QuickRepli
 	const open = () => {
 		recipientName = getRecipientName();
 		recipientLabel.textContent = recipientName ? `to ${recipientName}` : "";
-		const first = MESSAGE_REPLY_PRESETS[0];
+		const [first] = MESSAGE_REPLY_PRESETS;
 		if (first) { peek(first); }
 		popover.open();
 	};

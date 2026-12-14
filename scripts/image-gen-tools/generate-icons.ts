@@ -26,6 +26,7 @@ async function main() {
 		const file = join(OUT_DIR, `icon-${size}.png`);
 		const art = size - pad * 2;
 		// Rasterize large and trim the empty margin, so `pad` alone controls the spacing.
+		// biome-ignore lint/performance/noAwaitInLoops: one icon at a time keeps memory flat; each size rasterises a supersampled image.
 		const big = await sharp(svg, { density: 72 * SUPERSAMPLE })
 			.resize(size * SUPERSAMPLE, size * SUPERSAMPLE)
 			.png()

@@ -11,7 +11,7 @@ afterEach(() => {
 
 const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]');
 const press = (target: Element, key: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
-const submit = () => (dialog()?.querySelector('footer button[type="submit"]') as HTMLButtonElement).click();
+const submit = () => ((dialog() as HTMLElement).querySelector('footer button[type="submit"]') as HTMLButtonElement).click();
 const take = () => dialog()?.querySelector<HTMLTextAreaElement>(".nw-textarea--primary") as HTMLTextAreaElement;
 
 describe("toneGroup and lengthGroup", () => {
@@ -52,7 +52,7 @@ describe("comment dialog", () => {
 		open();
 		const box = dialog() as HTMLElement;
 		expect(box.getAttribute("aria-modal")).toBe("true");
-		expect(document.getElementById(box.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Comment on this post");
+		expect(document.querySelector(`[id="${box.getAttribute("aria-labelledby") ?? ""}"]`)?.textContent).toBe("Comment on this post");
 		expect(document.activeElement).toBe(take());
 		for (const control of box.querySelectorAll<HTMLElement>("textarea")) {
 			expect(box.querySelector(`label[for="${control.id}"]`)).not.toBeNull();
@@ -161,7 +161,7 @@ describe("connection note dialog", () => {
 				received = options;
 			},
 		});
-		(dialog()?.querySelector("input[value='300']") as HTMLInputElement).click();
+		((dialog() as HTMLElement).querySelector("input[value='300']") as HTMLInputElement).click();
 		submit();
 		expect(received?.maxChars).toBe(300);
 	});

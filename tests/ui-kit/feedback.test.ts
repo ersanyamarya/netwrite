@@ -89,7 +89,7 @@ describe("checksList", () => {
 		let fixed = 0;
 		const checks = checksList({ title: "Worth a look", okText: "All clear" });
 		expect(checks.el.hidden).toBe(true);
-		checks.update([{ label: "2 em dashes", fix: { text: "Fix punctuation", run: () => fixed++ } }, { label: "Too long" }]);
+		checks.update([{ label: "2 em dashes", fix: { text: "Fix punctuation", run: () => { fixed += 1; } } }, { label: "Too long" }]);
 		expect(checks.el.hidden).toBe(false);
 		expect(checks.el.querySelectorAll("li")).toHaveLength(2);
 		(checks.el.querySelector(".nw-link") as HTMLButtonElement).click();
@@ -165,7 +165,7 @@ describe("confirmBar", () => {
 
 	test("Escape cancels without reaching anything underneath", () => {
 		let cancelled = 0;
-		const bar = confirmBar({ message: "Sure?", onConfirm: () => undefined, onCancel: () => cancelled++ });
+		const bar = confirmBar({ message: "Sure?", onConfirm: () => undefined, onCancel: () => { cancelled += 1; } });
 		document.body.append(bar.el);
 		let reached = false;
 		document.body.addEventListener("keydown", () => {

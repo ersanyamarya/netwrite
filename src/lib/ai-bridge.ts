@@ -36,11 +36,14 @@ export const setActiveProvider = async (id: string): Promise<AiStatus | undefine
 	try {
 		return (await chrome.runtime.sendMessage({ type: "ai-set-active", id } satisfies AiRuntimeMessage)) as AiStatus | undefined;
 	} catch {
+		// The worker could not be reached; the caller treats undefined as "no status".
 	}
 };
 
 export const openAiSettings = (): void => {
-	chrome.runtime.sendMessage({ type: "open-options" } satisfies AiRuntimeMessage).catch(() => {});
+	chrome.runtime.sendMessage({ type: "open-options" } satisfies AiRuntimeMessage).catch(() => {
+		// Nothing to do if the worker is gone.
+	});
 };
 
 type GenerateHandlers = { onDelta: (text: string) => void; onDone: () => void; onError: (message: string) => void };
@@ -59,7 +62,9 @@ export const generateReply = (prompt: string, { onDelta, onDone, onError }: Gene
 	} catch {
 		// The extension was reloaded or updated since this page loaded.
 		queueMicrotask(() => onError("Netwrite was updated. Reload the page and try again."));
-		return () => {};
+		return () => {
+			// Nothing was started, so there is nothing to stop.
+		};
 	}
 
 	port.onMessage.addListener((event: GenerateEvent) => {

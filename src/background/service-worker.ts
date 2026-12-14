@@ -85,7 +85,7 @@ const handlers: { [T in RuntimeMessage["type"]]: Handler<T> } = {
 const findHandler = (type: unknown): Handler<RuntimeMessage["type"]> | undefined =>
 	typeof type === "string" && Object.hasOwn(handlers, type) ? (handlers[type as RuntimeMessage["type"]] as Handler<RuntimeMessage["type"]>) : undefined;
 
-chrome.runtime.onMessage.addListener((message: RuntimeMessage, sender, respond) => findHandler(message?.type)?.(message, sender, respond) ?? false);
+chrome.runtime.onMessage.addListener((message: RuntimeMessage, sender, respond) => findHandler((message as Partial<RuntimeMessage> | undefined)?.type)?.(message, sender, respond) ?? false);
 
 const generate = async (port: chrome.runtime.Port, prompt: string, signal: AbortSignal): Promise<void> => {
 	const send = (event: GenerateEvent) => {

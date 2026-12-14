@@ -76,7 +76,7 @@ describe("button", () => {
 
 	test("click handler runs", () => {
 		let clicks = 0;
-		button({ text: "x", onClick: () => clicks++ }).click();
+		button({ text: "x", onClick: () => { clicks += 1; } }).click();
 		expect(clicks).toBe(1);
 	});
 });

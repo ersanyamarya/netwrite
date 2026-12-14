@@ -85,7 +85,7 @@ export const createResultFlow = ({ originalPrompt, hasBack, startGeneration, bui
 
 	/** Ends the request in flight (if any) and ignores anything it still sends. */
 	const halt = () => {
-		run++;
+		run += 1;
 		stopRequest?.();
 		stopRequest = undefined;
 	};

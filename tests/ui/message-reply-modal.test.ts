@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]');
-const submit = () => (dialog()?.querySelector('footer button[type="submit"]') as HTMLButtonElement).click();
+const submit = () => ((dialog() as HTMLElement).querySelector('footer button[type="submit"]') as HTMLButtonElement).click();
 
 const thread = {
 	senderName: "Grace Hopper",
@@ -49,7 +49,7 @@ describe("message reply dialog", () => {
 	test("opens as a labelled dialog, with the context card and both names chosen", () => {
 		open();
 		const box = dialog() as HTMLElement;
-		expect(document.getElementById(box.getAttribute("aria-labelledby") ?? "")?.textContent).toBe("Reply to message");
+		expect(document.querySelector(`[id="${box.getAttribute("aria-labelledby") ?? ""}"]`)?.textContent).toBe("Reply to message");
 		expect(box.textContent).toContain("Grace Hopper wrote");
 		expect((box.querySelector("select") as HTMLSelectElement).value).toBe("Ada Lovelace");
 	});
@@ -87,7 +87,7 @@ describe("message reply dialog", () => {
 			},
 		});
 		const results0: { mode: string; text: string }[] = results;
-		(dialog()?.querySelector("input[value='prompt']") as HTMLInputElement).click();
+		((dialog() as HTMLElement).querySelector("input[value='prompt']") as HTMLInputElement).click();
 		const button = dialog()?.querySelector('footer button[type="submit"]') as HTMLButtonElement;
 		expect(button.textContent).toBe("Generate prompt");
 		expect(dialog()?.querySelector("footer")?.textContent).toContain("edit the prompt");
@@ -120,7 +120,7 @@ describe("message reply dialog", () => {
 		open({ data: { senderName: "Grace Hopper", messages: [{ sender: "Grace Hopper", text: "Hello" }] } });
 		expect(dialog()?.textContent).not.toContain("You are");
 		expect(dialog()?.textContent).toContain("Replying to");
-		expect((dialog()?.querySelector("select") as HTMLSelectElement).disabled).toBe(true);
+		expect(((dialog() as HTMLElement).querySelector("select") as HTMLSelectElement).disabled).toBe(true);
 	});
 
 	test("editing the preset makes closing ask first", () => {

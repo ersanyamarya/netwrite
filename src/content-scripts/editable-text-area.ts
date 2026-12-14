@@ -54,7 +54,7 @@ const resolveSignerName = async (): Promise<string> => (await loadSignerName()) 
 
 const observer = new MutationObserver(() => {
 	for (const editableTextArea of Array.from(document.querySelectorAll(DOM.SELECTORS.EDITABLE_COMMENT_BOX)).filter(
-		(editableTextArea) => !editableTextArea.hasAttribute(DOM.ATTR.DATA_MUTATED)
+		(area) => !area.hasAttribute(DOM.ATTR.DATA_MUTATED)
 	)) {
 		editableTextArea.setAttribute(DOM.ATTR.DATA_MUTATED, "true");
 		addIdeaButton(editableTextArea);

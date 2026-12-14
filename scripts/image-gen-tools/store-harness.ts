@@ -47,7 +47,7 @@ const stubChrome = () => {
 };
 
 const openComment = (scene: Scene) => {
-	reply = scene.reply;
+	({ reply } = scene);
 	createPostCommentPromptModal({
 		postText: scene.post,
 		comments: scene.comments,
@@ -61,7 +61,7 @@ const openComment = (scene: Scene) => {
 };
 
 const openConnect = (scene: Scene) => {
-	reply = scene.reply;
+	({ reply } = scene);
 	const { name, headline, location } = scene.profile;
 	createConnectionNoteModal({
 		profile: { name, headline, location, about: "", experience: "", education: "", skills: "" } as never,

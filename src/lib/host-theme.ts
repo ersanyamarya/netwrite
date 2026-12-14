@@ -71,7 +71,11 @@ const apply = (doc: Document, theme: ThemeName) => {
  */
 export const startHostTheme = (doc: Document = document, win: Window = window): (() => void) => {
 	apply(doc, detectHostTheme(doc, win));
-	if (doc.documentElement.hasAttribute(OBSERVER_MARK)) { return () => {}; }
+	if (doc.documentElement.hasAttribute(OBSERVER_MARK)) {
+		return () => {
+			// Already observing: stopping is left to the first caller.
+		};
+	}
 	doc.documentElement.setAttribute(OBSERVER_MARK, "true");
 
 	const update = () => apply(doc, detectHostTheme(doc, win));

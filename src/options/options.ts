@@ -11,7 +11,7 @@ import { createVoiceSection } from "./voice-section";
 
 startPreferredTheme();
 
-const app = document.getElementById("app");
+const app = document.querySelector("#app");
 if (!app) { throw new Error("Netwrite options page: #app is missing."); }
 
 const sections = [createProvidersSection(), createSignoffSection(), createVoiceSection()];

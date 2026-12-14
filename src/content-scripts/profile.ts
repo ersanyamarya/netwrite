@@ -19,7 +19,7 @@ const SECTION_HEADINGS = {
 
 // Lines inside sections that are controls, counters, or post chrome rather than profile information.
 const NOISE_PATTERN =
-	/^(show all.*|show more|see more|…\s*more|show credential|endorse|follow|following|message|connect|more|•|·|contact info|(?:linkedin )?helped me get this job|\d+ endorsements?|\d[\d,]* (?:followers|reactions?|comments?|reposts?).*)$/iu;
+	/^(?:show all.*|show more|see more|…\s*more|show credential|endorse|follow|following|message|connect|more|•|·|contact info|(?:linkedin )?helped me get this job|\d+ endorsements?|\d[\d,]* (?:followers|reactions?|comments?|reposts?).*)$/iu;
 
 // Pronoun lines ("She/Her") and connection-degree lines ("· 1st") in the top card.
 const TOP_CARD_META_PATTERN = /^(?:·|(?:she|he|they)\/\w+)/iu;
@@ -59,10 +59,11 @@ const loadLazySections = async () => {
 	if (!scroller) { return; }
 
 	const startTop = scroller.scrollTop;
-	for (let step = 0; step < LAZY_LOAD_MAX_STEPS; step++) {
+	for (let step = 0; step < LAZY_LOAD_MAX_STEPS; step += 1) {
 		const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
 		if (atBottom) { break; }
 		scroller.scrollBy(0, LAZY_LOAD_STEP_PX);
+		// biome-ignore lint/performance/noAwaitInLoops: each scroll step must wait for LinkedIn to lazy-load before the next.
 		await wait(LAZY_LOAD_STEP_MS);
 	}
 	scroller.scrollTo(0, startTop);
@@ -200,12 +201,14 @@ const MAX_ACTION_ROW_DEPTH = 6;
  * directly in the action row, i.e. whose parent also holds a sibling button. The idea button
  * is inserted after that wrapper so it lays out in the row like the other actions.
  */
+const hasSiblingAction = (row: Element, item: Element): boolean =>
+	Array.from(row.children).some((child) => child !== item && child.matches("button, a, :has(button)"));
+
 const findActionRowItem = (actionButton: Element): Element => {
 	let item = actionButton;
-	for (let depth = 0; depth < MAX_ACTION_ROW_DEPTH && item.parentElement; depth++) {
+	for (let depth = 0; depth < MAX_ACTION_ROW_DEPTH && item.parentElement; depth += 1) {
 		const row = item.parentElement;
-		const hasSiblingAction = Array.from(row.children).some((child) => child !== item && child.matches("button, a, :has(button)"));
-		if (hasSiblingAction) { return item; }
+		if (hasSiblingAction(row, item)) { return item; }
 		item = row;
 	}
 	return actionButton;

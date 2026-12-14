@@ -56,7 +56,10 @@ export const fieldset = (legend: string | undefined, children: (Node | string)[]
 let uidCounter = 0;
 
 /** A unique id for this page, e.g. `nw-field-3`, for `for`, `aria-labelledby` and `aria-describedby`. */
-export const uid = (prefix = "nw"): string => `${prefix}-${++uidCounter}`;
+export const uid = (prefix = "nw"): string => {
+	uidCounter += 1;
+	return `${prefix}-${uidCounter}`;
+};
 
 /** Joins class names, skipping empty and false entries. */
 export const cx = (...names: (string | false | null | undefined)[]): string => names.filter(Boolean).join(" ");
