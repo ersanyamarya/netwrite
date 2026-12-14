@@ -1,6 +1,6 @@
 # UI kit: verification and manual QA
 
-The refactor in [`ui-kit-plan.md`](ui-kit-plan.md) was built and tested without driving a browser, so this file does two jobs: it records what the automated checks prove, and it gives you a checklist to run on linkedin.com for the things only a real page can show. Tick each box or file a follow-up.
+The UI kit refactor was built and tested without driving a browser, so this file does two jobs: it records what the automated checks prove, and it gives you a checklist to run on linkedin.com for the things only a real page can show. Tick each box or file a follow-up.
 
 ## 1. What the commands prove
 
