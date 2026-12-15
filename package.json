@@ -43,7 +43,6 @@
     "@biomejs/biome": "2.6.11",
     "@happy-dom/global-registrator": "21.0.4",
     "@types/bun": "1.4.5",
-    "@types/dom-chromium-ai": "0.0.13",
     "chokidar-cli": "3.0.0",
     "chrome-types": "0.1.469",
     "concurrently": "10.1.0",
