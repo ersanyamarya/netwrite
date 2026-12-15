@@ -41,7 +41,7 @@ export const BANNED_WORDS = [
 	"vibrant",
 ] as const;
 
-export type SlopIssue = {
+type SlopIssue = {
 	/** Short description shown to the user, e.g. "2 em dashes". */
 	label: string;
 	/** Whether `fixPunctuation` removes it. */

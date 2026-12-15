@@ -11,7 +11,7 @@ export type LengthLimits = {
 
 // A draft this much longer than its neighbours (and at least MIN_WORDS_TO_WARN) looks out of place in a thread.
 const LONGER_THAN_TYPICAL_FACTOR = 2;
-export const MIN_WORDS_TO_WARN = 40;
+const MIN_WORDS_TO_WARN = 40;
 
 export const describeLength = (text: string): string => `${countWords(text)} words · ${text.length} characters`;
 

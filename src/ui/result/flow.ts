@@ -18,7 +18,7 @@ export type GenerateHandlers = {
 	onError: (message: string) => void;
 };
 /** Starts a request and returns a function that stops it. */
-export type StartGeneration = (prompt: string, handlers: GenerateHandlers) => () => void;
+type StartGeneration = (prompt: string, handlers: GenerateHandlers) => () => void;
 
 export type ResultState = {
 	readonly step: Step;
@@ -34,7 +34,7 @@ export type ResultState = {
 };
 
 /** "delta" is a chunk appended to the answer; "state" is anything else changing. */
-export type ResultChange = { kind: "state" } | { kind: "delta"; text: string };
+type ResultChange = { kind: "state" } | { kind: "delta"; text: string };
 
 type FlowOptions = {
 	originalPrompt: string;

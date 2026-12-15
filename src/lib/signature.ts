@@ -4,7 +4,7 @@
  * dropped (with the blank lines before it) when the name is unknown.
  */
 
-export type SignOffStyle = "regards" | "best";
+type SignOffStyle = "regards" | "best";
 
 export const MAX_SIGNER_NAME_LENGTH = 80;
 

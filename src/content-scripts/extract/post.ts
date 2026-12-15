@@ -45,7 +45,7 @@ const findCommentaryIn = (container: Element): Element | null => {
  * (a comment editor or a social-action-bar button).
  * Works on both feed list and single post pages.
  */
-export const findCommentaryTextElement = (anchor: Element): Element | null => {
+const findCommentaryTextElement = (anchor: Element): Element | null => {
 	const container = findPostContainer(anchor);
 	return container ? findCommentaryIn(container) : null;
 };
