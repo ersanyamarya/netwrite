@@ -4,6 +4,8 @@ Each release's notes are the section for its version. The release workflow copie
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
 ### Added
 
 - A new look: ink-navy and liner-blue on plain paper, with a dark theme that follows LinkedIn's theme.
