@@ -47,8 +47,10 @@ Netwrite writes drafts. You read them, edit them, and post them yourself.
 
 - There is no Netwrite server, no account, and no analytics. The only network request the extension makes goes to the AI provider you set up, and only when you click **Generate** or **Load models** on the settings page.
 - What it sends is the prompt you can see and edit before you send it.
-- Your API token and writing samples are stored encrypted in the browser profile and never synced. Only the background worker reads them, so the scripts running on LinkedIn pages can't.
+- Your API token and writing samples are kept on this device in the browser's extension storage, encrypted with a key that can't be exported. A copy of the storage files alone does not reveal them. Software or people with access to your browser profile while you are signed in could still use them. They are never synced, and only the background worker reads them, so the scripts running on LinkedIn pages can't.
 - If you don't connect a provider, nothing leaves the page. You copy the prompt yourself.
+
+The full policy is in [docs/privacy.md](docs/privacy.md).
 
 ## Install
 
@@ -89,7 +91,7 @@ flowchart LR
 ```
 
 1. **Detect.** A `MutationObserver` in each content script watches for comment editors, message composers, profile headers, and job pages. Each one is marked with `data-mutated` so a button is only added once.
-2. **Extract.** A click reads the post and its visible comments, the last messages in a thread, or the profile. Zod schemas in `src/lib/schemas.ts` validate what was read.
+2. **Extract.** A click reads the post and its visible comments, the last messages in a thread, or the profile. Schemas in `src/lib/schemas.ts`, checked by a small validator in `src/lib/validate.ts`, validate what was read.
 3. **Ask.** A form collects your take, tone, and length. `src/prompt/` turns that into one prompt, and adds your writing samples.
 4. **Answer.** The prompt window shows three steps: inputs, the prompt, and the answer. With a provider set, the content script asks the background worker to generate, and the reply streams back over a port. Content scripts never see the token.
 
@@ -128,7 +130,7 @@ src/
 ├── content-scripts/   # editable-text-area.ts (comments, replies, messages, reposts),
 │                      # profile.ts, job-description.ts, extract/ (DOM readers)
 ├── options/           # Settings page, built from the UI kit (providers, sign-off name, voice)
-├── lib/               # Selectors and constants, Zod schemas, AI client and settings,
+├── lib/               # Selectors and constants, schemas and validator, AI client and settings,
 │                      # voice samples, the local wording check
 ├── prompt/            # One prompt builder per kind of writing
 ├── ui/                # Prompt windows, quick replies, result window (built on the UI kit)

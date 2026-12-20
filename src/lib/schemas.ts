@@ -1,148 +1,126 @@
-import { z } from "zod";
-
-// Zod probes for `new Function()` to JIT-compile object parsers. MV3 content scripts forbid eval,
-// so the probe trips a CSP violation that Chrome reports as an extension error. Skip the JIT.
-z.config({ jitless: true });
+import * as v from "./validate";
 
 /**
  * A post and its visible comments, extracted from LinkedIn's feed or single-post page.
  */
-export const PostCommentsSchema = z
-	.object({
-		postText: z.string(),
-		comments: z.array(z.string()),
-	})
-	.strict();
+export const PostCommentsSchema = v.strictObject({
+	postText: v.string(),
+	comments: v.array(v.string()),
+});
 
 /**
  * A post being reposted, extracted from LinkedIn's feed or single-post page.
  */
-export const RepostSchema = z
-	.object({
-		postText: z.string(),
-	})
-	.strict();
+export const RepostSchema = v.strictObject({
+	postText: v.string(),
+});
 
 /**
  * A visited member's profile, extracted from their LinkedIn profile page.
  */
-export const ProfileSchema = z
-	.object({
-		name: z.string(),
-		headline: z.string(),
-		location: z.string(),
-		about: z.string(),
-		experience: z.string(),
-		education: z.string(),
-		skills: z.string(),
-		recentActivity: z.array(z.string()),
-	})
-	.strict();
+export const ProfileSchema = v.strictObject({
+	name: v.string(),
+	headline: v.string(),
+	location: v.string(),
+	about: v.string(),
+	experience: v.string(),
+	education: v.string(),
+	skills: v.string(),
+	recentActivity: v.array(v.string()),
+});
 
-export type Profile = z.infer<typeof ProfileSchema>;
+export type Profile = v.Infer<typeof ProfileSchema>;
 
 /**
  * A single message event in a messaging thread.
  */
-const MessageSchema = z
-	.object({
-		sender: z.string(),
-		text: z.string(),
-	})
-	.strict();
+const MessageSchema = v.strictObject({
+	sender: v.string(),
+	text: v.string(),
+});
 
 /**
  * Messaging thread extraction output.
  */
-export const MessagesSchema = z
-	.object({
-		senderName: z.string(),
-		messages: z.array(MessageSchema),
-	})
-	.strict();
+export const MessagesSchema = v.strictObject({
+	senderName: v.string(),
+	messages: v.array(MessageSchema),
+});
 
-export type Messages = z.infer<typeof MessagesSchema>;
+export type Messages = v.Infer<typeof MessagesSchema>;
 
 export const ALLOWED_EMOTIONS = ["confident", "thoughtful", "inquisitive", "supportive", "optimistic", "critical", "neutral"] as const;
 
-const EmotionsSchema = z.enum(ALLOWED_EMOTIONS);
-export type Emotion = z.infer<typeof EmotionsSchema>;
+const EmotionsSchema = v.oneOf(ALLOWED_EMOTIONS);
+export type Emotion = v.Infer<typeof EmotionsSchema>;
 
-export const CommentPromptOptionsSchema = z
-	.object({
-		postText: z.string(),
-		/** The comment being answered, when the editor is a reply box under a comment. */
-		replyTo: z.string().optional(),
-		selectedComments: z.array(z.string()),
-		yourThoughts: z.string(),
-		emotion: EmotionsSchema,
-		maxLengthWords: z.number().optional(),
-		factCheck: z.boolean().optional(),
-		extraInstructions: z.string().optional(),
-		voiceSamples: z.array(z.string()).optional(),
-	})
-	.strict();
+export const CommentPromptOptionsSchema = v.strictObject({
+	postText: v.string(),
+	/** The comment being answered, when the editor is a reply box under a comment. */
+	replyTo: v.string().optional(),
+	selectedComments: v.array(v.string()),
+	yourThoughts: v.string(),
+	emotion: EmotionsSchema,
+	maxLengthWords: v.number().optional(),
+	factCheck: v.boolean().optional(),
+	extraInstructions: v.string().optional(),
+	voiceSamples: v.array(v.string()).optional(),
+});
 
-export type CommentPromptOptions = z.infer<typeof CommentPromptOptionsSchema>;
+export type CommentPromptOptions = v.Infer<typeof CommentPromptOptionsSchema>;
 
-export const RepostPromptOptionsSchema = z
-	.object({
-		postText: z.string(),
-		yourThoughts: z.string(),
-		emotion: EmotionsSchema,
-		maxLengthWords: z.number().optional(),
-		factCheck: z.boolean().optional(),
-		extraInstructions: z.string().optional(),
-		voiceSamples: z.array(z.string()).optional(),
-	})
-	.strict();
+export const RepostPromptOptionsSchema = v.strictObject({
+	postText: v.string(),
+	yourThoughts: v.string(),
+	emotion: EmotionsSchema,
+	maxLengthWords: v.number().optional(),
+	factCheck: v.boolean().optional(),
+	extraInstructions: v.string().optional(),
+	voiceSamples: v.array(v.string()).optional(),
+});
 
-export type RepostPromptOptions = z.infer<typeof RepostPromptOptionsSchema>;
+export type RepostPromptOptions = v.Infer<typeof RepostPromptOptionsSchema>;
 
 /** LinkedIn caps a connection note at 200 characters, or 300 with Premium. */
 export const CONNECTION_NOTE_LIMITS = [200, 300] as const;
 
-export const ConnectionNotePromptOptionsSchema = z
-	.object({
-		profile: ProfileSchema,
-		yourThoughts: z.string(),
-		emotion: EmotionsSchema,
-		maxChars: z.number(),
-		extraInstructions: z.string().optional(),
-		voiceSamples: z.array(z.string()).optional(),
-	})
-	.strict();
+export const ConnectionNotePromptOptionsSchema = v.strictObject({
+	profile: ProfileSchema,
+	yourThoughts: v.string(),
+	emotion: EmotionsSchema,
+	maxChars: v.number(),
+	extraInstructions: v.string().optional(),
+	voiceSamples: v.array(v.string()).optional(),
+});
 
-export type ConnectionNotePromptOptions = z.infer<typeof ConnectionNotePromptOptionsSchema>;
+export type ConnectionNotePromptOptions = v.Infer<typeof ConnectionNotePromptOptionsSchema>;
 
 export const ALLOWED_TONES = ["friendly", "professional", "casual", "direct", "warm"] as const;
-const TonesSchema = z.enum(ALLOWED_TONES);
-export type Tone = z.infer<typeof TonesSchema>;
+const TonesSchema = v.oneOf(ALLOWED_TONES);
+export type Tone = v.Infer<typeof TonesSchema>;
 
 export const ALLOWED_LENGTHS = ["short", "medium", "long"] as const;
-const LengthsSchema = z.enum(ALLOWED_LENGTHS);
-export type Length = z.infer<typeof LengthsSchema>;
+const LengthsSchema = v.oneOf(ALLOWED_LENGTHS);
+export type Length = v.Infer<typeof LengthsSchema>;
 
 export const ALLOWED_INTENTS = ["reply", "follow-up", "close", "qualify-lead"] as const;
-const IntentsSchema = z.enum(ALLOWED_INTENTS);
-export type Intent = z.infer<typeof IntentsSchema>;
+const IntentsSchema = v.oneOf(ALLOWED_INTENTS);
+export type Intent = v.Infer<typeof IntentsSchema>;
 
 export const ALLOWED_FORMALITIES = ["low", "medium", "high"] as const;
-const FormalitiesSchema = z.enum(ALLOWED_FORMALITIES);
-export type Formality = z.infer<typeof FormalitiesSchema>;
+const FormalitiesSchema = v.oneOf(ALLOWED_FORMALITIES);
+export type Formality = v.Infer<typeof FormalitiesSchema>;
 
-const MessagePromptOptionsSchema = z
-	.object({
-		currentUserName: z.string().optional(),
-		recipientName: z.string().optional(),
-		tone: TonesSchema.optional(),
-		length: LengthsSchema.optional(),
-		intent: IntentsSchema.optional(),
-		formality: FormalitiesSchema.optional(),
-		includeCTA: z.boolean().optional(),
-		extraInstructions: z.string().optional(),
-		voiceSamples: z.array(z.string()).optional(),
-	})
-	.strict();
+const MessagePromptOptionsSchema = v.strictObject({
+	currentUserName: v.string().optional(),
+	recipientName: v.string().optional(),
+	tone: TonesSchema.optional(),
+	length: LengthsSchema.optional(),
+	intent: IntentsSchema.optional(),
+	formality: FormalitiesSchema.optional(),
+	includeCTA: v.boolean().optional(),
+	extraInstructions: v.string().optional(),
+	voiceSamples: v.array(v.string()).optional(),
+});
 
-export type MessagePromptOptions = z.infer<typeof MessagePromptOptionsSchema>;
+export type MessagePromptOptions = v.Infer<typeof MessagePromptOptionsSchema>;

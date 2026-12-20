@@ -2,9 +2,10 @@
  * Form pieces shared by the prompt dialogs that write about a post, a profile or a thread: "your take",
  * tone and length choices, the fact-check switch, extra instructions and the footer. Built on the UI kit.
  */
-import type { z } from "zod";
+
 import type { Emotion } from "../lib";
 import { ALLOWED_EMOTIONS } from "../lib";
+import type { Schema } from "../lib/validate";
 import { button, dialogFooter, field, pillGroup, segmented, showNotice, textArea, toggleSwitch } from "../ui-kit";
 
 const DEFAULT_EMOTION: Emotion = "thoughtful";
@@ -83,7 +84,7 @@ export const instructionsFields = (subject: string, placeholder: string) => {
  * Validates the form options against `schema`. On success passes the parsed data to `onValid`;
  * otherwise logs the issues and shows a notice. Returns whether it succeeded.
  */
-export const submitIfValid = <T>(schema: z.ZodType<T>, options: T, onValid: (data: T) => void): boolean => {
+export const submitIfValid = <T>(schema: Schema<T>, options: T, onValid: (data: T) => void): boolean => {
 	const parsed = schema.safeParse(options);
 	if (!parsed.success) {
 		console.warn("Netwrite prompt input validation failed:", parsed.error.issues);

@@ -75,7 +75,7 @@ src/
 │   └─ extract/            # DOM readers (post, messaging, signed-in name)
 ├─ background/             # service worker (AI calls, storage for samples and sign-off name)
 ├─ options/                # options page: options.ts mounts providers-, signoff- and voice-section
-├─ lib/                    # constants, Zod schemas, AI client/settings, host theme, signature, slop check
+├─ lib/                    # constants, schemas and validator, AI client/settings, host theme, signature, slop check
 ├─ prompt/                 # prompt builders and formatting helpers
 ├─ ui/                     # feature UI built on the kit
 │   ├─ *-modal.ts          # comment, repost, connection note and message reply dialogs

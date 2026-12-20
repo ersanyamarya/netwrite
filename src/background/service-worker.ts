@@ -4,10 +4,12 @@
  */
 import type { AiRuntimeMessage, AiStatus, GenerateEvent, GenerateRequest } from "../lib/ai-bridge";
 import { AI_GENERATE_PORT } from "../lib/ai-bridge";
-import { describeAiError, streamChat } from "../lib/ai-client";
+import { streamChat } from "../lib/ai-client";
 import { activeProvider, hostOf, isAiConfigured, loadAiSettings, loadProviders, originPattern, saveProviders } from "../lib/ai-settings";
 import type { SignerRuntimeMessage } from "../lib/signer-settings";
 import type { VoiceRuntimeMessage } from "../lib/voice-settings";
+import type { GenerateDeps } from "./generate";
+import { generate } from "./generate";
 import { readSignerName, writeSignerName } from "./signer-store";
 import { readVoiceSamples, writeVoiceSamples } from "./voice-store";
 
@@ -93,42 +95,28 @@ chrome.runtime.onMessage.addListener(
 	(message: RuntimeMessage, sender, respond) => findHandler((message as Partial<RuntimeMessage> | undefined)?.type)?.(message, sender, respond) ?? false
 );
 
-const generate = async (port: chrome.runtime.Port, prompt: string, signal: AbortSignal): Promise<void> => {
-	const send = (event: GenerateEvent) => {
-		if (!signal.aborted) {
-			port.postMessage(event);
-		}
-	};
-
-	const settings = await loadAiSettings();
-	if (!isAiConfigured(settings)) {
-		send({ type: "error", message: "AI generation isn't set up yet. Open the extension options to add a server." });
-		return;
-	}
-	if (!(await chrome.permissions.contains({ origins: [originPattern(settings.baseUrl)] }))) {
-		send({ type: "error", message: "The extension doesn't have access to your AI server. Open the options and save the settings again." });
-		return;
-	}
-
-	try {
-		for await (const text of streamChat(settings, prompt, signal)) {
-			send({ type: "delta", text });
-		}
-		send({ type: "done" });
-	} catch (err) {
-		if (!signal.aborted) {
-			send({ type: "error", message: describeAiError(err) });
-		}
-	}
+const generateDeps: GenerateDeps = {
+	loadSettings: loadAiSettings,
+	hasAccess: (baseUrl) => chrome.permissions.contains({ origins: [originPattern(baseUrl)] }),
+	stream: streamChat,
 };
 
 chrome.runtime.onConnect.addListener((port) => {
 	if (port.name !== AI_GENERATE_PORT) {
 		return;
 	}
-	const controller = new AbortController();
-	port.onDisconnect.addListener(() => controller.abort());
+	let current: AbortController | undefined;
+	port.onDisconnect.addListener(() => current?.abort());
 	port.onMessage.addListener((request: GenerateRequest) => {
-		generate(port, request.prompt, controller.signal);
+		// A second request on the same port replaces the first instead of running beside it.
+		current?.abort();
+		const controller = new AbortController();
+		current = controller;
+		const send = (event: GenerateEvent) => port.postMessage(event);
+		generate(send, request.prompt, controller.signal, generateDeps).catch(() => {
+			if (!controller.signal.aborted) {
+				send({ type: "error", message: "Something went wrong. Try again." });
+			}
+		});
 	});
 });
