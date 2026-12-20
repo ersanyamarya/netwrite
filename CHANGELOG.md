@@ -2,6 +2,18 @@
 
 Each release's notes are the section for its version. The release workflow copies that section into the GitHub release, so write it before you tag.
 
+## [0.3.1] - 2026-12-20
+
+### Changed
+
+- Netwrite loads about 60 percent less code on each LinkedIn page, so pages carry less extra weight.
+- The privacy text now says plainly what encrypting your API token and writing samples protects: a copy of the storage files alone doesn't reveal them, but software with access to your browser profile while you are signed in could still use them. The full policy is in `docs/privacy.md`.
+
+### Fixed
+
+- If something goes wrong while a draft is being generated, such as settings that can't be read, the window now shows an error instead of waiting forever.
+- Starting a second generation in the same window stops the first instead of running both.
+
 ## [Unreleased]
 
 ## [0.3.0] - 2026-12-16
