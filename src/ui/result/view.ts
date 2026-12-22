@@ -32,6 +32,7 @@ const COPIED_RESET_MS = 1500;
 // Streaming keeps the answer scrolled to the end unless the reader has scrolled up by more than this.
 const SCROLL_FOLLOW_PX = 24;
 const LOCAL_HINT = "Nothing is sent anywhere.";
+const STALE_HINT = "Netwrite was updated. Reload this page to generate here.";
 const STEP_LABELS: Record<Step, string> = { inputs: "Inputs", prompt: "Prompt", answer: "Answer" };
 
 type ViewOptions = LengthLimits & {
@@ -183,6 +184,10 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 					showNotice({ title: "Couldn't switch provider", message: "The extension didn't respond. Reload the page and try again.", tone: "error" }),
 			});
 			footer.setHint(el("span", {}, ["Edit it if you like, then copy it or generate with ", picker]));
+			return;
+		}
+		if (state.aiStatus?.unreachable) {
+			footer.setHint(STALE_HINT);
 			return;
 		}
 		const setup = generate && state.aiStatus ? [" ", link("Generate here instead", openAiSettings)] : [];

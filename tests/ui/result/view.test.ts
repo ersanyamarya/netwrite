@@ -74,6 +74,14 @@ describe("without a provider", () => {
 		expect(dialog().textContent).toContain("Nothing is sent anywhere.");
 	});
 
+	test("tells the user to reload when the extension can't be reached, and offers no dead link", () => {
+		const { flow, dialog } = setup();
+		flow.setAiStatus({ configured: false, unreachable: true });
+		expect(dialog().textContent).toContain("Reload this page to generate here.");
+		expect(dialog().textContent).not.toContain("Generate here instead");
+		expect(dialog().textContent).not.toContain("Nothing is sent anywhere.");
+	});
+
 	test("a window that holds no prompt says Details and has no Generate", () => {
 		const { dialog, flow } = setup({ generate: false });
 		flow.setAiStatus(AI);

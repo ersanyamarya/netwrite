@@ -15,19 +15,22 @@ export type AiStatus = {
 	model?: string;
 	host?: string;
 	providers?: AiProviderSummary[];
+	/** Set on the page's side when the worker can't be reached, for example after the extension reloaded. */
+	unreachable?: boolean;
 };
 export type AiRuntimeMessage = { type: "ai-status" } | { type: "ai-set-active"; id: string } | { type: "open-options" };
 export type GenerateRequest = { prompt: string };
 export type GenerateEvent = { type: "delta"; text: string } | { type: "done" } | { type: "error"; message: string };
 
 const NOT_CONFIGURED: AiStatus = { configured: false };
+const UNREACHABLE: AiStatus = { configured: false, unreachable: true };
 
-/** Whether generation is set up. Resolves to "not configured" if the worker can't be reached. */
+/** Whether generation is set up. Resolves to an `unreachable` status if the worker can't be reached. */
 export const getAiStatus = async (): Promise<AiStatus> => {
 	try {
 		return ((await chrome.runtime.sendMessage({ type: "ai-status" } satisfies AiRuntimeMessage)) as AiStatus | undefined) ?? NOT_CONFIGURED;
 	} catch {
-		return NOT_CONFIGURED;
+		return UNREACHABLE;
 	}
 };
 
@@ -41,9 +44,14 @@ export const setActiveProvider = async (id: string): Promise<AiStatus | undefine
 };
 
 export const openAiSettings = (): void => {
-	chrome.runtime.sendMessage({ type: "open-options" } satisfies AiRuntimeMessage).catch(() => {
-		// Nothing to do if the worker is gone.
-	});
+	try {
+		// After an extension reload `chrome.runtime` is gone and this throws before it can return a promise.
+		chrome.runtime.sendMessage({ type: "open-options" } satisfies AiRuntimeMessage).catch(() => {
+			// Nothing to do if the worker is gone.
+		});
+	} catch {
+		// The page is stale; the window already tells the user to reload it.
+	}
 };
 
 type GenerateHandlers = { onDelta: (text: string) => void; onDone: () => void; onError: (message: string) => void };
