@@ -30,26 +30,26 @@
     "release:prepare": "node scripts/release.cjs prepare",
     "scan-secrets": "node scripts/scan-secrets.cjs",
     "security": "bun run validate-lock && bun run verify-lock && bun run check-csp && bun run scan-secrets",
-    "store-assets": "bun scripts/image-gen-tools/generate-store-assets.ts",
+    "store-assets": "bun run build && bun scripts/image-gen-tools/generate-store-assets.ts",
     "typecheck": "tsc --noEmit",
     "validate-lock": "node scripts/validate-lock.cjs",
     "verify-lock": "node scripts/verify-lock.cjs"
   },
   "dependencies": {
-    "openai": "7.74.0"
+    "openai": "7.80.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@happy-dom/global-registrator": "21.0.4",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "chokidar-cli": "3.0.0",
-    "chrome-types": "0.1.469",
+    "chrome-types": "0.1.470",
     "concurrently": "10.1.0",
-    "opentype.js": "2.0.1",
-    "playwright-core": "1.66.0",
+    "opentype.js": "2.0.2",
+    "playwright-core": "1.66.1",
     "sharp": "0.35.6",
-    "typescript": "7.0.2",
-    "ultracite": "8.3.2"
+    "typescript": "7.1.2",
+    "ultracite": "8.4.1"
   },
   "packageManager": "bun@1.4.5"
 }

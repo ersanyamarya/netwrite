@@ -5,7 +5,8 @@
  *   screenshot-*.png   1280x800  (up to 5, 24-bit PNG, no alpha)
  *   promo-small.png     440x280  (small promo tile)
  *   promo-marquee.png  1400x560  (marquee promo tile, optional)
- * The 128px store icon comes from `bun run icons`.
+ * The 128px store icon comes from `bun run icons`. Reads the built styles and options page in `dist/`,
+ * so run it through `bun run store-assets`, which builds first.
  */
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -105,7 +106,7 @@ ${badge(logo, 112)}
 
 async function main() {
 	await mkdir(OUT_DIR, { recursive: true });
-	const styles = await readFile("public/styles.css", "utf8");
+	const styles = await readFile("dist/styles.css", "utf8");
 	const built = await Bun.build({ entrypoints: ["scripts/image-gen-tools/store-harness.ts"], target: "browser" });
 	if (!built.success) {
 		throw new Error(`Harness build failed:\n${built.logs.join("\n")}`);
@@ -159,7 +160,7 @@ async function main() {
 
 	// 4. Provider settings: the real options page, under a caption
 	const dir = await mkdtemp(join(tmpdir(), "nw-store-"));
-	const optionsUrl = `file://${resolve("public/options.html")}`;
+	const optionsUrl = `file://${resolve("dist/options.html")}`;
 	await writeFile(
 		join(dir, "options.html"),
 		`<!doctype html><body style="margin:0;width:1280px;height:800px;background:#f3f2ef;overflow:hidden;font-family:${FONT}">
@@ -169,9 +170,18 @@ async function main() {
 <header class="cap"><h1>${CAPTIONS.provider[0]}</h1><p>${CAPTIONS.provider[1]}</p></header>
 <iframe src="${optionsUrl}" style="border:0;width:1280px;height:684px;display:block"></iframe></body>`
 	);
+	// The options page is opened as a file, where the extension APIs don't exist: give it empty storage.
+	await page.addInitScript(() => {
+		Object.assign(globalThis, {
+			chrome: {
+				runtime: { sendMessage: async () => undefined },
+				storage: { local: { get: async () => ({}), set: async () => undefined, remove: async () => undefined } },
+			},
+		});
+	});
 	await page.goto(`file://${join(dir, "options.html")}`);
-	await page.frameLocator("iframe").locator("#name").fill("OpenAI");
-	await page.frameLocator("iframe").locator("#base-url").fill("https://api.openai.com/v1");
+	await page.frameLocator("iframe").getByLabel("Name", { exact: true }).fill("OpenAI");
+	await page.frameLocator("iframe").getByLabel("Base URL").fill("https://api.openai.com/v1");
 	await finish(await page.screenshot(), "screenshot-4-providers.png");
 
 	// Promo tiles
