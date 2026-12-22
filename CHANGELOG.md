@@ -2,6 +2,18 @@
 
 Each release's notes are the section for its version. The release workflow copies that section into the GitHub release, so write it before you tag.
 
+## [0.3.2] - 2026-12-22
+
+### Changed
+
+- The privacy text now says that Regenerate and the rewrite buttons also send text to the AI provider you chose, as Generate does.
+- Updated the library that talks to your AI provider.
+
+### Fixed
+
+- If Netwrite updates while a LinkedIn page is open, the window now tells you to reload the page. Before, it said nothing was set up and offered a link that did nothing.
+- The Length label no longer runs into the hint next to it.
+
 ## [0.3.1] - 2026-12-20
 
 ### Changed

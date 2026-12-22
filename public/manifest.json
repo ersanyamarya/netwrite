@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Netwrite",
   "description": "Drafts comments, replies, and connection notes for LinkedIn pages. Bring your own AI provider (optional).",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "content_scripts": [
     {
       "matches": ["https://www.linkedin.com/jobs/*"],
