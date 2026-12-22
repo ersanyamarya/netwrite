@@ -1,6 +1,6 @@
 # Privacy Policy for Netwrite
 
-Last updated: 2026-12-20
+Last updated: 2026-12-22
 
 Netwrite is a Chrome extension that helps you write LinkedIn comments, replies, reposts and connection notes. This page says what it reads, what it keeps, and what leaves your browser.
 
@@ -26,12 +26,12 @@ The API token and the writing samples are encrypted before they are stored. The 
 ## How data is used
 
 - The page text is used to build the prompt you see and can edit.
-- Your provider settings, token and writing samples are used when you click **Generate** or **Load models**.
+- Your provider settings, token and writing samples are used when you click **Generate**, **Regenerate**, a rewrite button or **Load models**.
 - The sign-off name is added to message replies you generate.
 
 ## Third-party services
 
-If you connect an AI provider, Netwrite sends it the prompt you can see and edit, and any writing samples you added, when you click **Generate**. It also contacts the provider's server to list its models when you click **Load models**. The provider is the one you chose, at the address you entered. It may be a hosted service or a server on your own machine. Its own privacy policy applies to what it does with the prompt.
+If you connect an AI provider, Netwrite sends it the prompt you can see and edit, and any writing samples you added, when you click **Generate** or **Regenerate**. A rewrite button also sends the draft being rewritten. It also contacts the provider's server to list its models when you click **Load models**. The provider is the one you chose, at the address you entered. It may be a hosted service or a server on your own machine. Its own privacy policy applies to what it does with the prompt.
 
 If you don't connect a provider, nothing leaves the page. You copy the prompt yourself.
 

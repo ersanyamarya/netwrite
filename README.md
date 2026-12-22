@@ -45,7 +45,7 @@ Netwrite writes drafts. You read them, edit them, and post them yourself.
 
 ## Privacy
 
-- There is no Netwrite server, no account, and no analytics. The only network request the extension makes goes to the AI provider you set up, and only when you click **Generate** or **Load models** on the settings page.
+- There is no Netwrite server, no account, and no analytics. The only network request the extension makes goes to the AI provider you set up, and only when you click **Generate**, **Regenerate** or a rewrite button, or **Load models** on the settings page.
 - What it sends is the prompt you can see and edit before you send it.
 - Your API token and writing samples are kept on this device in the browser's extension storage, encrypted with a key that can't be exported. A copy of the storage files alone does not reveal them. Software or people with access to your browser profile while you are signed in could still use them. They are never synced, and only the background worker reads them, so the scripts running on LinkedIn pages can't.
 - If you don't connect a provider, nothing leaves the page. You copy the prompt yourself.

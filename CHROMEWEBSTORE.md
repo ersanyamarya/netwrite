@@ -1,8 +1,22 @@
 # Chrome Web Store Listing — Netwrite
 
-> Last Updated: 2026-12-20
+> Last Updated: 2026-12-22, for version 0.3.2
 
 This file is the single source for the Chrome Developer Dashboard form. It is not shipped in the extension zip (`bun run package` zips `dist/` only).
+
+## Status and next steps
+
+**Status:** not submitted yet. Nothing has been uploaded to the Chrome Web Store. The package, listing text, images and privacy policy are ready for 0.3.2. Everything left needs the owner's LinkedIn login or Google account.
+
+Do these in order:
+
+1. [ ] **Test 0.3.2 on LinkedIn.** Download `netwrite-v0.3.2.zip` from the [release](https://github.com/ersanyamarya/netwrite/releases/tag/v0.3.2), unzip it, and load the folder at `chrome://extensions` with **Load unpacked**. With the console open, try a comment, a reply, a message thread, a profile and a job page, and generate once with your real provider. `docs/ui-kit-qa.md` has the full checklist.
+2. [ ] **Set up the developer account** in the [dashboard](https://chrome.google.com/webstore/devconsole): register and pay the one-time fee, turn on 2-Step Verification for the Google account, then set and verify the contact email.
+3. [ ] **Create the item.** Upload `netwrite-v0.3.2.zip`, then fill in the form from the sections below: Store Listing, Graphics & Assets, Permissions Justification, Privacy & Data Use, Distribution.
+4. [ ] **Submit for review.** Paste the Review Notes into the test instructions if the form offers them.
+5. [ ] **Record the result here:** set the 0.3.2 status under Version History, and add the store link to the README.
+
+If step 1 finds a bug, fix it, release a new version and upload that zip instead.
 
 ## Store Listing
 
@@ -12,7 +26,9 @@ Netwrite
 
 **Short Description** [REQUIRED]
 
-Drafts LinkedIn comments, replies and connection notes in your voice. Use your own AI provider, or copy the prompt.
+Drafts comments, replies, and connection notes for LinkedIn pages. Bring your own AI provider (optional).
+
+This is the `description` in `public/manifest.json`. The store takes it from the package, so change it there.
 
 **Detailed Description** [REQUIRED]
 
@@ -36,7 +52,7 @@ How to use it
 4. Read the draft, edit it, and post it yourself.
 
 Privacy
-There is no Netwrite server, no account and no analytics. If you don't connect a provider, nothing leaves the page. If you do, Netwrite sends the prompt you can see and edit, only to the provider you chose, and only when you click Generate or Load models. Your API token and writing samples stay on your device, encrypted, and are never synced.
+There is no Netwrite server, no account and no analytics. If you don't connect a provider, nothing leaves the page. If you do, Netwrite sends the prompt you can see and edit, only to the provider you chose, and only when you click Generate, Regenerate, a rewrite button or Load models. A rewrite also sends the draft being rewritten. Your API token and writing samples stay on your device, encrypted, and are never synced.
 
 Netwrite writes drafts. You stay in control of what you post. It is an independent project and is not affiliated with, endorsed by or sponsored by LinkedIn.
 
@@ -45,7 +61,7 @@ Questions and bug reports: https://github.com/ersanyamarya/netwrite/issues
 
 **Category** [REQUIRED]
 
-Social & Communication
+Social Media & Networking
 
 **Single Purpose** [REQUIRED]
 
@@ -74,7 +90,7 @@ English
 3. The connection note form with the 200 or 300 character limit.
 4. The settings page, where an AI provider is added.
 
-The screenshots match the 0.3.0 look. Re-check them against the UI before each submission (user to-do).
+Regenerated on 2026-12-22 from the 0.3.2 UI with `bun run store-assets`, which builds the extension and renders its real windows with made-up content. Run it again after any UI change.
 
 ## Permissions Justification
 
@@ -92,19 +108,19 @@ The screenshots match the 0.3.0 look. Re-check them against the UI before each s
 
 **Does the extension collect user data?** Yes, locally. Nothing is collected by or sent to the developer.
 
-| Data Type                    | Collected?                                        | Transmitted Off-Device?                                                             | Purpose                                          | Shared with Third Parties?              |
-| ---------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
-| Personally identifiable info | Sign-off name you type, stored locally            | No                                                                                  | Signs message replies                            | No                                      |
-| Health info                  | No                                                | No                                                                                  |                                                  |                                         |
-| Financial info               | No                                                | No                                                                                  |                                                  |                                         |
-| Authentication info          | API token you enter, stored encrypted locally     | Sent only to the AI server you chose, as the request's credential                   | Lets the provider you chose accept your requests | No (it goes to the provider you set up) |
-| Personal communications      | Message thread text read after you click          | Only inside the prompt you see, to the AI server you chose, when you click Generate | Writes the reply you asked for                   | No (it goes to the provider you set up) |
-| Location                     | No                                                | No                                                                                  |                                                  |                                         |
-| Web history                  | No                                                | No                                                                                  |                                                  |                                         |
-| User activity                | No                                                | No                                                                                  |                                                  |                                         |
-| Website content              | Post, comments, profile text read after you click | Only inside the prompt you see, to the AI server you chose, when you click Generate | Builds the prompt and writes the draft           | No (it goes to the provider you set up) |
+| Data Type                    | Collected?                                        | Transmitted Off-Device?                                                                                             | Purpose                                          | Shared with Third Parties?              |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
+| Personally identifiable info | Sign-off name you type, stored locally            | No                                                                                                                  | Signs message replies                            | No                                      |
+| Health info                  | No                                                | No                                                                                                                  |                                                  |                                         |
+| Financial info               | No                                                | No                                                                                                                  |                                                  |                                         |
+| Authentication info          | API token you enter, stored encrypted locally     | Sent only to the AI server you chose, as the request's credential                                                   | Lets the provider you chose accept your requests | No (it goes to the provider you set up) |
+| Personal communications      | Message thread text read after you click          | Only inside the prompt you see, to the AI server you chose, when you click Generate, Regenerate or a rewrite button | Writes the reply you asked for                   | No (it goes to the provider you set up) |
+| Location                     | No                                                | No                                                                                                                  |                                                  |                                         |
+| Web history                  | No                                                | No                                                                                                                  |                                                  |                                         |
+| User activity                | No                                                | No                                                                                                                  |                                                  |                                         |
+| Website content              | Post, comments, profile text read after you click | Only inside the prompt you see, to the AI server you chose, when you click Generate, Regenerate or a rewrite button | Builds the prompt and writes the draft           | No (it goes to the provider you set up) |
 
-Writing samples you add are also stored encrypted on the device and sent inside the prompt to your chosen provider on Generate.
+Writing samples you add are also stored encrypted on the device and sent inside the prompt to your chosen provider when you generate or rewrite.
 
 ### Data Use Certification
 
@@ -118,7 +134,7 @@ Writing samples you add are also stored encrypted on the device and sent inside 
 
 https://github.com/ersanyamarya/netwrite/blob/main/docs/privacy.md
 
-This page is live only once `docs/privacy.md` is pushed to `main` (user to-do). Open the URL in a browser before submitting.
+Live: the URL returned 200 on 2026-12-22. It always shows the version on `main`.
 
 ## Distribution
 
@@ -133,7 +149,7 @@ Sanyam Arya
 
 **Contact Email** [REQUIRED]
 
-TODO (user): the email on the developer account, shown publicly on the listing.
+Not set yet (next step 2). It lives on the developer account and is shown publicly on the listing.
 
 **Support URL / Email** [RECOMMENDED]
 
@@ -145,10 +161,12 @@ https://github.com/ersanyamarya/netwrite#readme
 
 ## Version History
 
-| Version | Date       | Changes                                                                                                                                                                                                                                     | Status |
-| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 0.3.0   | 2026-12-16 | A new look with a dark theme that follows LinkedIn; a privacy line in the result window; accessible windows and a single-column settings page; message presets sign with your own name; fewer, clearer choices; copy failures are reported. | Draft  |
-| 0.2.0   | 2026-10-06 | Optional AI generation with your own provider, voice profile, connection notes, reply to a comment, refine and check, profile summary, reposts, quick replies, job description extraction.                                                  | Draft  |
+| Version | Date       | Changes                                                                                                                                                                                                                                     | Status         |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 0.3.2   | 2026-12-22 | A page left open while the extension updates now says to reload; the length label no longer runs into its hint; dependencies updated.                                                                                                       | Next to submit |
+| 0.3.1   | 2026-12-20 | Generation failures show an error instead of waiting forever; content scripts about 60 percent smaller; clearer privacy text.                                                                                                               | Not submitted  |
+| 0.3.0   | 2026-12-16 | A new look with a dark theme that follows LinkedIn; a privacy line in the result window; accessible windows and a single-column settings page; message presets sign with your own name; fewer, clearer choices; copy failures are reported. | Not submitted  |
+| 0.2.0   | 2026-10-06 | Optional AI generation with your own provider, voice profile, connection notes, reply to a comment, refine and check, profile summary, reposts, quick replies, job description extraction.                                                  | Not submitted  |
 
 ## Review Notes
 
@@ -165,51 +183,45 @@ None yet.
 
 ## Pre-publish checklist
 
-Checked 2026-12-20 against `public/manifest.json`, the built zip (`release/netwrite-v0.3.0.zip`) and this file. Pass, or user to-do.
+Checked 2026-12-22 for 0.3.2. Open items are under [Status and next steps](#status-and-next-steps); this list is what already passes.
 
 ### Manifest & Package
 
-- [x] manifest_version is 3.
-- [ ] Version bumped: user to-do. The code and wording changed after v0.3.0 was released (error handling, smaller content scripts, privacy text), so cut 0.3.1 first and upload that zip. The store rejects a version that isn't higher than the published one.
-- [x] Name matches: `Netwrite`.
-- [x] Manifest description is under 132 characters (104). The store short description above is 115.
-- [x] No unnecessary files in the zip: 17 files, all from `dist/`, no source maps, no `CHROMEWEBSTORE.md`, no `docs/`.
-- [x] Zip is far under 2 GB (0.4 MB).
+- [x] manifest_version is 3, and the name is `Netwrite`.
+- [x] Version is 0.3.2. The first upload can be any version; each later one must be higher.
+- [x] Manifest description is 105 characters (limit 132).
+- [x] The zip holds only files from `dist/`: no source maps, no `CHROMEWEBSTORE.md`, no `docs/`. It is 0.4 MB.
 - [x] All manifest paths are relative.
 
 ### Permissions
 
-- [x] Minimum permissions: `storage` only. Hosts are optional and asked per server.
-- [x] Every permission justified above.
-- [x] No unused permissions.
-- [x] `activeTab` and `tabs` not needed: content scripts are matched to `linkedin.com`.
-- [x] Host access justified, including `https://*/*` and `http://*/*` as optional, requested per origin at provider save time.
+- [x] `storage` is the only required permission. `activeTab` and `tabs` aren't needed, because content scripts are matched to `linkedin.com`.
+- [x] Hosts are optional and requested per server when a provider is saved.
+- [x] Every permission is justified above.
 
 ### Store Listing Content
 
-- [x] Detailed description is specific and has no implementation details.
+- [x] The description is specific, with no keyword stuffing or misleading claims.
 - [x] Single purpose is narrow.
-- [x] No misleading claims; the LinkedIn non-affiliation line is included.
-- [x] No keyword stuffing.
-- [x] LinkedIn is named only to say what the extension works on and that it isn't affiliated. User to-do: confirm the name use is acceptable to you.
-- [ ] Contact email: user to-do, set it on the developer account.
+- [x] LinkedIn is named only to say what the extension works on, with a non-affiliation line.
+- [x] The category exists in the current store list.
 
 ### Graphics
 
 - [x] Store icon 128×128 PNG.
-- [x] Four screenshots at 1280×800, a 440×280 small promo tile and a 1400×560 marquee.
-- [ ] Screenshots are current: user to-do, compare them with the 0.3.0 UI.
+- [x] Four screenshots at 1280×800, a 440×280 small promo tile and a 1400×560 marquee, with no alpha channel.
+- [x] Screenshots show the current UI.
 
 ### Privacy & Compliance
 
-- [x] Data disclosure matches the code and `docs/privacy.md` and README "Privacy".
-- [ ] Privacy policy URL is live: user to-do, push `docs/privacy.md` to `main`, then open the URL.
-- [x] `chrome.storage.sync` is not used (only `chrome.storage.local`).
-- [x] No remote code: AI calls send data and receive text; CSP is `script-src 'self'; object-src 'self'` (`bun run check-csp` passes).
-- [x] No obfuscated code; the build is not minified.
+- [x] Data disclosure matches the code, `docs/privacy.md` and the README "Privacy" section.
+- [x] The privacy policy URL is live.
+- [x] Only `chrome.storage.local` is used, never `chrome.storage.sync`.
+- [x] No remote code: AI calls send data and receive text. CSP is `script-src 'self'; object-src 'self'` (`bun run check-csp`).
+- [x] The code is not obfuscated or minified.
 
 ### Functionality
 
-- [ ] Load `dist/` unpacked in Chrome and test on a LinkedIn feed, a profile and a message thread with the console open: user to-do (needs your LinkedIn login).
-- [x] Typecheck, 265 tests, format, security scan and package pass.
-- [x] Handles missing setup: with no provider, Generate shows "AI generation isn't set up yet" and the Copy path still works. A failure while loading settings now ends with an error message instead of waiting forever.
+- [x] Typecheck, 272 tests, format, security scan and package pass.
+- [x] The built service worker streams a reply, and reports a rejected token, against a local test server with `openai` 7.80.0.
+- [x] With no provider, the Copy path still works. A failure while loading settings ends with an error message.
