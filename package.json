@@ -36,7 +36,7 @@
     "verify-lock": "node scripts/verify-lock.cjs"
   },
   "dependencies": {
-    "openai": "7.74.0"
+    "openai": "7.79.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
