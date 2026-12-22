@@ -48,7 +48,7 @@
     "opentype.js": "2.0.1",
     "playwright-core": "1.66.0",
     "sharp": "0.35.6",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "ultracite": "8.3.2"
   },
   "packageManager": "bun@1.4.5"
