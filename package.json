@@ -46,7 +46,7 @@
     "chrome-types": "0.1.469",
     "concurrently": "10.1.0",
     "opentype.js": "2.0.1",
-    "playwright-core": "1.66.0",
+    "playwright-core": "1.66.1",
     "sharp": "0.35.6",
     "typescript": "7.0.2",
     "ultracite": "8.3.2"
