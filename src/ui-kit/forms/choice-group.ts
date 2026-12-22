@@ -42,7 +42,7 @@ type Variant = "pills" | "segmented";
 
 const CLASSES: Record<Variant, { root: string; track: string; option: string; input: string; legend: string }> = {
 	pills: { root: "nw-pills", track: "nw-pills__track", option: "nw-pill", input: "nw-pill__input", legend: "nw-pills__header" },
-	segmented: { root: "nw-segmented", track: "nw-segmented__track", option: "nw-segmented__option", input: "nw-segmented__input", legend: "nw-label" },
+	segmented: { root: "nw-segmented", track: "nw-segmented__track", option: "nw-segmented__option", input: "nw-segmented__input", legend: "nw-pills__header" },
 };
 
 const buildGroup = <T extends string>(

@@ -117,6 +117,16 @@ describe("segmented and pillGroup", () => {
 		expect(group.getValue()).toBe("medium");
 	});
 
+	test("both variants lay the legend and its hint out as a header row, so the two never run together", () => {
+		for (const create of [segmented, pillGroup]) {
+			const legend = create({ legend: "Length", hint: "Word limit", options, value: "medium" }).el.querySelector("legend");
+			expect(legend?.classList.contains("nw-pills__header")).toBe(true);
+			expect(legend?.classList.contains("nw-label")).toBe(false);
+			expect(legend?.querySelector(".nw-label")?.textContent).toBe("Length");
+			expect(legend?.querySelector(".nw-hint")?.textContent).toBe("Word limit");
+		}
+	});
+
 	test("arrow keys move the choice and focus, wrap around, and fire change", () => {
 		const group = segmented({ legend: "Length", options, value: "long" });
 		document.body.append(group.el);

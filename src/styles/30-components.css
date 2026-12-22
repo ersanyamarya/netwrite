@@ -283,10 +283,7 @@
 }
 
 .nw-segmented > legend {
-	padding: 0;
 	margin-bottom: var(--nw-space-2);
-	font-size: var(--nw-font-sm);
-	font-weight: 600;
 }
 
 .nw-segmented__track {
