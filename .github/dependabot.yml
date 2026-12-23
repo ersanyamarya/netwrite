@@ -7,18 +7,18 @@ updates:
     open-pull-requests-limit: 5
     groups:
       lint:
-        patterns: ["@biomejs/biome", "ultracite"]
+        patterns: [ "@biomejs/biome", "ultracite" ]
       types:
-        patterns: ["@types/*", "chrome-types"]
+        patterns: [ "@types/*", "chrome-types" ]
       # Catch-alls come last: a dependency joins the first group it matches, so the named groups above keep theirs.
       # Everything else that is a minor or patch bump arrives as one pull request; a major bump stays its own pull request.
       minor-and-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+        patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     groups:
       actions:
-        patterns: ["*"]
+        patterns: [ "*" ]
