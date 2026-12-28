@@ -19,6 +19,11 @@ screens:
     open: options.html
     steps:
       - waitFor: { text: Local model, nth: 0 }
+  # The page the extension works on, with its button on the post, before anything is opened.
+  - name: feed
+    open: "https://www.linkedin.com/feed/"
+    steps:
+      - waitFor: { label: Draft a comment }
   - name: comment
     open: "https://www.linkedin.com/feed/"
     steps:
