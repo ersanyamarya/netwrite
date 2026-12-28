@@ -1,0 +1,40 @@
+# Screenshots and a web clip of the built extension on made-up data. Build first (`bun run build`), then
+# `stack-capture run`. The extension runs in a temporary Chromium profile.
+version: 1
+app: netwrite
+driver: playwright
+output: out/capture
+playwright:
+  extension: dist
+  routes:
+    "https://www.linkedin.com/feed/": capture/linkedin-feed.html
+demo:
+  method: storage
+  wipesAppData: false
+  seed: capture/seed.js
+devices:
+  browser: { kind: browser, size: [1280, 800] }
+screens:
+  - name: options
+    open: options.html
+    steps:
+      - waitFor: { text: Local model, nth: 0 }
+  - name: comment
+    open: "https://www.linkedin.com/feed/"
+    steps:
+      - tap: { label: Draft a comment }
+      - waitFor: { text: Comment on this post }
+journeys:
+  - name: draft-a-comment
+    steps:
+      - open: "https://www.linkedin.com/feed/"
+      - wait: 1000
+      - tap: { label: Draft a comment }
+      - waitFor: { text: Comment on this post }
+      - wait: 1200
+      - type: "Small batches made our rollbacks boring too."
+      - wait: 1000
+      - tap: { text: Generate prompt }
+      - wait: 2000
+    outputs:
+      - { profile: web-clip, device: browser, theme: light }

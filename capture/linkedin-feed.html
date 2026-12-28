@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- A made-up feed shaped like the page Netwrite's content scripts read. `capture.yaml` serves it in place of
+     https://www.linkedin.com/feed/, so nothing is loaded from LinkedIn. It copies no LinkedIn branding. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Feed</title>
+		<style>
+			:root { --page: #f4f2ee; --card: #ffffff; --line: #dedbd5; --text: #1d1d1f; --muted: #63666a; }
+			@media (prefers-color-scheme: dark) {
+				:root { --page: #111315; --card: #1c1f23; --line: #33373d; --text: #eceef0; --muted: #a3a8af; }
+			}
+			body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 -apple-system, sans-serif; }
+			main { display: flex; flex-direction: column; align-items: center; padding: 24px 0; }
+			.post { width: 600px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+			.who { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+			.face { width: 44px; height: 44px; border-radius: 50%; background: #7a8ba6; color: #fff; display: grid; place-items: center; font-weight: 600; }
+			.who small, .count, .comment small { color: var(--muted); display: block; }
+			.count { padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+			.editor { border: 1px solid var(--line); border-radius: 22px; padding: 9px 16px; min-height: 22px; color: var(--muted); }
+			.comment { margin-top: 14px; }
+		</style>
+	</head>
+	<body>
+		<main></main>
+		<!-- Added after the load, as a real feed does: the content scripts react to changes to the page. -->
+		<template>
+			<div role="listitem">
+				<div class="post" data-view-name="feed-full-update">
+					<div class="who">
+						<div class="face">BO</div>
+						<div><strong>Ben Okafor</strong><small>Engineering lead at Northwind</small></div>
+					</div>
+					<div data-view-name="feed-commentary">
+						<span data-testid="expandable-text-box">We cut our release cycle from two weeks to two days by deleting meetings, not by adding tools. The biggest lesson: small batches expose problems while they are still cheap to fix.</span>
+					</div>
+					<div class="count"><a><span>48 reactions</span></a></div>
+					<div>
+						<div class="editor" contenteditable="true" role="textbox" aria-label="Text editor for creating comment"></div>
+					</div>
+					<div data-testid="post-commentList">
+						<div class="comment">
+							<strong>Lena Hoffmann</strong>
+							<div data-view-name="comment-commentary"><span data-testid="expandable-text-box">Did the on-call load change once releases got smaller?</span></div>
+						</div>
+						<div class="comment">
+							<strong>Mateo Silva</strong>
+							<div data-view-name="comment-commentary"><span data-testid="expandable-text-box">We did the same last year. Fewer approvals mattered more than faster CI.</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</template>
+		<script>
+			setTimeout(() => document.querySelector("main").append(document.querySelector("template").content), 500);
+		</script>
+	</body>
+</html>
