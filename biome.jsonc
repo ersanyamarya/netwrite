@@ -24,6 +24,10 @@
   },
   "linter": {
     "rules": {
+      "performance": {
+        // Its fix swaps innerText for textContent, which drops the line breaks `visibleText` (src/lib/text.ts) reads LinkedIn's pages by.
+        "useDomNodeTextContent": "off"
+      },
       "style": {
         // Object shapes are `type`, not `interface` (the same retune the gentlemans-stack shared config makes).
         "useConsistentTypeDefinitions": {

@@ -1,4 +1,4 @@
-import { DOM, normalizeWhitespace } from "../lib";
+import { DOM, normalizeWhitespace, visibleText } from "../lib";
 import { startHostTheme } from "../lib/host-theme";
 import { createIdeaButton, createTextModal } from "../ui";
 
@@ -20,7 +20,13 @@ const findSaveButtons = (): Element[] =>
 
 startHostTheme();
 
+// LinkedIn is a single-page app, so this script runs on every page and checks the path on each DOM change.
+const isJobsPage = (): boolean => location.pathname.startsWith("/jobs/");
+
 const observer = new MutationObserver(() => {
+	if (!isJobsPage()) {
+		return;
+	}
 	for (const saveButton of findSaveButtons()) {
 		attachIdeaButton(saveButton);
 	}
@@ -41,14 +47,14 @@ const getPreferenceText = (): string => {
 const getJobDescriptionBody = (): string => {
 	const element = queryFirst(DOM.SELECTORS.JOB_DESCRIPTION_BODY_SELECTORS);
 	if (element) {
-		return ((element as HTMLElement).textContent ?? element.textContent ?? "").trim();
+		return visibleText(element);
 	}
 
 	// Structural fallback: LinkedIn sometimes serves the job page with none of the classnames
 	// above (no stable hooks at all beyond the generic rich-text component's test id).
 	const textBoxes = Array.from(document.querySelectorAll(DOM.SELECTORS.EXPANDABLE_TEXT_BOX));
 	return textBoxes
-		.map((el) => normalizeWhitespace((el as HTMLElement).textContent ?? el.textContent))
+		.map(visibleText)
 		.filter((text) => text.length > 0)
 		.join("\n\n");
 };

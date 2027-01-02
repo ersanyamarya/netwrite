@@ -1,24 +1,23 @@
-import { DOM, normalizeWhitespace } from "../../lib";
+import { DOM, normalizeWhitespace, visibleText } from "../../lib";
 
 const isOnMessagingThreadRoute = (): boolean => window.location.pathname.startsWith("/messaging/thread/");
 
 /**
- * Checks if the current page is a messaging thread.
+ * True when `editor` writes a message: on the Messaging page, or inside a chat pop-up. A comment box on a
+ * page that merely has a chat open is not one.
  */
-export const isMessagingThread = (): boolean => {
-	if (isOnMessagingThreadRoute()) {
-		return true;
-	}
-	return document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER) !== null;
-};
+export const isMessagingEditor = (editor: Element): boolean => isOnMessagingThreadRoute() || editor.closest(DOM.SELECTORS.MESSAGING_EDITOR_SCOPE) !== null;
+
+/** The conversation `editor` belongs to, so the right one is read when several chats are open. */
+const findThreadContainer = (editor: Element): Element | null =>
+	editor.closest(DOM.SELECTORS.MESSAGING_CONVERSATION) ?? document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER);
 
 /**
  * Extracts the sender name from a messaging thread.
  * Returns the name of the other participant.
  */
-export const extractSenderName = (scope?: Element): string => {
-	// Prefer the thread that contains the editor, so the right name is used when several chat pop-ups are open.
-	const threadContainer = scope?.closest(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER) ?? document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER);
+export const extractSenderName = (editor: Element): string => {
+	const threadContainer = findThreadContainer(editor);
 	if (!threadContainer) {
 		return "";
 	}
@@ -33,12 +32,14 @@ export const extractSenderName = (scope?: Element): string => {
 	return normalizeWhitespace(fallbackHeading?.textContent);
 };
 
-const extractMessageSenderNameRaw = (messageEvent: Element): string => {
+/** The sender named on this message, or `previous`: LinkedIn names only the first of several messages in a row. */
+const extractMessageSenderName = (messageEvent: Element, previous: string): string => {
 	const senderLinks = Array.from(messageEvent.querySelectorAll(DOM.SELECTORS.MESSAGING_SENDER_NAME));
 
 	// Fallback: if LinkedIn changes the meta markup, try a broader search but avoid @mention links
 	// inside the message body.
-	const fallbackLinks = senderLinks.length ? [] : Array.from(messageEvent.querySelectorAll("a[href*='/in/']")).filter((a) => a.closest("p") === null);
+	const fallbackLinks =
+		senderLinks.length || previous ? [] : Array.from(messageEvent.querySelectorAll("a[href*='/in/']")).filter((a) => a.closest("p") === null);
 
 	const linksToConsider = senderLinks.length > 0 ? senderLinks : fallbackLinks;
 
@@ -50,74 +51,37 @@ const extractMessageSenderNameRaw = (messageEvent: Element): string => {
 
 	// biome-ignore lint/style/useAtIndex: <-- prefer at() here but TS target is ES2020 -->
 	const last = candidates.length > 0 ? candidates[candidates.length - 1] : undefined;
-	return last ?? "Unknown";
+	return last ?? (previous || "Unknown");
 };
 
-const getMessagingThreadElements = (): {
-	readonly threadContainer: Element;
-	readonly messageEvents: readonly Element[];
-} | null => {
-	const threadContainer = document.querySelector(DOM.SELECTORS.MESSAGING_THREAD_CONTAINER);
-	if (!threadContainer) {
-		return null;
-	}
-
-	const messageList = threadContainer.querySelector(DOM.SELECTORS.MESSAGING_MESSAGE_LIST);
-	if (!messageList) {
-		return null;
-	}
-
-	const messageEvents = Array.from(messageList.querySelectorAll(DOM.SELECTORS.MESSAGING_MESSAGE_EVENT));
-
-	return { threadContainer, messageEvents };
-};
-
-const extractMessageText = (messageEvent: Element): string => {
-	const paragraphs = Array.from(messageEvent.querySelectorAll("p"));
-	const text = paragraphs
-		.map((p) => normalizeWhitespace((p as HTMLElement).textContent ?? p.textContent))
-		.filter((t) => t.length > 0)
+const extractMessageText = (messageEvent: Element): string =>
+	Array.from(messageEvent.querySelectorAll("p"))
+		.map(visibleText)
+		.filter((text) => text.length > 0)
 		.join("\n");
-	return text;
-};
 
-/**
- * Extracts the last 3 messages from a messaging thread.
- */
-const extractLastThreeMessages = (): ReadonlyArray<{
-	sender: string;
-	text: string;
-}> => {
-	const thread = getMessagingThreadElements();
-	if (!thread) {
-		return [];
+type ThreadMessage = { sender: string; text: string };
+
+const LAST_MESSAGES = 3;
+
+const extractLastMessages = (editor: Element): readonly ThreadMessage[] => {
+	const messageList = findThreadContainer(editor)?.querySelector(DOM.SELECTORS.MESSAGING_MESSAGE_LIST);
+	const messages: ThreadMessage[] = [];
+	let sender = "";
+	for (const event of messageList?.querySelectorAll(DOM.SELECTORS.MESSAGING_MESSAGE_EVENT) ?? []) {
+		const text = extractMessageText(event);
+		if (text) {
+			sender = extractMessageSenderName(event, sender);
+			messages.push({ sender, text });
+		}
 	}
-
-	const isNotNull = <T>(value: T | null): value is T => value !== null;
-
-	return thread.messageEvents
-		.map((event) => {
-			const senderName = extractMessageSenderNameRaw(event);
-			const content = extractMessageText(event);
-			return content
-				? {
-						sender: senderName,
-						text: content,
-					}
-				: null;
-		})
-		.filter(isNotNull)
-		.slice(-3);
+	return messages.slice(-LAST_MESSAGES);
 };
 
 /**
- * Extracts messaging thread details: sender name and last 3 messages.
+ * Extracts the other person's name and the last 3 messages of the conversation `editor` belongs to.
  */
-export const extractMessagingThreadDetails = (): {
-	senderName: string;
-	messages: ReadonlyArray<{ sender: string; text: string }>;
-} => {
-	const senderName = extractSenderName();
-	const messages = extractLastThreeMessages();
-	return { senderName, messages };
-};
+export const extractMessagingThreadDetails = (editor: Element): { senderName: string; messages: readonly ThreadMessage[] } => ({
+	senderName: extractSenderName(editor),
+	messages: extractLastMessages(editor),
+});

@@ -1,4 +1,4 @@
-import { DOM } from "../../lib";
+import { DOM, visibleText } from "../../lib";
 
 /**
  * Finds the feed container that owns the given anchor element (a comment editor or a
@@ -73,7 +73,10 @@ const findCommentTextElements = (container: Element): Element[] => {
 	return commentList ? Array.from(commentList.querySelectorAll(DOM.SELECTORS.EXPANDABLE_TEXT_BOX)) : [];
 };
 
-const textOf = (element: Element): string => (element.textContent ?? "").trim();
+// "… more" toggle label that trails a clamped post or comment.
+const MORE_TOGGLE_SUFFIX = /…\s*more$/u;
+
+const textOf = (element: Element): string => visibleText(element).replace(MORE_TOGGLE_SUFFIX, "").trim();
 
 /**
  * Extracts comment text from the comment list within the same feed item.
@@ -118,12 +121,7 @@ export const extractReplyTarget = (anchor: Element): string | undefined => {
  */
 export const extractPostContent = (anchor: Element): string => {
 	const commentaryTextElement = findCommentaryTextElement(anchor);
-	if (!commentaryTextElement) {
-		return "";
-	}
-
-	// Directly return trimmed text content of the found element.
-	return (commentaryTextElement.textContent ?? "").trim();
+	return commentaryTextElement ? textOf(commentaryTextElement) : "";
 };
 
 /**

@@ -1,5 +1,5 @@
 import type { Profile } from "../lib";
-import { DOM, loadVoiceSamples, normalizeWhitespace, ProfileSchema, UI } from "../lib";
+import { DOM, loadVoiceSamples, normalizeWhitespace, ProfileSchema, UI, visibleText } from "../lib";
 import { startHostTheme } from "../lib/host-theme";
 import { buildConnectionNotePrompt, buildProfileSummaryPrompt } from "../prompt";
 import { createConnectionNoteModal, createIdeaButton, createTextModal } from "../ui";
@@ -96,7 +96,7 @@ const getSectionLines = (section: HTMLElement | undefined): string[] => {
 	if (!section) {
 		return [];
 	}
-	const lines = section.textContent.split("\n").map(normalizeWhitespace).filter(Boolean).slice(1);
+	const lines = visibleText(section).split("\n").filter(Boolean).slice(1);
 	return lines.filter((line, i) => !NOISE_PATTERN.test(line) && line !== lines[i - 1]);
 };
 
@@ -128,7 +128,7 @@ const getRecentPosts = (): string[] => {
 		return [];
 	}
 	return Array.from(activity.querySelectorAll(DOM.SELECTORS.EXPANDABLE_TEXT_BOX))
-		.map((box) => truncate(normalizeWhitespace(box.textContent).replace(MORE_TOGGLE_SUFFIX, "")))
+		.map((box) => truncate(normalizeWhitespace(visibleText(box)).replace(MORE_TOGGLE_SUFFIX, "")))
 		.filter((text) => text.length > 0)
 		.slice(0, MAX_ACTIVITY_ITEMS);
 };

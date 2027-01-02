@@ -12,7 +12,7 @@ type Manifest = {
 	name?: string;
 	version?: string;
 	manifest_version?: number;
-	content_scripts?: { js?: string[]; css?: string[] }[];
+	content_scripts?: { matches?: string[]; exclude_matches?: string[]; js?: string[]; css?: string[] }[];
 	background?: { service_worker?: string };
 	options_ui?: { page?: string };
 };
@@ -46,6 +46,14 @@ describe("dist/manifest.json", () => {
 		expect(manifest.name).toBeTruthy();
 		expect(manifest.version).toMatch(SEMVER_LIKE);
 		expect(manifest.manifest_version).toBe(3);
+	});
+
+	test("every content script runs on all of LinkedIn, because moving between its sections doesn't load a new page", () => {
+		const manifest = readJson<Manifest>(join(DIST, "manifest.json"));
+		for (const script of manifest.content_scripts ?? []) {
+			expect(script.matches).toEqual(["https://www.linkedin.com/*"]);
+			expect(script.exclude_matches).toBeUndefined();
+		}
 	});
 
 	test("every file it references exists in dist/", () => {

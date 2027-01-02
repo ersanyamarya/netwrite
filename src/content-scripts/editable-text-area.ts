@@ -30,7 +30,7 @@ import {
 	extractReplyTarget,
 	extractSenderName,
 	findReactionsCountAnchors,
-	isMessagingThread,
+	isMessagingEditor,
 	readSignedInName,
 } from "./extract";
 
@@ -58,6 +58,11 @@ const observer = new MutationObserver(() => {
 	)) {
 		editableTextArea.setAttribute(DOM.ATTR.DATA_MUTATED, "true");
 		addIdeaButton(editableTextArea);
+	}
+
+	// Job lists also use list items, and nothing there can be reposted.
+	if (location.pathname.startsWith("/jobs/")) {
+		return;
 	}
 
 	for (const anchor of findReactionsCountAnchors()) {
@@ -91,7 +96,7 @@ const attachButtonToCommentRow = (editableTextArea: Element, button: HTMLButtonE
  * Detects if we're on a messaging thread or a regular post and extracts accordingly.
  */
 const openMessagingPromptModal = async (editableTextArea: Element) => {
-	const { senderName, messages } = extractMessagingThreadDetails();
+	const { senderName, messages } = extractMessagingThreadDetails(editableTextArea);
 	if (!senderName && messages.length === 0) {
 		showNotice({ title: "Couldn't read this conversation", message: "Wait for the messages to finish loading, then click the bulb again.", tone: "error" });
 		return;
@@ -218,7 +223,7 @@ const attachRepostIdeaButton = (anchor: Element) => {
  * pop-ups) it opens the quick-replies panel; elsewhere it starts the comment prompt flow.
  */
 const addIdeaButton = (editableTextArea: Element) => {
-	const isMessaging = isMessagingThread();
+	const isMessaging = isMessagingEditor(editableTextArea);
 	let quickReplies: QuickRepliesPanel | undefined;
 	let signerName = "";
 

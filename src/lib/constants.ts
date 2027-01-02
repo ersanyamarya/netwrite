@@ -32,6 +32,10 @@ export const DOM = {
 		SIGNED_IN_NAME_IMAGES: ["img.global-nav__me-photo", ".global-nav__me img[alt]"],
 		// Messaging thread selectors
 		MESSAGING_THREAD_CONTAINER: ".msg-thread",
+		/** One conversation: the open thread on the Messaging page, or a chat pop-up. */
+		MESSAGING_CONVERSATION: ".msg-thread, .msg-overlay-conversation-bubble",
+		/** Anything that marks an editor inside it as a message box rather than a comment box. */
+		MESSAGING_EDITOR_SCOPE: ".msg-thread, .msg-overlay-conversation-bubble, .msg-form",
 		MESSAGING_THREAD_PARTNER_NAME: ".msg-thread__link-to-profile h2",
 		MESSAGING_MESSAGE_LIST: "ul.msg-s-message-list-content",
 		MESSAGING_MESSAGE_EVENT: "li.msg-s-message-list__event",
