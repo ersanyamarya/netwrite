@@ -14,7 +14,8 @@
   "type": "module",
   "module": "index.ts",
   "scripts": {
-    "brand": "node tools/image-gen-tools/brand.ts",
+    "brand": "brand-assets brand",
+    "brand:check": "brand-assets brand --check",
     "build": "bun run clean && mkdir dist && bun run copy && bun run build:css && bun build --target browser --format iife --root . src/content-scripts/editable-text-area.ts src/content-scripts/profile.ts src/content-scripts/job-description.ts src/background/service-worker.ts src/options/options.ts --outdir dist",
     "build:css": "node scripts/build-css.cjs",
     "check-csp": "node scripts/check-manifest-csp.cjs",
@@ -40,12 +41,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@gentlemans-stack/brand-assets": "^2.0.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@types/bun": "1.5.0",
     "chokidar-cli": "3.0.0",
     "chrome-types": "0.1.470",
     "concurrently": "10.1.0",
-    "opentype.js": "2.0.2",
     "playwright-core": "1.66.1",
     "sharp": "0.35.6",
     "typescript": "7.1.2",

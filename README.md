@@ -4,6 +4,8 @@
 
 <h1 align="center">Netwrite</h1>
 
+[![Uses Gentleman's Stack tools](https://gentlemans-stack.sanyamarya.com/badges/uses-tools.svg)](https://gentlemans-stack.sanyamarya.com/)
+
 <p align="center">
 	Draft comments, replies, and connection notes for LinkedIn, in your own voice.<br>
 	Bring your own AI provider, or just copy the prompt into any chat.

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@gentlemans-stack/brand-assets/schemas/brand-identity.schema.json",
+  "colors": {
+    "accent": "accent",
+    "text": "ink"
+  },
+  "font": "sans",
+  "mark": "mark.svg",
+  "name": "Netwrite"
+}
