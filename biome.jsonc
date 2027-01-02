@@ -4,6 +4,8 @@
   "files": {
     "includes": [
       // `bun run brand:check` compares the exact text of the files it draws from docs/brand/mark.svg.
+      // A stand-in for a LinkedIn page: it copies their markup, faults included.
+      "!capture/linkedin-feed.html",
       "!docs/brand/lockup.svg",
       "!docs/brand/logo.svg",
       "!docs/brand/wordmark.svg"

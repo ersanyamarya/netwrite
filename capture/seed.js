@@ -15,8 +15,5 @@ chrome.storage.local.set({
 		],
 	},
 	signerName: "Ava Fischer",
-	voiceSamples: [
-		"Nice write-up. We saw the same thing once reviews had a one day limit.",
-		"Curious how you handled the first two weeks. Ours were bumpy.",
-	],
+	voiceSamples: ["Nice write-up. We saw the same thing once reviews had a one day limit.", "Curious how you handled the first two weeks. Ours were bumpy."],
 });

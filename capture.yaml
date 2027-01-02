@@ -13,7 +13,7 @@ demo:
   wipesAppData: false
   seed: capture/seed.js
 devices:
-  browser: { kind: browser, size: [1280, 800] }
+  browser: { kind: browser, size: [ 1280, 800 ] }
 screens:
   - name: options
     open: options.html
