@@ -86,7 +86,7 @@ Do the whole list once in **light** and once in **dark** (LinkedIn: profile menu
 - [ ] **C-1 Quick replies.** Open a thread (Messaging page, then a chat pop-up). The button is named **Quick replies** (and shows that text beside the bulb until first used). It opens a panel above the composer with four chips and **More replies (2)**; hovering or tabbing to a chip previews it; choosing one inserts it into the message box and closes the panel. Nothing is sent.
 - [ ] **C-2 Sign-off with a name.** In the options set "Name for sign-offs" to your name. Insert a preset: it ends with `Regards,` and your name (or `Best, <first name>` for the Not yet preset).
 - [ ] **C-3 Sign-off without a name.** Clear the name. If LinkedIn shows your name on the page, presets use it; if not, they end with no signature. Never anyone else's name.
-- [ ] **C-4 More options.** In the panel choose More options. "Reply to message" opens. Context card shows who wrote last. Presets show four plus **More presets (2)**. Choose **Generate a prompt**: Tone four plus More tones, Length, Intent (reads "Check if it's a fit"), and a **More options** disclosure holding Formality, call-to-action and extras.
+- [ ] **C-4 More options.** In the panel choose More options. "Reply to message" opens. Context card shows who wrote last. Presets show four plus **More presets (2)**. Choose **Generate a prompt**: Tone four plus More tones, Length, Intent (reads "Check if it's a fit"), and a **More options** disclosure holding Formality and call-to-action. **Your context** is the first field, above Tone, and is not inside More options.
 - [ ] **C-5 One-person thread.** In a thread with only one person, the form shows only Replying to.
 
 ### D. Profiles and jobs

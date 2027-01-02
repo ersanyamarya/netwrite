@@ -1,6 +1,6 @@
 import type { MessagePromptOptions, Messages } from "../lib";
 import { normalizeWhitespace } from "../lib";
-import { asFencedBlock, buildExtraInstructionsBlock, buildToneBlock, joinSections } from "./prompt-utils";
+import { asFencedBlock, buildToneBlock, joinSections } from "./prompt-utils";
 import { buildSystemBlock } from "./system-instructions";
 
 /**
@@ -53,6 +53,12 @@ const buildMessagesBlock = (messages: readonly { sender: string; text: string }[
 	return asFencedBlock("Conversation (oldest first)", lines);
 };
 
+/** The user's own context, fenced. Omitted when empty. */
+const buildContextBlock = (yourContext: string | undefined): string =>
+	yourContext?.trim()
+		? asFencedBlock("My context (what I want to say and what you should know; build the message around this, it matters most)", yourContext)
+		: "";
+
 const lengthGuidance: Record<string, string> = {
 	short: "One or two sentences.",
 	medium: "Two to four sentences.",
@@ -88,12 +94,12 @@ const buildPromptParts = (data: Messages, options: MessagePromptOptions): readon
 	buildSystemBlock({ voiceSamples: options.voiceSamples }),
 	buildTaskBlock(options.recipientName, data.senderName),
 	buildMessagesBlock(data.messages, options),
+	buildContextBlock(options.yourContext),
 	buildGuidanceBlock("Goal", intentGuidance, options.intent),
 	buildToneBlock(options.tone),
 	buildGuidanceBlock("Formality", formalityGuidance, options.formality),
 	buildGuidanceBlock("Length", lengthGuidance, options.length),
 	buildCTABlock(options.includeCTA),
-	buildExtraInstructionsBlock(options.extraInstructions),
 	buildOutputBlock(),
 ];
 

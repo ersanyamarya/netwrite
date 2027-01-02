@@ -251,6 +251,7 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 		}
 	};
 
+	const answerSubtitle = onInsert ? "Rewrite it below if you like, then insert it into LinkedIn." : "Rewrite it below if you like, then copy it into LinkedIn.";
 	const promptLabel = generate ? "Prompt · editable" : "Details";
 
 	/** Counts for whatever is showing; with no answer text, the status ("Generating...", "Stopped", "Failed"). */
@@ -268,6 +269,8 @@ export const openResultView = ({ flow, title, subtitle, generate, onBack, onInse
 			current: state.step,
 		});
 		label.textContent = inAnswer ? `Answer · ${state.aiStatus?.providerName} · ${state.aiStatus?.model}` : promptLabel;
+		dialog.setTitle(inAnswer ? "Your draft" : title);
+		dialog.setDescription(inAnswer ? answerSubtitle : subtitle);
 		promptInput.hidden = inAnswer;
 		answerPanel.hidden = !inAnswer;
 		refineBar.hidden = !inAnswer;

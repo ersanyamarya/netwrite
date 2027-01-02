@@ -18,7 +18,7 @@ import {
 	textArea,
 	toggleSwitch,
 } from "../ui-kit";
-import { extraInstructionsField, hasText } from "./compose-fields";
+import { hasText, yourTakeField } from "./compose-fields";
 
 type MessageReplyMode = "preset" | "prompt";
 
@@ -156,21 +156,22 @@ const contextCard = () => {
 	return { el: card, update };
 };
 
-/** Who "You are" and "Replying to" start as: you are the participant who isn't the thread's sender. */
-const defaultNames = (participants: readonly string[], senderName: string) => {
-	const yourName = participants.find((n) => normalizeWhitespace(n) !== senderName) ?? "";
+/** Who "You are" and "Replying to" start as: you are the participant with your saved name, else the one who isn't the thread's sender. */
+const defaultNames = (participants: readonly string[], senderName: string, signerName: string) => {
+	const isYou = (name: string) => name !== senderName && name === normalizeWhitespace(signerName);
+	const yourName = participants.find(isYou) ?? participants.find((n) => n !== senderName) ?? "";
 	const recipient = senderName || (participants.find((n) => n !== yourName) ?? "");
 	return { yourName, recipient };
 };
 
 /** In a one-person thread there is nothing to choose: only "Replying to" is shown, locked to that person. */
-const createNameSelects = (participants: readonly string[], senderName: string) => {
+const createNameSelects = (participants: readonly string[], senderName: string, signerName: string) => {
 	if (participants.length === 1) {
 		const recipientSelect = select(participants, participants[0]);
 		recipientSelect.disabled = true;
 		return { yourNameSelect: undefined, recipientSelect };
 	}
-	const { yourName, recipient } = defaultNames(participants, senderName);
+	const { yourName, recipient } = defaultNames(participants, senderName, signerName);
 	return {
 		yourNameSelect: select(participants, yourName),
 		recipientSelect: select(
@@ -210,6 +211,11 @@ const createPresetControls = () => {
 };
 
 const createPromptControls = () => {
+	const context = yourTakeField(
+		"This shapes the reply most",
+		"What do you want to say, and what should the AI know? e.g. I'm interested, but only free after Tuesday",
+		"Your context"
+	);
 	const tone = pillGroup<Tone>({
 		legend: "Tone",
 		options: toOptions(ALLOWED_TONES),
@@ -222,15 +228,9 @@ const createPromptControls = () => {
 	const intent = segmented<Intent>({ legend: "Intent", options: toOptions(ALLOWED_INTENTS, INTENT_LABELS), value: ALLOWED_INTENTS[0], hint: INTENT_HINT });
 	const formality = segmented<Formality>({ legend: "Formality", options: toOptions(ALLOWED_FORMALITIES), value: "medium", hint: FORMALITY_HINT });
 	const cta = toggleSwitch({ title: "Include a call-to-action", description: "Ends the reply with a clear next step" });
-	const extra = extraInstructionsField("e.g. mention I'm free next Tuesday afternoon");
-	const more = el("details", { className: "nw-disclosure" }, [
-		el("summary", { className: "nw-disclosure__summary" }, ["More options"]),
-		formality.el,
-		cta.el,
-		extra.el,
-	]);
-	const section = el("div", { className: "nw-compose__section" }, [tone.el, length.el, intent.el, more]);
-	return { tone, length, intent, formality, cta, extraInput: extra.input, section };
+	const more = el("details", { className: "nw-disclosure" }, [el("summary", { className: "nw-disclosure__summary" }, ["More options"]), formality.el, cta.el]);
+	const section = el("div", { className: "nw-compose__section" }, [context.el, tone.el, length.el, intent.el, more]);
+	return { tone, length, intent, formality, cta, contextInput: context.input, section };
 };
 
 type PromptControls = ReturnType<typeof createPromptControls>;
@@ -245,7 +245,7 @@ const buildPromptOptions = (controls: PromptControls, yourName: string, recipien
 	intent: controls.intent.getValue(),
 	formality: controls.formality.getValue(),
 	includeCTA: controls.cta.isOn() || undefined,
-	extraInstructions: orUndefined(controls.extraInput.value),
+	yourContext: controls.contextInput.value.trim() || undefined,
 });
 
 /** Template text for the preset with this id, or the first preset's. */
@@ -255,12 +255,12 @@ const toSelectOptions = (names: readonly string[]): SelectOption[] => names.map(
 
 /**
  * Opens a dialog for replying to LinkedIn message threads: either a preset reply inserted into
- * the message box, or a prompt for an LLM built from tone, length, intent and formality.
+ * the message box, or a prompt for an LLM built from the user's own context, tone, length, intent and formality.
  */
 export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmit }: MessageReplyModalArgs): void => {
 	const participants = collectParticipants(data);
 	const senderName = normalizeWhitespace(data.senderName);
-	const { yourNameSelect, recipientSelect } = createNameSelects(participants, senderName);
+	const { yourNameSelect, recipientSelect } = createNameSelects(participants, senderName, signerName);
 	const context = contextCard();
 	const modeGroup = createModeGroup();
 	const preset = createPresetControls();
@@ -330,7 +330,7 @@ export const createMessageReplyModal = ({ data, signerName, buildPrompt, onSubmi
 		title: "Reply to message",
 		body: [form],
 		footer: footer.el,
-		isDirty: () => preset.preview.value !== presetBaseline || hasText(prompt.extraInput),
+		isDirty: () => preset.preview.value !== presetBaseline || hasText(prompt.contextInput),
 		initialFocus: () => preset.group.el.querySelector<HTMLElement>("input:checked"),
 	});
 };

@@ -35,7 +35,7 @@ const SCENE = {
 
 const CAPTIONS = {
 	comment: ["Say what you think, pick a tone", "Your take shapes every comment and reply."],
-	answer: ["Get a draft you can edit and insert", "Generate here, tweak the text, then insert it into the comment box."],
+	answer: ["Get a draft, refine it, insert it", "Rewrite it with one click, then insert it into the comment box."],
 	note: ["Connection notes that fit the limit", "200 characters on a free account, 300 with Premium."],
 	provider: ["Bring your own AI provider", "Any OpenAI-compatible API, including local models. Optional."],
 } as const;

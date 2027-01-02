@@ -119,7 +119,8 @@ const MessagePromptOptionsSchema = v.strictObject({
 	intent: IntentsSchema.optional(),
 	formality: FormalitiesSchema.optional(),
 	includeCTA: v.boolean().optional(),
-	extraInstructions: v.string().optional(),
+	/** What the user wants to say, or what the AI should know about the conversation. */
+	yourContext: v.string().optional(),
 	voiceSamples: v.array(v.string()).optional(),
 });
 

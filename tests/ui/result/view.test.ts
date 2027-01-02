@@ -302,3 +302,18 @@ describe("copy", () => {
 		expect(dialog().querySelector(".nw-status")?.textContent).toContain("Couldn't copy");
 	});
 });
+
+describe("the heading", () => {
+	test("follows the step: the prompt's title, then the draft's, and back", () => {
+		const { flow, dialog } = setup({ onInsert: () => undefined });
+		const header = () => dialog().querySelector("header")?.textContent ?? "";
+		flow.setAiStatus(AI);
+		expect(header()).toContain("Your prompt is ready");
+		flow.generate();
+		expect(header()).toContain("Your draft");
+		expect(header()).toContain("insert it into LinkedIn");
+		expect(header()).not.toContain("Paste it into your AI chat");
+		flow.showPrompt();
+		expect(header()).toContain("Paste it into your AI chat");
+	});
+});

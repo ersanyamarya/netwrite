@@ -39,6 +39,8 @@ export type DialogHandle = {
 	show: () => void;
 	setBusy: (busy: boolean) => void;
 	setTitle: (title: string) => void;
+	/** Changes the line under the title. Does nothing for a dialog opened without a description. */
+	setDescription: (description: string) => void;
 	replaceBody: (body: readonly Node[]) => void;
 };
 
@@ -120,6 +122,7 @@ export const openDialog = (options: DialogOptions): DialogHandle => {
 		setTitle: (next) => {
 			titleEl.textContent = next;
 		},
+		setDescription: (next) => descriptionEl?.replaceChildren(next),
 		replaceBody: (next) => bodyEl.replaceChildren(...next),
 	};
 

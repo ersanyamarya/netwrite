@@ -24,10 +24,10 @@ type LengthOption = (typeof LENGTH_OPTIONS)[number]["value"];
 
 const toEmotionLabel = (emotion: string): string => emotion.charAt(0).toUpperCase() + emotion.slice(1);
 
-/** The highlighted "Your take" field, the input that shapes the generated text most. */
-export const yourTakeField = (hint: string, placeholder: string): { el: HTMLDivElement; input: HTMLTextAreaElement } => {
+/** The highlighted field for the user's own input, which shapes the generated text most. "Your take" unless `label` says otherwise. */
+export const yourTakeField = (hint: string, placeholder: string, label = "Your take"): { el: HTMLDivElement; input: HTMLTextAreaElement } => {
 	const input = textArea({ rows: 4, placeholder, emphasis: true });
-	return { el: field({ label: "Your take", control: input, hint }).el, input };
+	return { el: field({ label, control: input, hint }).el, input };
 };
 
 /** Tone choices; the first four show and the rest sit behind "More tones". */

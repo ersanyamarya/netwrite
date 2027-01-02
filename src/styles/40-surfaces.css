@@ -203,6 +203,10 @@ textarea.nw-prompt-panel:not([readonly]):focus {
 }
 
 .nw-prompt-panel--output {
+	/* As tall as the draft, so the checks and rewrite buttons below it stay in view. */
+	height: auto;
+	min-height: 96px;
+	max-height: min(400px, 50vh);
 	font-family: inherit;
 	font-size: var(--nw-font-draft);
 	line-height: var(--nw-line-height);

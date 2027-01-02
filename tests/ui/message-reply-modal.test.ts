@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import type { MessagePromptOptions } from "../../src/prompt";
+import { buildMessagesPrompt } from "../../src/prompt";
 import { applyMessageTemplate, createMessageReplyModal, MESSAGE_REPLY_PRESETS } from "../../src/ui/message-reply-modal";
 
 afterEach(() => {
@@ -100,7 +101,7 @@ describe("message reply dialog", () => {
 		expect(dialog()).not.toBeNull();
 	});
 
-	test("prompt mode keeps each choice to four visible options, and puts formality and extras behind More options", () => {
+	test("prompt mode keeps each choice to four visible options, and puts formality and the call-to-action behind More options", () => {
 		open();
 		const prompt = dialog()?.querySelectorAll(".nw-compose__section")[1] as HTMLElement;
 		expect(prompt.querySelectorAll(".nw-pills label")).toHaveLength(4);
@@ -110,10 +111,46 @@ describe("message reply dialog", () => {
 		expect(details.textContent).toContain("Include a call-to-action");
 	});
 
+	test("prompt mode leads with Your context, outside More options, and hands it to the prompt", () => {
+		const { prompts } = open();
+		((dialog() as HTMLElement).querySelector("input[value='prompt']") as HTMLInputElement).click();
+		const section = dialog()?.querySelectorAll(".nw-compose__section")[1] as HTMLElement;
+		const box = section.querySelector("textarea") as HTMLTextAreaElement;
+		expect(section.firstElementChild?.contains(box)).toBe(true);
+		expect(section.querySelector(`label[for="${box.id}"]`)?.textContent).toBe("Your context");
+		expect(section.querySelectorAll("textarea")).toHaveLength(1);
+		expect(section.querySelector("details textarea")).toBeNull();
+		box.value = "  I'm free after Tuesday.\nAsk about price. ";
+		submit();
+		expect(prompts[0]?.yourContext).toBe("I'm free after Tuesday.\nAsk about price.");
+	});
+
+	test("typed context makes closing ask first", () => {
+		open();
+		const box = dialog()?.querySelectorAll(".nw-compose__section")[1]?.querySelector("textarea") as HTMLTextAreaElement;
+		box.value = "Something";
+		box.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+		expect(dialog()?.querySelector(".nw-confirm")).not.toBeNull();
+	});
+
+	test("the prompt carries the context right after the conversation, and no empty section without it", () => {
+		const prompt = buildMessagesPrompt(thread, { yourContext: "Ask about price.", tone: "friendly" });
+		expect(prompt).toContain("Ask about price.");
+		expect(prompt.indexOf("My context")).toBeGreaterThan(prompt.indexOf("Conversation (oldest first)"));
+		expect(prompt.indexOf("My context")).toBeLessThan(prompt.indexOf("## Tone"));
+		expect(buildMessagesPrompt(thread, { yourContext: " " })).not.toContain("My context");
+	});
+
 	test("the sales-jargon intent has a plain label", () => {
 		open();
 		expect(dialog()?.textContent).toContain("Check if it's a fit");
 		expect(dialog()?.textContent).not.toContain("Qualify lead");
+	});
+
+	test("You are starts as the saved name in a group thread", () => {
+		const messages = ["Linus", "Grace Hopper", "Ada Lovelace"].map((sender) => ({ sender, text: "Hello" }));
+		open({ data: { senderName: "Grace Hopper", messages } });
+		expect(((dialog() as HTMLElement).querySelector("select") as HTMLSelectElement).value).toBe("Ada Lovelace");
 	});
 
 	test("in a one-person thread only Replying to is shown", () => {
