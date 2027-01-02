@@ -95,7 +95,19 @@ chrome.runtime.onMessage.addListener(
 	(message: RuntimeMessage, sender, respond) => findHandler((message as Partial<RuntimeMessage> | undefined)?.type)?.(message, sender, respond) ?? false
 );
 
+const KEEP_ALIVE_MS = 20_000;
+
+/**
+ * Chrome stops an idle worker after 30 seconds, also while it waits for a response. A local model can take
+ * longer than that to load, so call an extension API now and then: each call resets the timer.
+ */
+const keepAlive = () => {
+	const timer = setInterval(() => chrome.runtime.getPlatformInfo().catch(() => undefined), KEEP_ALIVE_MS);
+	return () => clearInterval(timer);
+};
+
 const generateDeps: GenerateDeps = {
+	keepAlive,
 	loadSettings: loadAiSettings,
 	hasAccess: (baseUrl) => chrome.permissions.contains({ origins: [originPattern(baseUrl)] }),
 	stream: streamChat,

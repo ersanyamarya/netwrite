@@ -12,6 +12,8 @@ export type GenerateDeps = {
 	loadSettings: () => Promise<AiSettings | undefined>;
 	/** True when the extension may call the provider's server. */
 	hasAccess: (baseUrl: string) => Promise<boolean>;
+	/** Keeps the worker running until the returned function is called. */
+	keepAlive: () => () => void;
 	stream: (settings: AiSettings, prompt: string, signal: AbortSignal) => AsyncIterable<string> | Iterable<string>;
 };
 
@@ -27,6 +29,7 @@ export const generate = async (send: (event: GenerateEvent) => void, prompt: str
 		}
 	};
 
+	const release = deps.keepAlive();
 	try {
 		const settings = await deps.loadSettings();
 		if (!isConfigured(settings)) {
@@ -43,5 +46,7 @@ export const generate = async (send: (event: GenerateEvent) => void, prompt: str
 		emit({ type: "done" });
 	} catch (err) {
 		emit({ type: "error", message: describeAiError(err) });
+	} finally {
+		release();
 	}
 };

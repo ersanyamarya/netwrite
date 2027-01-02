@@ -11,6 +11,7 @@ const run = async (deps: Partial<GenerateDeps>, signal = new AbortController().s
 	await generate((event) => events.push(event), "hello", signal, {
 		loadSettings: () => Promise.resolve(settings),
 		hasAccess: () => Promise.resolve(true),
+		keepAlive: () => () => undefined,
 		*stream() {
 			yield "a";
 		},
@@ -20,6 +21,31 @@ const run = async (deps: Partial<GenerateDeps>, signal = new AbortController().s
 };
 
 describe("generate", () => {
+	test("keeps the worker alive while it runs, and lets go after success and after a failure", async () => {
+		for (const fails of [false, true]) {
+			let held = 0;
+			let heldWhileStreaming = 0;
+			// biome-ignore lint/performance/noAwaitInLoops: the two runs share nothing, but each must finish before it is checked.
+			await run({
+				keepAlive: () => {
+					held += 1;
+					return () => {
+						held -= 1;
+					};
+				},
+				*stream() {
+					heldWhileStreaming = held;
+					yield "a";
+					if (fails) {
+						throw new Error("no");
+					}
+				},
+			});
+			expect(heldWhileStreaming).toBe(1);
+			expect(held).toBe(0);
+		}
+	});
+
 	test("streams deltas and then done", async () => {
 		const events = await run({
 			*stream() {
